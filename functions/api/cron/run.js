@@ -1,5 +1,9 @@
 import { json, streak, clientStreakKey, getSettings, rowToBrief, scheduledOnly, scheduledBoxes } from '../../_lib.js';
-import { emailBrief, samePipeline } from '../../_brief.js';
+import { emailBrief, samePipeline, recipients, REVIEW_TO } from '../../_brief.js';
+import { sendEmail, logSend } from '../../_lib.js';
+import { renderBrief, renderBriefText } from '../../_render.js';
+import { planBriefEmail, briefSubject } from '../../_audience.js';
+import { getTemplate, applyTemplate } from '../../_template.js';
 import { googleAccessToken, listEvents } from '../../_google.js';
 import { fridayRun, sameDayStart, sameDayCutoff, sameDayEligible } from '../../_weekly.js';
 import { buildAutoBrief, briefQuality } from '../../_auto.js';
@@ -78,7 +82,11 @@ async function newLeads(env, client, r) {
     env.__autoBudget--;
     try {
       const b2 = await buildAutoBrief(env, client, boxKey);
-      if (has && b2?.data) await markRebuilt(env, boxKey, b2.data);
+      if (has && b2?.data) {
+        await markRebuilt(env, boxKey, b2.data);
+        try { await sendForReview(env, client, { ...b2, data: { ...b2.data, auto_rebuilt: true } }); }
+        catch (e) { r.notes.push(`review email failed: ${b.name || boxKey}: ${e.message || e}`); }
+      }
       r.new_leads++;
     }
     catch (e) { r.notes.push(`talking point failed: ${b.name || boxKey}: ${e.message || e}`); }
@@ -138,6 +146,7 @@ async function meetings(env, client, r) {
       // Only a researched brief is ever sent before a meeting — no quick drafts (2026-10-30).
       brief = rowToBrief(await env.DB.prepare("SELECT * FROM briefs WHERE box_key = ? AND status = 'ready'").bind(boxKey).first());
       if (!brief) { r.notes.push(`research needed before meeting: ${guest.email}`); continue; }
+      if (awaitingReview(brief)) { r.notes.push(`waiting for Olivier's review: ${guest.email}`); continue; }
       brief.data.header = { ...brief.data.header, ...header };
     } else {
       r.notes.push(`${guest.email} is not in Streak — no talking points sent`); continue;
@@ -170,4 +179,42 @@ export function needsRebuild(brief) {
 
 async function markRebuilt(env, boxKey, data) {
   await env.DB.prepare("UPDATE briefs SET data = ? WHERE box_key = ?").bind(JSON.stringify({ ...data, auto_rebuilt: true }), boxKey).run();
+}
+
+// 2026-11-30 (Olivier: "Send it to me for review"): a rebuilt talking point goes to Olivier first —
+// exactly what the client team would receive (client version), marked "For review — not sent to the
+// client". It is NOT sent to the client until data.review_ok is set (Olivier's OK).
+export function awaitingReview(brief) {
+  const d = brief?.data || {};
+  return !!d.auto_rebuilt && !d.review_ok;
+}
+
+async function sendForReview(env, clientRow, brief) {
+  const done = await env.DB.prepare("SELECT 1 FROM send_log WHERE box_key = ? AND status = 'review'").bind(brief.box_key).first();
+  if (done) return false;
+  const team = await recipients(env, clientRow.id).catch(() => []);
+  const plan = planBriefEmail(team.length ? team : REVIEW_TO, applyTemplate(brief.data, await getTemplate(env, clientRow.id)));
+  const q = briefQuality(brief.data);
+  const data = {
+    ...plan.data,
+    header: {
+      ...(plan.data?.header || {}),
+      alert: {
+        title: 'For your review — NOT sent to the client.',
+        text: `Rebuilt with the current engine. Would go to: ${team.join(', ') || 'no recipient set'}.${q.ok ? '' : ` Still missing: ${q.missing.join(', ')}.`}`,
+      },
+    },
+  };
+  const date = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
+  const who = { client_id: clientRow.id, box_key: brief.box_key, company: brief.company, lead_name: brief.lead_name, sent_by: 'review (rebuilt)', to: REVIEW_TO };
+  await sendEmail(env, {
+    to: REVIEW_TO,
+    from: 'GC Talking Points <talkingpoints@gershon.ai>',
+    subject: `[For review — not sent to client] ${briefSubject(clientRow.name, brief.company, brief.lead_name, date)}`,
+    html: renderBrief(data),
+    text: renderBriefText(data),
+    idempotencyKey: `review-${brief.box_key}`,
+  });
+  await logSend(env, { ...who, status: 'review' });
+  return true;
 }

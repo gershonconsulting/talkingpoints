@@ -126,6 +126,8 @@ export async function fridayRun(env, client, r, { force = false } = {}) {
     if (l.sent_at) { r.friday.already_sent++; continue; }        // no duplicate, ever
     if (cutoff !== null && !sameDayEligible(l.box || {}, cutoff, { scheduled: scheduledOnly(client) })) continue;
     if (!l.brief) { r.friday.research_needed.push(l.name || l.box_key); continue; }
+    // 2026-11-30: a rebuilt talking point waits for Olivier's review (functions/api/cron/run.js sendForReview).
+    if (l.brief.data?.auto_rebuilt && !l.brief.data?.review_ok) { r.friday.research_needed.push(`${l.name || l.box_key} (rebuilt — waiting for Olivier's review)`); continue; }
     // AI talking points only go out when they pass the quality check (2026-11-20); older AI briefs
     // without the check are rebuilt first (Admin → POST /api/admin/rebuild).
     // (2026-11-23) emailBrief re-checks it and sends a too-light one to Olivier for review, never to the client.
