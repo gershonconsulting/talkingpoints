@@ -2,7 +2,7 @@ import { json, streak, clientStreakKey, getSettings, rowToBrief, scheduledOnly, 
 import { emailBrief, samePipeline } from '../../_brief.js';
 import { googleAccessToken, listEvents } from '../../_google.js';
 import { fridayRun, sameDayStart, sameDayCutoff, sameDayEligible } from '../../_weekly.js';
-import { buildAutoBrief } from '../../_auto.js';
+import { buildAutoBrief, briefQuality } from '../../_auto.js';
 import { maybeSendFridayReport } from '../../_friday_report.js';
 import { maybeSendMondayReport } from '../../_monday_report.js';
 
@@ -70,13 +70,17 @@ async function newLeads(env, client, r) {
   fresh = fresh.filter((b) => sameDayEligible(b, cutoff, { scheduled }));
   for (const b of fresh) {
     const boxKey = b.boxKey || b.key;
-    const has = await env.DB.prepare("SELECT 1 FROM briefs WHERE box_key = ? AND status = 'ready'").bind(boxKey).first();
-    if (has) continue;
     const sent = await env.DB.prepare("SELECT 1 FROM send_log WHERE box_key = ? AND status = 'sent'").bind(boxKey).first();
     if (sent) continue;
+    const has = rowToBrief(await env.DB.prepare("SELECT * FROM briefs WHERE box_key = ? AND status = 'ready'").bind(boxKey).first());
+    if (has && !needsRebuild(has)) continue;
     if (env.__autoBudget <= 0) { r.notes.push(`talking point next hour: ${b.name || boxKey}`); continue; }
     env.__autoBudget--;
-    try { await buildAutoBrief(env, client, boxKey); r.new_leads++; }
+    try {
+      const b2 = await buildAutoBrief(env, client, boxKey);
+      if (has && b2?.data) await markRebuilt(env, boxKey, b2.data);
+      r.new_leads++;
+    }
     catch (e) { r.notes.push(`talking point failed: ${b.name || boxKey}: ${e.message || e}`); }
   }
 }
@@ -154,4 +158,16 @@ async function meetings(env, client, r) {
       await env.DB.prepare("UPDATE meetings SET sent_at = datetime('now') WHERE client_id = ? AND event_id = ?").bind(client.id, ev.id).run();
     }
   }
+}
+
+// 2026-11-30: an unsent AI talking point built by an older engine that fails today's quality check
+// (e.g. Kawartha Dairy for Altavia, held on Nov 25) is rebuilt ONCE with the current engine, so the
+// same-day run can send it. Never twice: the rebuilt brief carries data.auto_rebuilt.
+export function needsRebuild(brief) {
+  const d = brief?.data || {};
+  return !!d.auto && !d.auto_rebuilt && !briefQuality(d).ok;
+}
+
+async function markRebuilt(env, boxKey, data) {
+  await env.DB.prepare("UPDATE briefs SET data = ? WHERE box_key = ?").bind(JSON.stringify({ ...data, auto_rebuilt: true }), boxKey).run();
 }
