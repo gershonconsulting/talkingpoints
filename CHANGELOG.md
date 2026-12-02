@@ -72,3 +72,8 @@ Shown in the app sidebar, the Admin page and the home page footer. Bump on every
 - **v1.3.0** (2026-10-26) — Admin: live campaigns with Streak links, Test this campaign, talking-points template in Settings.
 - **v1.2.0** (2026-10-22) — Researched briefs published from research/*.json; social effectiveness grade.
 - **v1.0.0** (2026-10-20) — First release: LinkedIn sign-in, leads from Streak, briefs, Settings.
+
+## 1.18.1 — 2026-12-02
+- Email subjects follow the Gershon.AI standard once: "Talking Points by Gershon.AI - <Client company> - Talking points <Lead company> - <Lead> · <Mon D>". Old "Talking Points by Gershon.ai : …" form removed (the Social relay was adding the new prefix on top, with the client taken from the email domain: "Finance-montreal").
+- Held / For review / Test markers moved from a subject prefix into Major elements; Friday and Monday reports use the standard too ("All clients").
+- Tests: test/subject_standard.test.mjs.

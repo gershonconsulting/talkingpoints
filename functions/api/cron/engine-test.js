@@ -25,7 +25,7 @@ export async function onRequestPost({ request, env }) {
   let emailed = false;
   if (b.email) {
     const date = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
-    await sendEmail(env, { to: [TEST_TO], from: FROM_INTERNAL, subject: `TEST engine v${b.version || ''} (not sent to client) — ${briefSubject(client.name, brief.company, brief.lead_name, date)}`, html: renderBrief(data), text: renderBriefText(data) });
+    await sendEmail(env, { to: [TEST_TO], from: FROM_INTERNAL, subject: briefSubject(client.name, brief.company, brief.lead_name, date, { flag: `Engine test v${b.version || ''}, not sent to client` }), html: renderBrief(data), text: renderBriefText(data) });
     emailed = true;
   }
   return json({ ok: true, ms: Date.now() - t0, emailed, company: brief.company, lead: brief.lead_name, quality: data.quality, stats: data.research_stats, grade: data.grade, data });

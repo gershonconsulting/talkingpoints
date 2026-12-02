@@ -49,11 +49,26 @@ export const forViewer = (data, u) => (isInternalUser(u) ? data : clientSafe(dat
 export const clientLabel = (name) =>
   String(name || '').replace(/^\s*#\d+\s*/, '').replace(/\s*\([^)]*\)\s*$/, '').trim();
 
-// Subject (Olivier, 2026-11-03, no "[21]" since 2026-11-13):
-// "Talking Points by Gershon.ai : [CLIENT] - [LEAD COMPANY] - [LEAD] - [Date]"
-// e.g. "Talking Points by Gershon.ai : Altavia - Groupe Clarins - Thao Ly Chau Tran - November 13, 2026"
-export const briefSubject = (clientName, company, name, date) =>
-  `Talking Points by Gershon.ai : ${[clientLabel(clientName), company, name || 'New lead', date].filter((x) => String(x || '').trim()).join(' - ')}`;
+// Gershon.AI subject standard (Olivier, 2026-12-01, "OK all"):
+//   TOOL by Gershon.AI - CLIENT - What the email is about - Major elements (joined by " · ")
+// CLIENT is always a company name (never a slug or a domain). Problems start Major elements with "⚠ ".
+// No prefixes ([Held], [For review], TEST): they go in Major elements or the email body.
+const cleanPart = (s) => String(s ?? '').replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
+export const gaSubject = (tool, client, what, elements = []) => {
+  const els = (Array.isArray(elements) ? elements : [elements]).map(cleanPart).filter(Boolean).join(' · ');
+  return [`${cleanPart(tool)} by Gershon.AI`, cleanPart(client) || 'Gershon Consulting', cleanPart(what), els].filter(Boolean).join(' - ');
+};
+
+// "December 2, 2026" -> "Dec 2" (short form used in Gershon subjects).
+export const shortDate = (date) => cleanPart(date).replace(/^([A-Za-z]{3})[A-Za-z]*\.?/, '$1').replace(/,\s*\d{4}$/, '');
+
+// Talking point subject, e.g.
+// "Talking Points by Gershon.AI - Finance Montréal - Talking points Morningstar - Mark Rooman · Dec 2"
+// flag: optional first Major element, e.g. "⚠ Held, not sent to client" (Olivier-only mails).
+export const briefSubject = (clientName, company, name, date, { what, flag } = {}) =>
+  gaSubject('Talking Points', clientLabel(clientName) || 'Gershon Consulting',
+    what || (cleanPart(company) ? `Talking points ${cleanPart(company)}` : 'Talking points'),
+    [flag, name || 'New lead', shortDate(date)]);
 
 // Everything sendEmail needs except html/text rendering.
 export function planBriefEmail(to, data) {

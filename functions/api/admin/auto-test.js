@@ -27,7 +27,7 @@ export async function onRequestPost({ request, env }) {
   await sendEmail(env, {
     to: [TEST_TO],
     from: plan.from,
-    subject: `TEST (Cloudflare AI, not sent to client) — ${briefSubject(client.name, brief.company, brief.lead_name, date)}`,
+    subject: briefSubject(client.name, brief.company, brief.lead_name, date, { flag: 'Test (Cloudflare AI), not sent to client' }),
     html: renderBrief(plan.data),
     text: renderBriefText(plan.data),
   });
