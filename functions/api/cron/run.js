@@ -226,7 +226,7 @@ async function sendForReview(env, clientRow, brief) {
   await sendEmail(env, {
     to: REVIEW_TO,
     from: 'GC Talking Points <talkingpoints@gershon.ai>',
-    subject: `[For review — not sent to client] ${briefSubject(clientRow.name, brief.company, brief.lead_name, date)}`,
+    subject: briefSubject(clientRow.name, brief.company, brief.lead_name, date, { flag: 'For review, not sent to client' }),
     html: renderBrief(data),
     text: renderBriefText(data),
     idempotencyKey: `review-${brief.box_key}`,

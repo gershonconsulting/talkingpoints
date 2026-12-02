@@ -1,4 +1,5 @@
 import { sendEmail } from './_lib.js';
+import { gaSubject, shortDate } from './_audience.js';
 import { nyParts } from './_weekly.js';
 
 // ---------- Friday report (Olivier, 2026-11-11) ----------
@@ -54,7 +55,7 @@ export async function buildFridayReport(env, day, runReport = []) {
   const failed = rows.reduce((n, r) => n + r.failed, 0);
   const withSends = rows.filter((r) => r.sent).length;
   const dateText = new Date(`${day}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-  const subject = `Talking Points Report — ${dateText.replace(/^\w+, /, '')} (Friday run)`;
+  const subject = gaSubject('Talking Points', 'All clients', `Friday run ${shortDate(dateText.replace(/^\w+, /, ''))}`, [`${total} sent`, failed ? `⚠ ${failed} failed` : '']);
   const withRun = runReport.some((r) => r.friday);
 
   const td = 'padding:8px 10px;border-bottom:1px solid #e9ecef;vertical-align:top;font-size:13px;color:#1a1a1a;';

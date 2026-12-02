@@ -1,4 +1,5 @@
 import { sendEmail } from './_lib.js';
+import { gaSubject, shortDate } from './_audience.js';
 import { nyParts } from './_weekly.js';
 import { nyDayBounds, REPORT_TO } from './_friday_report.js';
 import { gradeFromBrief, hasGrade, normLetter, LETTERS } from './_grade.js';
@@ -63,7 +64,7 @@ export async function buildMondayReport(env, monday, { filled = 0 } = {}) {
   const withAny = rows.filter((r) => r.count).length;
   const fmtDay = (d, y) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(y ? { year: 'numeric' } : {}), timeZone: 'UTC' });
   const range = `${fmtDay(weekStart)} – ${fmtDay(weekEnd, true)}`;
-  const subject = `Talking Points Report — ${range} (Monday report)`;
+  const subject = gaSubject('Talking Points', 'All clients', `Monday report ${range}`, [`${total} talking points`]);
 
   const td = 'padding:8px 10px;border-bottom:1px solid #e9ecef;vertical-align:top;font-size:13px;color:#1a1a1a;';
   const th = 'padding:8px 10px;border-bottom:2px solid #FE1B04;text-align:left;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#5f6b76;';

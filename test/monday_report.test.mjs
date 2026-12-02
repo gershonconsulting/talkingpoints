@@ -68,7 +68,7 @@ test('report counts last week per client, fills missing grades', async () => {
   assert.deepEqual(rep.week, ['2026-11-23', '2026-11-29']);
   assert.equal(rep.clients.find((c) => c.name === 'Valos').count, 2);
   assert.equal(rep.clients.find((c) => c.name === 'Meteor Biotech').total, 3);
-  assert.match(rep.subject, /Nov 23 – Nov 29, 2026 \(Monday report\)/);
+  assert.match(rep.subject, /^Talking Points by Gershon\.AI - All clients - Monday report Nov 23 – Nov 29, 2026 - /);
   assert.match(rep.html, /3\/3<\/b> graded/);
 });
 
