@@ -42,6 +42,8 @@ jobs:
           call "step=plan" || exit 1
           CLIENTS=$(python3 -c "import json;print(' '.join(json.load(open('/tmp/out.json'))['clients']))")
           for c in $CLIENTS; do
+            # Olivier, 2026-12-02: "only do our clients for now" / "Don't do Julien" — Gershon's own pipelines are skipped.
+            case "$c" in gershon-consulting-*) echo "skip $c (Gershon's own pipeline)"; continue;; esac
             for i in 1 2 3 4 5 6 7 8; do            # up to 8 new talking points per client per run
               if call "client=$c&step=leads&budget=1"; then [ -n "$(more)" ] || break; else fails=$((fails+1)); break; fi
             done
