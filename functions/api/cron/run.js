@@ -21,25 +21,41 @@ import { maybeSendMondayReport } from '../../_monday_report.js';
 //      number sent per client goes to report@gershonconsulting.com (functions/_friday_report.js).
 export async function onRequestPost({ request, env }) {
   if (!env.INGEST_TOKEN || request.headers.get('authorization') !== `Bearer ${env.INGEST_TOKEN}`) return json({ error: 'forbidden' }, 403);
-  const clients = (await env.DB.prepare('SELECT * FROM clients').all()).results;
+  // v1.18.0 (2026-12-02): one big request for every client timed out after ~2 min (GitHub job "App not
+  // reachable" on Dec 1-2) once each talking point ran ~30 research requests, so nothing was built or sent
+  // after the first slow client. The hourly job now makes many short calls (.github/workflows/cron.yml):
+  //   ?step=plan                         → the client slugs
+  //   ?client=<slug>&step=leads&budget=1 → builds at most `budget` talking points, answers more:true if leads wait
+  //   ?client=<slug>&step=meetings | step=send
+  //   ?step=reports                      → Friday / Monday reports
+  // No parameters = the old all-in-one run (kept for manual use).
+  const url = new URL(request.url);
+  const step = url.searchParams.get('step') || 'all';
+  const only = url.searchParams.get('client') || '';
+  const budget = Math.max(1, Math.min(8, Number(url.searchParams.get('budget')) || AUTO_PER_RUN));
+  let clients = (await env.DB.prepare('SELECT * FROM clients ORDER BY id').all()).results;
+  if (step === 'plan') return json({ ok: true, clients: clients.map((c) => c.slug) });
+  if (only) clients = clients.filter((c) => c.slug === only);
   const report = [];
-  env.__autoBudget = AUTO_PER_RUN;
-  for (const c of clients) {
-    const r = { client: c.slug, new_leads: 0, meetings_prepared: 0, emails_sent: 0, notes: [] };
-    try { await newLeads(env, c, r); } catch (e) { r.notes.push(`leads: ${e.message}`); }
-    try { await meetings(env, c, r); } catch (e) { r.notes.push(`calendar: ${e.message}`); }
-    try { await fridayRun(env, c, r); } catch (e) { r.notes.push(`friday: ${e.message}`); }
-    report.push(r);
+  env.__autoBudget = budget;
+  if (step !== 'reports') {
+    for (const c of clients) {
+      const r = { client: c.slug, new_leads: 0, meetings_prepared: 0, emails_sent: 0, more: false, notes: [] };
+      if (step === 'all' || step === 'leads') { try { await newLeads(env, c, r); } catch (e) { r.notes.push(`leads: ${e.message}`); } }
+      if (step === 'all' || step === 'meetings') { try { await meetings(env, c, r); } catch (e) { r.notes.push(`calendar: ${e.message}`); } }
+      if (step === 'all' || step === 'send') { try { await fridayRun(env, c, r); } catch (e) { r.notes.push(`friday: ${e.message}`); } }
+      report.push(r);
+    }
   }
-  // 4. Once the Friday run is done: one email to report@gershonconsulting.com with the number of
-  //    talking points sent per client (functions/_friday_report.js).
-  let friday_report = null;
-  try { friday_report = await maybeSendFridayReport(env, report); } catch (e) { friday_report = { error: e.message || String(e) }; }
-  // 5. Mondays from 8 AM NY: talking points generated per client last week, each with its grade
-  //    (functions/_monday_report.js). Grades missing on any saved talking point are filled first.
-  let monday_report = null;
-  try { monday_report = await maybeSendMondayReport(env); } catch (e) { monday_report = { error: e.message || String(e) }; }
-  return json({ ok: true, at: new Date().toISOString(), report, friday_report, monday_report });
+  let friday_report = null, monday_report = null;
+  if (step === 'all' || step === 'reports') {
+    // 4. Once the Friday run is done: one email to report@gershonconsulting.com with the number of
+    //    talking points sent per client (functions/_friday_report.js).
+    try { friday_report = await maybeSendFridayReport(env, report); } catch (e) { friday_report = { error: e.message || String(e) }; }
+    // 5. Mondays from 8 AM NY: talking points generated per client last week, each with its grade.
+    try { monday_report = await maybeSendMondayReport(env); } catch (e) { monday_report = { error: e.message || String(e) }; }
+  }
+  return json({ ok: true, at: new Date().toISOString(), step, more: report.some((r) => r.more), report, friday_report, monday_report });
 }
 
 // Cloudflare AI talking points built per hourly run (all clients together); the rest wait for the next hour.
@@ -78,7 +94,7 @@ async function newLeads(env, client, r) {
     if (sent) continue;
     const has = rowToBrief(await env.DB.prepare("SELECT * FROM briefs WHERE box_key = ? AND status = 'ready'").bind(boxKey).first());
     if (has && !needsRebuild(has)) continue;
-    if (env.__autoBudget <= 0) { r.notes.push(`talking point next hour: ${b.name || boxKey}`); continue; }
+    if (env.__autoBudget <= 0) { r.more = true; r.notes.push(`talking point next call: ${b.name || boxKey}`); continue; }
     env.__autoBudget--;
     try {
       const b2 = await buildAutoBrief(env, client, boxKey);
