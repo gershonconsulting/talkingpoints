@@ -1,8 +1,15 @@
 name: Hourly — new leads and meeting talking points
 on:
   schedule:
+    # GitHub often skips or delays scheduled runs: two slots per hour so at least one fires.
     - cron: '7 * * * *'
+    - cron: '37 * * * *'
   workflow_dispatch:
+
+# Never two runs at once (a slow run must not overlap the next one).
+concurrency:
+  group: talkingpoints-cron
+  cancel-in-progress: false
 
 # No stored secret: the job proves who it is with a GitHub OIDC token (audience
 # talkingpoints.gershon.ai, repository gershonconsulting/talkingpoints), checked by the app.
@@ -13,14 +20,36 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 55
     steps:
-      - name: Run /api/cron/run and keep Streak webhooks registered
+      - name: New leads, meetings and sends — one short call per client and step
         run: |
-          TOKEN=$(curl -sf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=talkingpoints.gershon.ai" | python3 -c "import json,sys;print(json.load(sys.stdin)['value'])")
-          echo "::add-mask::$TOKEN"
-          # Only our own domain: talkingpoints.pages.dev belongs to someone else.
-          APP=https://talkingpoints.gershon.ai
-          out=$(curl -sf -X POST "$APP/api/cron/run" -H "Authorization: Bearer $TOKEN") || { echo "App not reachable"; exit 1; }
-          echo "$out"
-          curl -s -X POST "$APP/api/admin/webhooks" -H "Authorization: Bearer $TOKEN"; echo
+          # v1.18.0 (2026-12-02): the old single call for all clients timed out after ~2 min, so nothing
+          # was built or sent. Now each call does one client and one step; a failed call never stops the others.
+          APP=https://talkingpoints.gershon.ai   # only our own domain: talkingpoints.pages.dev belongs to someone else
+          token() {
+            curl -sf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+              "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=talkingpoints.gershon.ai" | python3 -c "import json,sys;print(json.load(sys.stdin)['value'])"
+          }
+          call() {   # call "<query>" → prints the answer, returns 0 on HTTP 200
+            T=$(token); echo "::add-mask::$T"
+            code=$(curl -s -m 290 -o /tmp/out.json -w '%{http_code}' -X POST "$APP/api/cron/run?$1" -H "Authorization: Bearer $T")
+            echo "[$1] HTTP $code"; head -c 3000 /tmp/out.json; echo
+            [ "$code" = "200" ]
+          }
+          more() { python3 -c "import json;print('1' if json.load(open('/tmp/out.json')).get('more') else '')" 2>/dev/null; }
+          fails=0
+          call "step=plan" || exit 1
+          CLIENTS=$(python3 -c "import json;print(' '.join(json.load(open('/tmp/out.json'))['clients']))")
+          for c in $CLIENTS; do
+            for i in 1 2 3 4 5 6 7 8; do            # up to 8 new talking points per client per run
+              if call "client=$c&step=leads&budget=1"; then [ -n "$(more)" ] || break; else fails=$((fails+1)); break; fi
+            done
+            call "client=$c&step=meetings" || fails=$((fails+1))
+            call "client=$c&step=send" || fails=$((fails+1))
+          done
+          call "step=reports" || fails=$((fails+1))
+          T=$(token); echo "::add-mask::$T"
+          curl -s -m 120 -X POST "$APP/api/admin/webhooks" -H "Authorization: Bearer $T"; echo
+          echo "Failed calls: $fails"
+          [ "$fails" -eq 0 ]
