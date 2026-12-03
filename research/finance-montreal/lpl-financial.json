@@ -1,0 +1,241 @@
+{
+ "client": "finance-montreal",
+ "box_key": "agxzfm1haWxmb29nYWVyMwsSDE9yZ2FuaXphdGlvbiIQb2F0dGlhQGdtYWlsLmNvbQwLEgRDYXNlGICAlcr72voJDA",
+ "company": "LPL Financial",
+ "lead_name": "Megan Schmoker",
+ "lead_role": "Assistant Vice President, Global Operations",
+ "stage": "Lead (by GC)",
+ "data": {
+  "header": {
+   "company": "LPL Financial (US independent broker-dealer and wealth-management platform)",
+   "person": "Megan Schmoker",
+   "role": "Assistant Vice President, Global Operations",
+   "location": "To be confirmed (LPL main offices: San Diego CA, Fort Mill SC, Austin TX)",
+   "chips": [
+    {
+     "label": "Lead (by GC)"
+    },
+    {
+     "label": "Open to a call",
+     "tone": "good"
+    },
+    {
+     "label": "Gave personal email",
+     "tone": "warn"
+    },
+    {
+     "label": "Operations role",
+     "tone": "good"
+    }
+   ],
+   "alert": {
+    "title": "Next step is yours:",
+    "text": "Megan told Steve she is **open to chat in the next couple of weeks** and asked what days and times work. Steve said a colleague would email; she gave her **personal address meganschmoker@gmail.com** (Dec 2). **Email her now with 2–3 slots** for the weeks of Dec 7 and Dec 14."
+   },
+   "source_line": "Lead added to Streak on Dec 3, 2026 by Juliana R. Source: LinkedIn messaging (as Steve).",
+   "linkedin_url": "https://www.linkedin.com/in/megan-schmoker-006373133"
+  },
+  "grade": {
+   "letter": "B",
+   "headline": "**LPL has a large, steady corporate voice** (newsroom, investor relations); Megan's own activity to be confirmed.",
+   "detail": "LPL publishes regular press releases on leadership hires and advisor recruiting, and full investor-relations material as a listed company. No public posts or talks by Megan were found in this audit.",
+   "context": "Web-audited Dec 3, 2026; LinkedIn follower counts to be confirmed."
+  },
+  "snapshot": [
+   {
+    "label": "Company",
+    "value": "Largest **independent broker-dealer** in the US: technology, compliance and back-office platform for independent financial advisors and institutions. Listed on Nasdaq (LPLA)."
+   },
+   {
+    "label": "Scale",
+    "value": "Tens of thousands of affiliated advisors; latest count and revenue **to be confirmed** from LPL's most recent 10-K / quarterly results."
+   },
+   {
+    "label": "Lead's angle",
+    "value": "**Global Operations** at an operations-heavy firm: the team that runs advisor and client servicing at scale. Scope of \"global\" (offshore or nearshore teams?) **to be confirmed**."
+   },
+   {
+    "label": "Contact",
+    "value": "meganschmoker@gmail.com (personal; she chose it). Work email to be confirmed."
+   },
+   {
+    "label": "Finance Montréal ICP",
+    "value": "**#3 Asset and Wealth Managers** — fit: **partial**. Right industry and function; LPL is US-domestic, so the pitch is a **near-shore operations site in Montréal** (same time zone as the US East Coast), not international expansion."
+   }
+  ],
+  "in_common": {
+   "best_match": {
+    "name": "Steve Gauthier",
+    "reason": "Steve opened the LinkedIn conversation and Megan answered him warmly (\"Wonderful to connect with you!\")."
+   },
+   "items": [
+    "**She answered quickly and asked for times:** a warm, low-friction start.",
+    "**Operations language:** Finance Montréal helps firms place **operations and support teams** in Montréal, which is Megan's field.",
+    "**Same time zone as LPL's East Coast hub (Fort Mill, SC).**",
+    "**No shared employer, school or contact verified** between Steve and Megan (check LinkedIn)."
+   ]
+  },
+  "lead_with": [
+   {
+    "title": "A near-shore operations option",
+    "text": "Frame Montréal as a place to grow **operations and servicing teams** close to the US: same time zone as the East Coast, bilingual talent, and Finance Montréal's free support to set up."
+   },
+   {
+    "title": "Cost at scale",
+    "text": "A Finance Montréal-commissioned Boyd Company 2026 study puts a 150-FTE financial support operation at about **US$18.9M/yr in Montreal vs US$35.3M in New York** (same study used in Steve's other briefs). Useful for an operations leader comparing sites."
+   },
+   {
+    "title": "Capacity for growth by acquisition",
+    "text": "LPL has grown by buying advisor firms and onboarding large institutions. Ask whether **integration and servicing volume** is pushing Global Operations to look at new sites (to be confirmed with Megan)."
+   }
+  ],
+  "person": {
+   "name": "Megan Schmoker",
+   "text": "Listed in Streak as **Assistant Vice President, Global Operations** at LPL Financial (LinkedIn: megan-schmoker-006373133). She accepted Steve's invitation, said she is open to a chat within two weeks and gave a personal email. Her tenure, team size, location and previous employers were **not found in public sources** and are to be confirmed on her LinkedIn profile."
+  },
+  "company": {
+   "text": "LPL Financial Holdings (Nasdaq: LPLA) is the largest independent broker-dealer in the US. It provides the brokerage, advisory, technology, compliance and back-office platform used by independent financial advisors, advisor-owned firms and banks/credit unions. Main offices are in **San Diego (CA), Fort Mill (SC) and Austin (TX)**. Recent newsroom items include the hiring of **Judy Ricketts to lead Operations**, **Sid Vyas as CTO of Infrastructure and Operations**, and **Amy Philbrook as Head of Service** (dates to be confirmed): operations and service are a visible leadership priority."
+  },
+  "financials": {
+   "country": "United States, listed (Nasdaq: LPLA)",
+   "text": "Public company with full SEC reporting. Latest revenue, advisor count and assets **to be confirmed** from the most recent quarterly results on investor.lpl.com. A large, growing operations workforce is the relevant signal for a location conversation."
+  },
+  "history": {
+   "text": "LinkedIn (as Steve). Megan: \"Wonderful to connect with you! I would be open to chat in the next couple of weeks. What days/times work best for you?\" Steve thanked her and said a **colleague would connect by email**; Megan replied (Dec 2, 3:05 PM): \"Feel free to email my personal account: meganschmoker@gmail.com.\" Box created Dec 3, 2026 by Juliana R, stage Lead (by GC). No email sent yet in Streak."
+  },
+  "network": {
+   "summary": "No shared network between Steve and Megan was verified.",
+   "items": [
+    "LPL operations leaders named in its newsroom (Judy Ricketts, Operations; Amy Philbrook, Service) are likely in Megan's reporting line (to be confirmed).",
+    "Your exact number of shared connections with Megan is on her LinkedIn profile. Open it with the button below."
+   ],
+   "link": {
+    "url": "https://www.linkedin.com/in/megan-schmoker-006373133",
+    "label": "See your mutual connections with Megan on LinkedIn"
+   }
+  },
+  "posts": [
+   {
+    "when": "Recent",
+    "where": "LPL newsroom",
+    "text": "Senior hires in Operations, Infrastructure & Operations technology and Service.",
+    "use": "Ask how the new operations leadership is thinking about **where teams sit**."
+   },
+   {
+    "when": "Recent",
+    "where": "LinkedIn (Megan)",
+    "text": "Not audited (to be confirmed).",
+    "use": "Check her recent activity before the call."
+   }
+  ],
+  "groups": [],
+  "events_attended": [],
+  "hooks": [
+   "Thank her for the quick reply and **offer two concrete slots** (30 minutes, video).",
+   "Ask what \"**Global**\" covers in her role: are there operations teams outside the US today?",
+   "Bring the **Boyd 2026 cost comparison** as a one-page leave-behind.",
+   "Mention Finance Montréal's **free, confidential site-selection support** (no commitment).",
+   "Ask who else would sit in a location decision (Head of Operations, real estate, HR)."
+  ],
+  "industry": [
+   {
+    "title": "Wealth platforms scale servicing",
+    "text": "Independent-advisor platforms keep adding advisors and acquired firms, so servicing and operations headcount grows with them."
+   },
+   {
+    "title": "Near-shore over offshore",
+    "text": "US financial firms increasingly compare Canadian near-shore sites with offshore centres for time-zone alignment and regulatory comfort."
+   },
+   {
+    "title": "Talent competition",
+    "text": "Operations and compliance talent is expensive in US hubs; secondary North American centres are part of the answer."
+   }
+  ],
+  "talking_points": [
+   "What does **Global Operations** cover at LPL today: which teams, which locations?",
+   "Is LPL looking at **new or expanded operations sites** in the next 12–24 months?",
+   "How has **acquisition and onboarding volume** affected operations capacity this year?",
+   "What matters most in a site decision: **cost, talent, time zone, language, regulation**?",
+   "Would a **confidential cost comparison** for Montréal vs a current LPL site be useful?",
+   "Who else at LPL should be part of a location conversation?"
+  ],
+  "attention": [
+   {
+    "title": "Personal email.",
+    "text": "She asked to be reached at **meganschmoker@gmail.com**. Keep the first email short and professional, and ask for her work address for the calendar invite if she prefers."
+   },
+   {
+    "title": "Domestic firm.",
+    "text": "LPL operates in the US only as far as found. Pitch **near-shore operations**, not \"international expansion\"."
+   },
+   {
+    "title": "Role level.",
+    "text": "AVP is an influencer, not the final decision-maker. Use the call to map the decision path."
+   }
+  ],
+  "sources": [
+   {
+    "used": true,
+    "text": "Streak (Finance Montreal Steve - LG): box, contact, LinkedIn thread copied by Juliana R (Dec 3, 2026)"
+   },
+   {
+    "used": true,
+    "text": "LPL Financial newsroom: Judy Ricketts to lead Operations; Sid Vyas CTO of Infrastructure and Operations; Amy Philbrook Head of Service"
+   },
+   {
+    "used": true,
+    "text": "investor.lpl.com (company filings index)"
+   },
+   {
+    "used": true,
+    "text": "Boyd Company 2026 cost study (Finance Montréal), as cited in earlier Finance Montréal briefs"
+   },
+   {
+    "used": false,
+    "text": "Megan Schmoker LinkedIn profile details: not audited; to be confirmed"
+   }
+  ],
+  "footer": "Gershon Consulting · Talking Points for Finance Montréal · prepared December 3, 2026",
+  "icp_grade": {
+   "letter": "B−",
+   "score": 60,
+   "basis": "criteria",
+   "provisional": false,
+   "headline": "Partial ICP match — 2 of 5 criteria met, 1 partly, 2 not verified.",
+   "detail": "Right industry and an operations contact who said yes to a call; whether LPL is weighing any operations site outside the US is the open question.",
+   "criteria": [
+    {
+     "criterion": "Financial institution in a priority segment (#3 Asset and Wealth Managers)",
+     "must": true,
+     "status": "met",
+     "evidence": "LPL Financial is the largest independent broker-dealer and wealth-management platform in the US."
+    },
+    {
+     "criterion": "Decision-maker on operations or location (Head of Ops, COO, location strategy)",
+     "must": false,
+     "status": "partial",
+     "evidence": "Assistant Vice President, Global Operations: in the operations function, below the Head of Operations level."
+    },
+    {
+     "criterion": "Looking at a new or expanded operations location in North America",
+     "must": true,
+     "status": "unknown",
+     "evidence": "Not verified. A \"Global Operations\" title suggests teams outside the US home offices; to be confirmed on the call."
+    },
+    {
+     "criterion": "Buying trigger: cost reduction or access to skilled bilingual talent",
+     "must": false,
+     "status": "unknown",
+     "evidence": "No public statement found; LPL is integrating large acquisitions, which can create operations capacity needs (to be confirmed)."
+    },
+    {
+     "criterion": "Engaged and open to a meeting",
+     "must": false,
+     "status": "met",
+     "evidence": "Megan wrote she is open to chat in the next couple of weeks and gave her email."
+    }
+   ]
+  }
+ },
+ "send": false
+}

@@ -1,0 +1,237 @@
+{
+ "client": "phitech-bioinformatics",
+ "box_key": "agxzfm1haWxmb29nYWVyQAsSDE9yZ2FuaXphdGlvbiIdYWluYS5hbmRyaWFtYW5nYXNvbkBnbWFpbC5jb20MCxIEQ2FzZRiAgJXq9ZjDCww",
+ "company": "Frederick National Laboratory for Cancer Research",
+ "lead_name": "Marina A. Dobrovolskaia, PhD, MBA, PMP",
+ "lead_role": "Director of Operations",
+ "stage": "Lead",
+ "data": {
+  "header": {
+   "company": "Frederick National Laboratory for Cancer Research (NCI-sponsored federal research lab, Frederick MD)",
+   "person": "Marina A. Dobrovolskaia, PhD, MBA, PMP",
+   "role": "Director of Operations (Nanotechnology Characterization Lab, to be confirmed)",
+   "location": "Frederick, Maryland",
+   "chips": [
+    {
+     "label": "Lead"
+    },
+    {
+     "label": "Agreed to meet",
+     "tone": "good"
+    },
+    {
+     "label": "Busy next week",
+     "tone": "warn"
+    },
+    {
+     "label": "Fit to be confirmed",
+     "tone": "warn"
+    }
+   ],
+   "alert": {
+    "title": "Next step is yours:",
+    "text": "Marina is **busy the week of Dec 7** but free in the **two weeks after**, and asked for **a day and time plus a couple of alternatives** at **marina@mail.nih.gov**. Tunahan offered the week of the 7th, which she cannot do. **Email her with 3 slots between Dec 14 and Dec 23**, ET."
+   },
+   "source_line": "Lead added to Streak on Dec 3, 2026 by Juliana R. Source: LinkedIn messaging (as Tunahan).",
+   "linkedin_url": "https://www.linkedin.com/in/marina-a-dobrovolskaia-ph-d-mba-pmp-14aab0168"
+  },
+  "grade": {
+   "letter": "B",
+   "headline": "**Strong scientific voice**: NCI staff pages, protocols and a long publication record; little social activity found.",
+   "detail": "Marina has public profiles on cancer.gov and frederick.cancer.gov and a Frontiers Loop profile. The lab publishes its characterisation protocols openly. No LinkedIn posts were found in this audit.",
+   "context": "Web-audited Dec 3, 2026; LinkedIn follower counts to be confirmed."
+  },
+  "snapshot": [
+   {
+    "label": "Organisation",
+    "value": "**Frederick National Laboratory for Cancer Research**: the federally funded R&D centre sponsored by the **National Cancer Institute**."
+   },
+   {
+    "label": "Her unit",
+    "value": "**Nanotechnology Characterization Laboratory (NCL)**: free preclinical characterisation of cancer nanomedicines (physicochemical, in vitro, in vivo, immunology). Her staff profile is on the NCL pages."
+   },
+   {
+    "label": "Lead's angle",
+    "value": "Director of Operations: runs the lab's operations; long-standing expert in **nanomaterial immunology and immunotoxicity** (to be confirmed on the profile)."
+   },
+   {
+    "label": "Contact",
+    "value": "marina@mail.nih.gov"
+   },
+   {
+    "label": "PhiTech ICP",
+    "value": "**#6 Government / research** — fit: **partial**. Senior and warm, but NCL is nanomedicine-focused. Best angle: **multi-omics analysis of immune responses** to nanomedicines, or an introduction to FNL genomics groups (to be confirmed)."
+   }
+  ],
+  "in_common": {
+   "best_match": {
+    "name": "Tunahan Cakir",
+    "reason": "Tunahan opened the conversation and Marina answered him personally. He is a systems biologist (omics on networks); she is an immunology scientist: a scientist-to-scientist call."
+   },
+   "items": [
+    "**Both are scientists first:** PhD-level, publication-driven.",
+    "**Cancer focus:** PhiTech covers hereditary cancer; FNL is NCI's lab.",
+    "**No shared employer, school or contact verified** between Tunahan or Saliha and Marina (check LinkedIn)."
+   ]
+  },
+  "lead_with": [
+   {
+    "title": "Omics to read immune responses",
+    "text": "NCL studies how nanomedicines interact with the **immune system**. PhiTech's AI can integrate **transcriptomic and other omics data** to explain those responses at pathway level (fit to be confirmed with Marina)."
+   },
+   {
+    "title": "A bridge to FNL genomics teams",
+    "text": "FNL also hosts large genomics and bioinformatics groups. Ask Marina who there works on **cancer genomics or multi-omics** and would benefit from PhiTech."
+   },
+   {
+    "title": "Small, scientific pilot",
+    "text": "Propose a **joint analysis on a public or published dataset**: fits government rules better than a commercial offer on the first call."
+   }
+  ],
+  "person": {
+   "name": "Marina A. Dobrovolskaia",
+   "text": "Listed in Streak as **Director of Operations** at FNL; holds a **PhD, an MBA and PMP certification** (LinkedIn name). Her staff profiles are on **cancer.gov (NCL) and frederick.cancer.gov**. She is known for research on **nanoparticle interactions with the immune system** and immunotoxicity testing (details to be confirmed from her profile). She told Tunahan she is happy to meet online in two to three weeks."
+  },
+  "company": {
+   "text": "Frederick National Laboratory for Cancer Research is the **only US federally funded research and development centre dedicated to biomedical research**, sponsored by the National Cancer Institute and operated by a contractor (Leidos Biomedical Research, to be confirmed). The **Nanotechnology Characterization Laboratory** there provides preclinical characterisation of nanotechnology-based cancer therapies and publishes its assay protocols."
+  },
+  "financials": {
+   "country": "United States, federal (NCI-sponsored)",
+   "text": "Government-funded; no commercial revenue. Purchases go through **federal contractor procurement** (to be confirmed)."
+  },
+  "history": {
+   "text": "LinkedIn (as Tunahan). Marina: \"Hi Tunahan, I am happy to meet with you online. I am **busy next week but in the following two weeks should have free time**. Please let me know a day and time that works for you and suggest a couple alternatives… Please email me at **marina@mail.nih.gov**.\" Tunahan (Monday): \"I have availability every day the **week of the 7th** between 10–3:30 EST… my colleague will send an invite.\" Box created Dec 3, 2026 by Juliana R, stage Lead. No email sent yet."
+  },
+  "network": {
+   "summary": "No shared network between PhiTech's team and Marina was verified.",
+   "items": [
+    "Your exact number of shared connections with Marina is on her LinkedIn profile. Open it with the button below."
+   ],
+   "link": {
+    "url": "https://www.linkedin.com/in/marina-a-dobrovolskaia-ph-d-mba-pmp-14aab0168",
+    "label": "See your mutual connections with Marina on LinkedIn"
+   }
+  },
+  "posts": [
+   {
+    "when": "Current",
+    "where": "cancer.gov (NCL)",
+    "text": "NCL staff and protocols pages list her profile and the lab's immunology assays.",
+    "use": "Read the immunology assays list before the call."
+   },
+   {
+    "when": "Recent",
+    "where": "LinkedIn (Marina)",
+    "text": "Not audited (to be confirmed).",
+    "use": "Check her recent posts before emailing."
+   }
+  ],
+  "groups": [],
+  "events_attended": [],
+  "hooks": [
+   "Fix the timing: **she cannot do the week of Dec 7**; offer Dec 14–23 slots.",
+   "Ask about NCL's **immunology assays** and where omics data is used.",
+   "Ask who at FNL leads **cancer genomics / bioinformatics**.",
+   "Keep it scientific: offer a **joint analysis**, not a sales demo."
+  ],
+  "industry": [
+   {
+    "title": "Nanomedicine safety",
+    "text": "Immune reactions remain a main hurdle for nanomedicines; multi-omics profiling is a growing way to study them."
+   },
+   {
+    "title": "Federal research and AI",
+    "text": "NCI and its labs are investing in AI-driven analysis of genomic and clinical data."
+   },
+   {
+    "title": "Precision oncology",
+    "text": "Integrating genomics with other omics is moving from research to clinical decision support."
+   }
+  ],
+  "talking_points": [
+   "Where does NCL use **omics data** today when studying immune responses to nanomedicines?",
+   "Would **pathway-level AI analysis** of transcriptomics add value to your immunotoxicity work?",
+   "Which FNL groups work on **cancer genomics or multi-omics** and might want a partner?",
+   "How do collaborations with **outside companies** work at FNL (CRADA, contracts)?",
+   "Would a **joint analysis on a published dataset** be a good first step?"
+  ],
+  "attention": [
+   {
+    "title": "Wrong week offered.",
+    "text": "Tunahan proposed the week of Dec 7; Marina said she is busy then. Correct this in the first email."
+   },
+   {
+    "title": "Weak direct fit.",
+    "text": "NCL is nanomedicine, not genetics. Use the call to find the right FNL team if her unit is not a buyer."
+   },
+   {
+    "title": "Government rules.",
+    "text": "No gifts or paid offers; collaborations go through formal agreements."
+   }
+  ],
+  "sources": [
+   {
+    "used": true,
+    "text": "Streak (Phitech Bioinformatics - LG): box, contact, LinkedIn thread copied by Juliana R (Dec 3, 2026)"
+   },
+   {
+    "used": true,
+    "text": "cancer.gov/nano: NCL staff page and Marina Dobrovolskaia profile; NCL protocols and capabilities"
+   },
+   {
+    "used": true,
+    "text": "frederick.cancer.gov: Marina Dobrovolskaia profile"
+   },
+   {
+    "used": true,
+    "text": "dctd.cancer.gov: About the NCL"
+   },
+   {
+    "used": false,
+    "text": "LinkedIn profile details: not audited; to be confirmed"
+   }
+  ],
+  "footer": "Gershon Consulting · Talking Points for PhiTech Bioinformatics · prepared December 3, 2026",
+  "icp_grade": {
+   "letter": "B+",
+   "score": 75,
+   "basis": "criteria",
+   "provisional": false,
+   "headline": "Partial ICP match — 3 of 5 criteria met, 1 partly, 1 not verified.",
+   "detail": "Warm and senior, but her lab characterises nanomedicines; the fit depends on an omics angle (immune-response profiling) that is still to be confirmed.",
+   "criteria": [
+    {
+     "criterion": "Organisation in a priority segment (pharma, healthcare, biotech, academic, government)",
+     "must": true,
+     "status": "met",
+     "evidence": "Federally funded research lab for the National Cancer Institute (#6 Government / research)."
+    },
+    {
+     "criterion": "Works on genomics / multi-omics for rare disease or hereditary cancer",
+     "must": true,
+     "status": "partial",
+     "evidence": "Cancer research lab; Marina's unit (Nanotechnology Characterization Lab) focuses on nanomedicine safety and immunology, not genomics."
+    },
+    {
+     "criterion": "Decision-maker or research lead",
+     "must": false,
+     "status": "met",
+     "evidence": "Director of Operations at the lab; senior scientist and manager."
+    },
+    {
+     "criterion": "Budget and buying path for a commercial platform",
+     "must": false,
+     "status": "unknown",
+     "evidence": "Federal contractor procurement rules apply; path to be confirmed."
+    },
+    {
+     "criterion": "Engaged and open to a meeting",
+     "must": false,
+     "status": "met",
+     "evidence": "Agreed to meet online in two to three weeks and gave her email."
+    }
+   ]
+  }
+ },
+ "send": false
+}

@@ -1,0 +1,237 @@
+{
+ "client": "phitech-bioinformatics",
+ "box_key": "agxzfm1haWxmb29nYWVyQAsSDE9yZ2FuaXphdGlvbiIdYWluYS5hbmRyaWFtYW5nYXNvbkBnbWFpbC5jb20MCxIEQ2FzZRiAgJXy086iCQw",
+ "company": "Georgetown University Medical Center",
+ "lead_name": "Yuriy Gusev, PhD",
+ "lead_role": "Associate Professor of Bioinformatics, Bioinformatics Lead",
+ "stage": "Lead",
+ "data": {
+  "header": {
+   "company": "Georgetown University Medical Center (Innovation Center for Biomedical Informatics, Washington DC)",
+   "person": "Yuriy Gusev, PhD",
+   "role": "Associate Professor of Bioinformatics, Bioinformatics Lead",
+   "when": "Wednesday, December 9, 2026 · 11:00–11:30 EST · Google Meet",
+   "location": "Washington, DC",
+   "chips": [
+    {
+     "label": "Lead"
+    },
+    {
+     "label": "Call booked Dec 9",
+     "tone": "good"
+    },
+    {
+     "label": "Bioinformatics peer",
+     "tone": "good"
+    },
+    {
+     "label": "Stage still \"Lead\"",
+     "tone": "warn"
+    }
+   ],
+   "alert": {
+    "title": "Call is booked:",
+    "text": "**Wednesday Dec 9, 11:00 EST** (Google Meet, organiser **ozge.guney@phitech.bio**, Yuriy accepted). He asked to \"learn about it via a short call\": prepare a **10-minute overview** and leave 20 minutes for his questions."
+   },
+   "source_line": "Lead added to Streak on Dec 3, 2026 by Juliana R. Source: LinkedIn messaging (as Tunahan) + Calendly booking.",
+   "linkedin_url": "https://www.linkedin.com/in/yurigusev"
+  },
+  "grade": {
+   "letter": "B",
+   "headline": "**Solid academic voice**: faculty pages, center news and an online-course instructor profile; personal social activity to be confirmed.",
+   "detail": "Yuriy has profiles on ICBI and Georgetown Health Informatics pages and an edX instructor bio. ICBI publishes news and code (GitHub org ICBI). No recent LinkedIn posts were audited.",
+   "context": "Web-audited Dec 3, 2026; LinkedIn follower counts to be confirmed."
+  },
+  "snapshot": [
+   {
+    "label": "Organisation",
+    "value": "Georgetown University Medical Center, **Innovation Center for Biomedical Informatics (ICBI)**; supports the **Lombardi Comprehensive Cancer Center** bioinformatics shared resource."
+   },
+   {
+    "label": "Lead's angle",
+    "value": "**Bioinformatics Lead** and Associate Professor: runs genomic and multi-omics analyses for research projects; a hands-on technical evaluator."
+   },
+   {
+    "label": "Meeting",
+    "value": "Wed **Dec 9, 11:00–11:30 EST**, Google Meet, with Özge Güney."
+   },
+   {
+    "label": "Contact",
+    "value": "yg63@georgetown.edu"
+   },
+   {
+    "label": "PhiTech ICP",
+    "value": "**#4 Academic research** — fit: **good**. Same science (multi-omics, cancer genomics). Likely outcome: **research collaboration, grant partnership or pilot**, not a quick license."
+   }
+  ],
+  "in_common": {
+   "best_match": {
+    "name": "Tunahan Cakir",
+    "reason": "Tunahan opened the conversation; he is a systems biologist working on omics networks, the same craft as Yuriy."
+   },
+   "items": [
+    "**Same science:** multi-omics analysis and bioinformatics for cancer and disease.",
+    "**He chose the call quickly:** offered Wednesday 11 am or 1 pm, or Friday.",
+    "**No shared employer, school or contact verified** (check LinkedIn)."
+   ]
+  },
+  "lead_with": [
+   {
+    "title": "Multi-omics integration that saves analyst time",
+    "text": "ICBI runs analyses for many cancer-center projects. Show how **PhiTech's AI integrates genomics, transcriptomics and other omics** and prioritises variants and pathways, freeing his team for the science."
+   },
+   {
+    "title": "Hereditary cancer and rare disease",
+    "text": "PhiTech's focus areas match Lombardi's **hereditary cancer** work (to be confirmed). Offer a **case study** on a public cohort."
+   },
+   {
+    "title": "Grant and publication partner",
+    "text": "Academic leads value **co-authored papers and joint grant applications** (NIH). Propose a collaboration model, not just a license."
+   }
+  ],
+  "person": {
+   "name": "Yuriy Gusev",
+   "text": "**Associate Professor of Bioinformatics** and **Bioinformatics Lead** at Georgetown (Streak), with a faculty profile at the **Innovation Center for Biomedical Informatics** and listing on Georgetown Health Informatics faculty pages. He also has an **edX instructor profile** (Georgetown online course; topic to be confirmed). He replied to Tunahan that he would like to learn about PhiTech \"via a short call\" and offered Wednesday 11 am or 1 pm or Friday 1 pm."
+  },
+  "company": {
+   "text": "Georgetown University Medical Center (Washington, DC) hosts the **Lombardi Comprehensive Cancer Center** (NCI-designated) and the **Innovation Center for Biomedical Informatics (ICBI)**, which provides bioinformatics, data integration and informatics tools to researchers, and maintains open-source code (GitHub: ICBI). ICBI also teaches in the Georgetown health informatics programs."
+  },
+  "financials": {
+   "country": "United States, private university",
+   "text": "Academic; research funded largely by grants (NIH/NCI). Budget for tools usually comes from **grants or core-facility fees** (to be confirmed)."
+  },
+  "history": {
+   "text": "LinkedIn (as Tunahan). Yuriy: \"Sure – I would like to learn about it via a short call. I am available next week – on Monday or Wednesday am. Please send me details via my work email: yg63 at georgetown.edu.\" Then: \"Wednesday at 11 am or 1 pm works the best, and also Friday at 1pm.\" Tunahan: \"My colleague just sent over the invite for next Wednesday.\" **Calendly booking: Wed Dec 9, 16:00–16:30 UTC (11:00 EST), organiser ozge.guney@phitech.bio, accepted.** Box created Dec 3, 2026 by Juliana R, still at stage Lead."
+  },
+  "network": {
+   "summary": "No shared network between PhiTech's team and Yuriy was verified.",
+   "items": [
+    "Lombardi Comprehensive Cancer Center researchers are ICBI's internal clients: ask which projects need multi-omics help.",
+    "Your exact number of shared connections with Yuriy is on his LinkedIn profile. Open it with the button below."
+   ],
+   "link": {
+    "url": "https://www.linkedin.com/in/yurigusev",
+    "label": "See your mutual connections with Yuriy on LinkedIn"
+   }
+  },
+  "posts": [
+   {
+    "when": "Current",
+    "where": "icbi.georgetown.edu",
+    "text": "ICBI faculty profile and center news page.",
+    "use": "Skim the news page for a recent project to mention."
+   },
+   {
+    "when": "Current",
+    "where": "edX",
+    "text": "Instructor profile for a Georgetown course.",
+    "use": "Ice-breaker: ask about teaching bioinformatics online."
+   }
+  ],
+  "groups": [],
+  "events_attended": [],
+  "hooks": [
+   "Keep the demo to **10 minutes**: he asked for a \"short call\".",
+   "Ask which **Lombardi projects** need multi-omics integration now.",
+   "Offer a **joint analysis on a public cancer cohort**.",
+   "Mention openness to **co-authorship and NIH grant partnership**.",
+   "Ask about ICBI's **open-source tools** and where PhiTech could plug in."
+  ],
+  "industry": [
+   {
+    "title": "Multi-omics goes mainstream",
+    "text": "Cancer centers increasingly combine genomic, transcriptomic and clinical data; integration is the bottleneck."
+   },
+   {
+    "title": "AI in academic cores",
+    "text": "Bioinformatics cores adopt AI tools to handle growing project volume with flat staff."
+   },
+   {
+    "title": "Grant-funded adoption",
+    "text": "Academic tool adoption often rides on NIH grants that name an industry partner."
+   }
+  ],
+  "talking_points": [
+   "Which **multi-omics projects** at Lombardi or ICBI take the most analyst time today?",
+   "Which tools and pipelines do you use now for **variant interpretation and pathway analysis**?",
+   "Would a **side-by-side analysis** on a public cohort be useful to evaluate PhiTech?",
+   "Are there upcoming **NIH grant applications** where an industry partner would help?",
+   "How do tools get funded at ICBI: **core fees, grants or department budget**?",
+   "Who else should join a second meeting (Lombardi PIs, ICBI leadership)?"
+  ],
+  "attention": [
+   {
+    "title": "Update Streak.",
+    "text": "A call is booked for Dec 9 but the box is still at **Lead**. Move it to the meeting stage."
+   },
+   {
+    "title": "Peer, not buyer.",
+    "text": "He runs bioinformatics himself; avoid pitching PhiTech as a replacement for his team."
+   },
+   {
+    "title": "Short call.",
+    "text": "30 minutes on the calendar; end with one clear next step (data, pilot or second call)."
+   }
+  ],
+  "sources": [
+   {
+    "used": true,
+    "text": "Streak (Phitech Bioinformatics - LG): box, contact, LinkedIn thread copied by Juliana R, Calendly event for Dec 9, 2026"
+   },
+   {
+    "used": true,
+    "text": "icbi.georgetown.edu: Yuriy Gusev profile, ICBI faculty and staff, news"
+   },
+   {
+    "used": true,
+    "text": "healthinformatics.georgetown.edu faculty page; lombardi.georgetown.edu Bioinformatics Shared Resource; edX instructor bio"
+   },
+   {
+    "used": false,
+    "text": "LinkedIn profile details: not audited; to be confirmed"
+   }
+  ],
+  "footer": "Gershon Consulting · Talking Points for PhiTech Bioinformatics · prepared December 3, 2026",
+  "icp_grade": {
+   "letter": "A",
+   "score": 90,
+   "basis": "criteria",
+   "provisional": false,
+   "headline": "Strong ICP match — 4 of 5 criteria met, 1 partly.",
+   "detail": "Strong scientific fit and a booked call; he runs bioinformatics himself, so frame it as collaboration.",
+   "criteria": [
+    {
+     "criterion": "Organisation in a priority segment (#4 Academic research)",
+     "must": true,
+     "status": "met",
+     "evidence": "Georgetown University Medical Center, Innovation Center for Biomedical Informatics (ICBI)."
+    },
+    {
+     "criterion": "Works on genomics / multi-omics for disease or cancer",
+     "must": true,
+     "status": "met",
+     "evidence": "ICBI and the Lombardi Comprehensive Cancer Center bioinformatics resource analyse genomic and multi-omics data."
+    },
+    {
+     "criterion": "Decision-maker or research lead (PI, department chair)",
+     "must": false,
+     "status": "met",
+     "evidence": "Associate Professor and Bioinformatics Lead."
+    },
+    {
+     "criterion": "Need for an outside AI multi-omics platform",
+     "must": false,
+     "status": "partial",
+     "evidence": "Runs its own bioinformatics; a collaboration or tool partnership is more likely than a purchase."
+    },
+    {
+     "criterion": "Engaged, meeting booked",
+     "must": false,
+     "status": "met",
+     "evidence": "Call booked Wednesday Dec 9, 11:00 EST with Özge Güney (Calendly, Google Meet)."
+    }
+   ]
+  }
+ },
+ "send": false
+}

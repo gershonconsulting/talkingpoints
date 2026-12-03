@@ -1,0 +1,241 @@
+{
+ "client": "mabsilico",
+ "box_key": "agxzfm1haWxmb29nYWVyMwsSDE9yZ2FuaXphdGlvbiIQb2F0dGlhQGdtYWlsLmNvbQwLEgRDYXNlGICAler2s9ULDA",
+ "company": "MindWalk Holdings Corp.",
+ "lead_name": "Shawn Shortill, PhD",
+ "lead_role": "Director of Product Management",
+ "stage": "Lead",
+ "data": {
+  "header": {
+   "company": "MindWalk Holdings Corp. (formerly ImmunoPrecise Antibodies; AI-driven antibody discovery)",
+   "person": "Shawn Shortill, PhD",
+   "role": "Director of Product Management",
+   "location": "West coast of Canada, Pacific Time (his message)",
+   "chips": [
+    {
+     "label": "Lead"
+    },
+    {
+     "label": "Asked for meeting options",
+     "tone": "good"
+    },
+    {
+     "label": "Same field: AI antibodies",
+     "tone": "warn"
+    },
+    {
+     "label": "Pacific Time"
+    }
+   ],
+   "alert": {
+    "title": "Book it now:",
+    "text": "Shawn asked Vincent to **\"suggest a few meeting options that work for you next week\"** (Pacific Time) and gave **sshortill@mindwalkai.com**. Vincent said **Zak** would email. **Zak emails today** with 3 slots for the week of Dec 7, in PT (late afternoon in France = morning in Vancouver)."
+   },
+   "source_line": "Lead added to Streak on Dec 3, 2026 by Juliana R. Source: LinkedIn messaging (as Vincent).",
+   "linkedin_url": "https://www.linkedin.com/in/shawnshortill"
+  },
+  "grade": {
+   "letter": "B+",
+   "headline": "**Very active company voice**: frequent press releases, investor material and trade coverage; Shawn's own activity to be confirmed.",
+   "detail": "MindWalk issues regular releases (B Cell Llama nanobody platform, TDP-43 discovery Jan 2026, leadership hires), publishes earnings-call transcripts and investor decks, and is picked up by Business Wire, Barchart, Finviz and Seeking Alpha. No public posts by Shawn were found in this audit.",
+   "context": "Web-audited Dec 3, 2026; LinkedIn follower counts to be confirmed."
+  },
+  "snapshot": [
+   {
+    "label": "Company",
+    "value": "**AI + wet-lab antibody discovery** company, renamed from ImmunoPrecise Antibodies in 2025; calls itself \"bio-native AI\". Platforms: **LensAI** and **B Cell Llama** (nanobodies)."
+   },
+   {
+    "label": "Size",
+    "value": "Record **US$7.6M quarterly revenue** (+45%) reported Sep 2025; listed in the US; joined the **Russell 3000E** (2026). Headcount to be confirmed."
+   },
+   {
+    "label": "Lead's angle",
+    "value": "**Director of Product Management**: decides what goes into MindWalk's platform offer, so he is the right person for a **tool or data partnership**."
+   },
+   {
+    "label": "Contact",
+    "value": "sshortill@mindwalkai.com"
+   },
+   {
+    "label": "MAbSilico ICP",
+    "value": "**#1 Biotech** — fit: **partial**. Antibody discovery is MindWalk's core, but it also sells AI antibody services: position MAbSilico's **in silico epitope and developability tools as a complement** (partner, benchmark or licensing), not a replacement."
+   }
+  ],
+  "in_common": {
+   "best_match": {
+    "name": "Vincent Puard",
+    "reason": "Vincent ran the LinkedIn exchange; Shawn replied \"I'd be glad to hear more\" and \"Looking forward to hearing what your team is working on.\""
+   },
+   "items": [
+    "**Same field:** AI for antibody discovery and design.",
+    "**Curious peer:** Shawn explicitly wants to hear what MAbSilico is working on.",
+    "**No shared employer, school or contact verified** between Vincent and Shawn (check LinkedIn)."
+   ]
+  },
+  "lead_with": [
+   {
+    "title": "Complement, not compete",
+    "text": "MindWalk generates and screens binders (LensAI, B Cell Llama). MAbSilico's **in silico epitope mapping and developability profiling** can sit next to that to de-risk candidates before wet-lab work."
+   },
+   {
+    "title": "Nanobodies and bispecifics need early profiling",
+    "text": "MindWalk pitches B Cell Llama for the **bispecific and cell-therapy era**. Formats like these benefit from early developability checks; ask where their workflow has gaps (to be confirmed)."
+   },
+   {
+    "title": "A blinded benchmark",
+    "text": "Propose a small **side-by-side test on a public target**: a low-risk way for a product leader to judge fit before any commercial talk."
+   }
+  ],
+  "person": {
+   "name": "Shawn Shortill, PhD",
+   "text": "Listed in Streak as **Director of Product Management** at MindWalk (email @mindwalkai.com). Holds a **PhD** (field to be confirmed) and is based on the **west coast of Canada** (Pacific Time). He accepted Vincent's invitation, asked for meeting options for next week and said he looks forward to hearing what the team is working on. Previous roles and tenure **to be confirmed** on his LinkedIn profile."
+  },
+  "company": {
+   "text": "MindWalk Holdings Corp. is the new name (2025) of **ImmunoPrecise Antibodies**, a contract antibody discovery company that added an AI layer (LensAI). It runs discovery services for pharma and biotech and its own pipeline. 2026 news: **B Cell Llama** nanobody discovery platform; a discovery targeting **pathogenic TDP-43** in neurodegenerative disease (Jan 2026); **Thomas Lynch** appointed Chief Business Officer; stronger **Boston-based development leadership** as the pipeline moves toward preclinical efficacy studies; inclusion in the Russell 3000E."
+  },
+  "financials": {
+   "country": "Listed company (US market)",
+   "text": "Reported **record quarterly revenue of US$7.6M, up 45%**, with margin expansion and narrowed losses (Business Wire, Sep 15, 2025). Later quarters **to be confirmed** from the investor site."
+  },
+  "history": {
+   "text": "LinkedIn (as Vincent). Shawn: \"Nice to connect with you, thanks for the invitation. I'd be glad to hear more, I'm based on the west coast of Canada so Pacific Time, please suggest a few meeting options that work for you next week.\" Vincent (Monday): \"My colleague **Zak** can connect via email to set something up. What's the best email?\" Shawn: \"**sshortill@mindwalkai.com**. Looking forward to hearing what your team is working on.\" Box created Dec 3, 2026 by Juliana R, stage Lead. No email sent yet."
+  },
+  "network": {
+   "summary": "No shared network between Vincent and Shawn was verified.",
+   "items": [
+    "MindWalk leaders who could back a partnership: **Thomas Lynch** (CBO) and the Boston development team (names to be confirmed).",
+    "Your exact number of shared connections with Shawn is on his LinkedIn profile. Open it with the button below."
+   ],
+   "link": {
+    "url": "https://www.linkedin.com/in/shawnshortill",
+    "label": "See your mutual connections with Shawn on LinkedIn"
+   }
+  },
+  "posts": [
+   {
+    "when": "Jan 14, 2026",
+    "where": "Business Wire",
+    "text": "MindWalk validates its platform with a discovery targeting pathogenic TDP-43.",
+    "use": "Ask how they check **developability** of hits like this."
+   },
+   {
+    "when": "2026",
+    "where": "Barchart / MedPath",
+    "text": "B Cell Llama nanobody discovery platform for bispecifics and cell therapy.",
+    "use": "Open on **nanobody developability** as a joint-interest topic."
+   },
+   {
+    "when": "Recent",
+    "where": "LinkedIn (Shawn)",
+    "text": "Not audited (to be confirmed).",
+    "use": "Check his posts before the call."
+   }
+  ],
+  "groups": [],
+  "events_attended": [],
+  "hooks": [
+   "Answer his question first: **one slide on what MAbSilico is working on**.",
+   "Offer **3 slots in Pacific Time** for the week of Dec 7.",
+   "Position as a **partner/benchmark**, not a vendor pitch: he is a product manager scouting tools.",
+   "Ask about **LensAI's gaps** (epitope, developability, immunogenicity).",
+   "Mention MAbSilico is **European (France)**: a different data and method base from MindWalk's own."
+  ],
+  "industry": [
+   {
+    "title": "AI-designed biologics reach the bench",
+    "text": "2026 coverage notes that AI-designed biologics are moving from screen to wet-lab tests, raising the bar on early profiling."
+   },
+   {
+    "title": "Nanobodies and bispecifics",
+    "text": "Newer formats push demand for developability and epitope prediction tools."
+   },
+   {
+    "title": "Platforms partner",
+    "text": "AI discovery companies increasingly combine tools from several vendors rather than build everything."
+   }
+  ],
+  "talking_points": [
+   "Where in the MindWalk workflow is **developability or epitope prediction** still manual or slow?",
+   "Does LensAI cover **nanobody and bispecific formats** the same way as classic IgGs?",
+   "Would a **blinded benchmark** on a public target be useful to your product team?",
+   "How do you choose **outside tools or data partners** for the platform?",
+   "Who would sponsor a partnership: product, R&D or business development (Thomas Lynch)?",
+   "What timeline is your **preclinical pipeline** on, and where are bottlenecks?"
+  ],
+  "attention": [
+   {
+    "title": "Possible competitor.",
+    "text": "MindWalk sells AI antibody discovery services. Share method level only until there is an NDA."
+   },
+   {
+    "title": "Time zones.",
+    "text": "Pacific Time is 9 hours behind France. Propose late-afternoon French slots."
+   },
+   {
+    "title": "Email still to send.",
+    "text": "Vincent promised Zak would email. Make sure it goes out this week so the \"next week\" window is not missed."
+   }
+  ],
+  "sources": [
+   {
+    "used": true,
+    "text": "Streak (MAbSilico - LG): box, contact, LinkedIn thread copied by Juliana R (Dec 3, 2026)"
+   },
+   {
+    "used": true,
+    "text": "Business Wire: MindWalk (formerly ImmunoPrecise Antibodies) record US$7.6M quarterly revenue (Sep 15, 2025); TDP-43 discovery (Jan 14, 2026)"
+   },
+   {
+    "used": true,
+    "text": "Barchart / MedPath: B Cell Llama nanobody platform; Investing.com: Thomas Lynch CBO; Finviz: Boston development leadership; Webull: Russell 3000E"
+   },
+   {
+    "used": false,
+    "text": "Shawn Shortill LinkedIn profile details: not audited; to be confirmed"
+   }
+  ],
+  "footer": "Gershon Consulting · Talking Points for MAbSilico · prepared December 3, 2026",
+  "icp_grade": {
+   "letter": "B+",
+   "score": 70,
+   "basis": "criteria",
+   "provisional": false,
+   "headline": "Partial ICP match — 2 of 5 criteria met, 3 partly.",
+   "detail": "Same field and a warm reply, but MindWalk sells AI antibody discovery too: treat it as a partner or benchmark conversation.",
+   "criteria": [
+    {
+     "criterion": "Biotech or pharma with an antibody discovery program (#1 Biotech)",
+     "must": true,
+     "status": "met",
+     "evidence": "MindWalk (formerly ImmunoPrecise Antibodies) runs antibody and nanobody discovery and its own therapeutic pipeline."
+    },
+    {
+     "criterion": "Decision-maker (CEO, CSO, Head of Research)",
+     "must": false,
+     "status": "partial",
+     "evidence": "Director of Product Management: shapes the platform offer; not the research budget owner."
+    },
+    {
+     "criterion": "Needs to speed up or de-risk antibody discovery",
+     "must": false,
+     "status": "partial",
+     "evidence": "Has its own AI platform (LensAI); need for outside in silico tools is to be confirmed. Partnership is more likely than a purchase."
+    },
+    {
+     "criterion": "US presence",
+     "must": false,
+     "status": "partial",
+     "evidence": "Boston-based development leadership reported; Shawn is on the west coast of Canada."
+    },
+    {
+     "criterion": "Engaged and open to a meeting",
+     "must": false,
+     "status": "met",
+     "evidence": "Asked for meeting options next week and gave his work email."
+    }
+   ]
+  }
+ },
+ "send": false
+}
