@@ -137,6 +137,10 @@ export async function emailBrief(env, clientRow, brief, { force = false, subject
   const plan = planBriefEmail(to, applyTemplate(brief.data, await getTemplate(env, clientRow.id)));
   const date = subjectDate || new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
   const who = { client_id: clientRow.id, box_key: brief.box_key, company: brief.company, lead_name: brief.lead_name, sent_by: sentBy || (weekly ? 'friday run' : subjectDate ? 'meeting run' : 'daily run'), to };
+  // Duplicate guard (2026-12-02: the DUKE Analytics brief reached Olivier twice, 8 minutes apart).
+  // 1) ledger: the same lead already went to the same recipients in the last 24 h -> skip;
+  // 2) Resend Idempotency-Key per recipient set + lead + day, so two runs racing past the ledger still send once.
+  if (await alreadySentRecently(env, brief.box_key, to)) return false;
   try {
     await sendEmail(env, {
       to,
@@ -144,11 +148,30 @@ export async function emailBrief(env, clientRow, brief, { force = false, subject
       subject: briefSubject(clientRow.name, brief.company, brief.lead_name, date),
       html: renderBrief(plan.data),
       text: renderBriefText(plan.data),
+      idempotencyKey: briefIdempotencyKey(brief.box_key, to),
     });
   } catch (e) { await logSend(env, { ...who, status: 'failed', error: e.message || e }); throw e; }
   await logSend(env, who);
   await env.DB.prepare("UPDATE briefs SET emailed_at = datetime('now') WHERE box_key = ?").bind(brief.box_key).run();
   return true;
+}
+
+// Resend Idempotency-Key (valid 24 h, max 256 chars): lead + sorted recipient set + UTC day.
+export function briefIdempotencyKey(boxKey, to, now = new Date()) {
+  const rcpt = [...new Set((Array.isArray(to) ? to : [to]).map((x) => String(x).trim().toLowerCase()).filter(Boolean))].sort().join(',');
+  let h = 5381; for (const c of rcpt) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0;
+  return `brief-${String(boxKey).slice(0, 150)}-${h.toString(36)}-${now.toISOString().slice(0, 10)}`;
+}
+
+// True when send_log shows this lead already sent (status 'sent') to exactly this recipient set within 24 h.
+export async function alreadySentRecently(env, boxKey, to) {
+  try {
+    const want = [...new Set(to.map((x) => String(x).trim().toLowerCase()))].sort().join(',');
+    const { results = [] } = await env.DB.prepare(
+      "SELECT to_list FROM send_log WHERE box_key = ? AND status = 'sent' AND created_at >= datetime('now', '-24 hours')"
+    ).bind(boxKey).all();
+    return results.some((r) => String(r.to_list || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean).sort().join(',') === want);
+  } catch { return false; } // the ledger must never block a send
 }
 
 // ---------- Held for review (2026-11-23, AbelZeta) ----------
