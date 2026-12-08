@@ -1,5 +1,5 @@
 # Talking Points (talkingpoints.gershon.ai) — status
-Last updated: 2026-12-02 · v1.18.0 (hourly run split into short calls — no more 2-min timeout) · deploy: push/merge to main → .github/workflows/deploy.yml (Pages project gershon-talkingpoints)
+Last updated: 2026-12-07 · v1.19.0 (POST /api/matrix-stats for the weekly platform status report) · deploy: push/merge to main → .github/workflows/deploy.yml (Pages project gershon-talkingpoints)
 Release: edit VERSION, run `node scripts/version.mjs sync` (updates every copy), `node scripts/version.mjs check` must pass.
 
 ## Runs (hourly GitHub cron → POST /api/cron/run)
@@ -10,6 +10,7 @@ Release: edit VERSION, run `node scripts/version.mjs sync` (updates every copy),
 - Friday report: first run from 6 PM NY Friday (Saturday fallback) → report@gershonconsulting.com, number sent per client. Once per date: atomic claim row WEEKLY_REPORT_SENT:<date> + Resend Idempotency-Key tp-report-<date>.
 
 ## ✅ Done
+- ✅ v1.19.0 (2026-12-07) POST /api/matrix-stats: Talking Points column in the Monday "Client by Gershon.ai ; Platforms Status" report (Olivier: "We are now missing Gauge and Talking Points status"). Same contract/secret hash as Social. Green = ≥1 talking point sent in 30 days, orange = built but never sent, red = nothing in 30 days or no client. People match via their own (non-admin) member email, else the client name. functions/_matrix.js, test/matrix_stats.test.mjs.
 - ✅ v1.18.0 (2026-12-02) Hourly run fixed: since Nov 30 every GitHub cron run failed ("App not reachable" after ~2m10s — one request for all clients timed out once each talking point ran ~30 research calls), so nothing was built or sent from Nov 26 (BioNTech SE / Meteor missed its Dec 2 call). /api/cron/run now takes ?step=plan|leads|meetings|send|reports&client=<slug>&budget=N; cron.yml makes one short call per client and step, retries leads until done (8 max per client), a failed call never stops the others; two schedule slots per hour (:07 and :37) because GitHub skips scheduled runs; concurrency guard. test/cron_steps.test.mjs.
 - ✅ v1.17.2 (2026-11-27) GC sender rule: internal-only mail = "GC Talking Points" (reports, held-for-review, engine-test, all-Gershon briefs); client-bound = "Gershon Consulting", unchanged. Safety net internalSender() in sendEmail. test/internal_sender.test.mjs; 75/75.
 - ✅ v1.17.1 (2026-11-26) Kawartha Dairy / Lou Russo (Altavia) talking point, "D at best": it was the pre-v1.16 engine (built Nov 25 20:15 ET, held, never sent to Anne). Rebuilt with v1.17.0 (OpenAI gpt-5): ICP B, social B−*, quality OK — but events were US shows. Fix: events follow the client's ICP market (targetMarket in _research.js). 69/69 tests.
