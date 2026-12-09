@@ -17,7 +17,8 @@ export const REPORT_NUMBER = 21;
 // Brief keys that are for Gershon only (see _render.js for the brief JSON).
 // attention = "Needs your attention" (Streak / CRM data flags); the others are reserved for internal
 // notes so the research step can add them without leaking.
-export const INTERNAL_SECTIONS = ['attention', 'internal', 'internal_notes', 'crm_flags', 'streak_flags'];
+// mirror = "Their words" (v1.20.0): Gershon's own call preparation, never sent to a client.
+export const INTERNAL_SECTIONS = ['attention', 'mirror', 'internal', 'internal_notes', 'crm_flags', 'streak_flags'];
 
 const SENDER = 'talkingpoints@gershon.ai';
 export const FROM_INTERNAL = `GC Talking Points <${SENDER}>`;
