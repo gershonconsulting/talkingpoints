@@ -64,11 +64,17 @@ export const shortDate = (date) => cleanPart(date).replace(/^([A-Za-z]{3})[A-Za-
 
 // Talking point subject, e.g.
 // "Talking Points by Gershon.AI - Finance Montréal - Talking points Morningstar - Mark Rooman · Dec 2"
-// flag: optional first Major element, e.g. "⚠ Held, not sent to client" (Olivier-only mails).
+// flag: optional first Major element, ONLY for a real problem (starts with "⚠ "). Status text goes in the footer (withStatusFooter).
 export const briefSubject = (clientName, company, name, date, { what, flag } = {}) =>
   gaSubject('Talking Points', clientLabel(clientName) || 'Gershon Consulting',
     what || (cleanPart(company) ? `Talking points ${cleanPart(company)}` : 'Talking points'),
     [flag, name || 'New lead', shortDate(date)]);
+
+// Internal-only status text ("Held, not sent to client", "Test ...") lives in the email footer, not the subject.
+export const withStatusFooter = (data, note) => ({
+  ...data,
+  footer: `${note} · ${data?.footer || 'Gershon Consulting · Talking Points'}`,
+});
 
 // Everything sendEmail needs except html/text rendering.
 export function planBriefEmail(to, data) {

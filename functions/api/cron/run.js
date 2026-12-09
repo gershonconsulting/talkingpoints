@@ -2,7 +2,7 @@ import { json, streak, clientStreakKey, getSettings, rowToBrief, scheduledOnly, 
 import { emailBrief, samePipeline, recipients, REVIEW_TO } from '../../_brief.js';
 import { sendEmail, logSend } from '../../_lib.js';
 import { renderBrief, renderBriefText } from '../../_render.js';
-import { planBriefEmail, briefSubject } from '../../_audience.js';
+import { planBriefEmail, briefSubject, withStatusFooter } from '../../_audience.js';
 import { getTemplate, applyTemplate } from '../../_template.js';
 import { googleAccessToken, listEvents } from '../../_google.js';
 import { fridayRun, sameDayStart, sameDayCutoff, sameDayEligible } from '../../_weekly.js';
@@ -223,12 +223,13 @@ async function sendForReview(env, clientRow, brief) {
   };
   const date = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
   const who = { client_id: clientRow.id, box_key: brief.box_key, company: brief.company, lead_name: brief.lead_name, sent_by: 'review (rebuilt)', to: REVIEW_TO };
+  const reviewData = withStatusFooter(data, 'For review, not sent to client');
   await sendEmail(env, {
     to: REVIEW_TO,
     from: 'GC Talking Points <talkingpoints@gershon.ai>',
-    subject: briefSubject(clientRow.name, brief.company, brief.lead_name, date, { flag: 'For review, not sent to client' }),
-    html: renderBrief(data),
-    text: renderBriefText(data),
+    subject: briefSubject(clientRow.name, brief.company, brief.lead_name, date, {}),
+    html: renderBrief(reviewData),
+    text: renderBriefText(reviewData),
     idempotencyKey: `review-${brief.box_key}`,
   });
   await logSend(env, { ...who, status: 'review' });
