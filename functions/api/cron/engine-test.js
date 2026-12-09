@@ -2,7 +2,7 @@ import { json, sendEmail } from '../../_lib.js';
 import { buildAutoBrief } from '../../_auto.js';
 import { applyTemplate, getTemplate } from '../../_template.js';
 import { renderBrief, renderBriefText } from '../../_render.js';
-import { briefSubject, FROM_INTERNAL } from '../../_audience.js';
+import { briefSubject, withStatusFooter, FROM_INTERNAL } from '../../_audience.js';
 
 // POST /api/cron/engine-test (Bearer INGEST_TOKEN or the repo's GitHub OIDC token, see _middleware.js)
 // { client: <slug>, box_key, email?: true } — builds the talking point for one Streak lead with the
@@ -25,7 +25,8 @@ export async function onRequestPost({ request, env }) {
   let emailed = false;
   if (b.email) {
     const date = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
-    await sendEmail(env, { to: [TEST_TO], from: FROM_INTERNAL, subject: briefSubject(client.name, brief.company, brief.lead_name, date, { flag: `Engine test v${b.version || ''}, not sent to client` }), html: renderBrief(data), text: renderBriefText(data) });
+    const testData = withStatusFooter(data, `Engine test v${b.version || ''}, not sent to client`);
+    await sendEmail(env, { to: [TEST_TO], from: FROM_INTERNAL, subject: briefSubject(client.name, brief.company, brief.lead_name, date, {}), html: renderBrief(testData), text: renderBriefText(testData) });
     emailed = true;
   }
   return json({ ok: true, ms: Date.now() - t0, emailed, company: brief.company, lead: brief.lead_name, quality: data.quality, stats: data.research_stats, grade: data.grade, data });
