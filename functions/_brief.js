@@ -3,7 +3,7 @@ import { loadLead, generateBrief, sendEmail, rowToBrief, clientStreakKey, getSet
 import { lookupFinancials } from './_financials.js';
 import { renderBrief, renderBriefText } from './_render.js';
 import { splitTypoEmails } from './_email.js';
-import { planBriefEmail, briefSubject } from './_audience.js';
+import { planBriefEmail, briefSubject, withStatusFooter } from './_audience.js';
 import { getTemplate, applyTemplate } from './_template.js';
 import { briefQuality } from './_auto.js';
 import { AUTO_SEND_PAUSED } from './_weekly.js';
@@ -195,13 +195,14 @@ export async function holdForReview(env, clientRow, brief) {
   };
   const date = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
   const who = { client_id: clientRow.id, box_key: brief.box_key, company: brief.company, lead_name: brief.lead_name, sent_by: 'held for review', to: REVIEW_TO };
+  const heldData = withStatusFooter(data, 'Held, not sent to client');
   try {
     await sendEmail(env, {
       to: REVIEW_TO,
       from: 'GC Talking Points <talkingpoints@gershon.ai>',
-      subject: briefSubject(clientRow.name, brief.company, brief.lead_name, date, { flag: '⚠ Held, not sent to client' }),
-      html: renderBrief(data),
-      text: renderBriefText(data),
+      subject: briefSubject(clientRow.name, brief.company, brief.lead_name, date, {}),
+      html: renderBrief(heldData),
+      text: renderBriefText(heldData),
       idempotencyKey: `held-${brief.box_key}`,
     });
   } catch (e) { await logSend(env, { ...who, status: 'failed', error: e.message || e }); throw e; }
