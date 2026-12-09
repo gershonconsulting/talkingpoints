@@ -15,6 +15,7 @@
 //   company:    { text },
 //   financials: { country, text },                 // only when public data exists
 //   history:    { text },
+//   mirror:     { key_words:[ "…" ], sentences:[{ quote, move, move_label, say }] }   // internal only (see _audience.js)
 //   network:    { summary, items:[ "…" ], link:{ url, label } },                  // connections in common with the client user
 //   posts:      [{ when, where, text, use }],                 // what the lead posted / shared recently
 //   groups:     [{ name, members, note }],                    // LinkedIn groups
@@ -138,6 +139,18 @@ ${(ic.items || []).map((t) => `<div style="font-size:13px;color:${C.body};line-h
   if (has(d.financials) && d.financials.text) out.push(card(`${label(`Financials & ownership${d.financials.country ? ` (${d.financials.country})` : ''}`)}${para(d.financials.text)}`)); else if (!off.has('financials')) { out.push(gap('Financials & ownership', 'No public financials found.')); d.gaps.push('financials'); }
   if (has(d.history)) out.push(card(`${label('Previous conversation')}${para(d.history.text)}`)); else if (!off.has('history')) { out.push(gap('Previous conversation', 'No previous conversation logged in Streak.')); d.gaps.push('history'); }
 
+  // 9a. Their words (v1.20.0) — internal only; no card when there is nothing to mirror.
+  if (has(d.mirror) && (has(d.mirror.key_words) || has(d.mirror.sentences))) {
+    const m = d.mirror;
+    const kw = (m.key_words || []).map((w) => `<span style="display:inline-block;background:${C.chip};color:${C.ink};font-size:12px;font-weight:700;padding:4px 10px;border-radius:12px;margin:0 6px 6px 0;">${esc(w)}</span>`).join('');
+    const rows = (m.sentences || []).map((s, i, a) =>
+      `<div style="${i < a.length - 1 ? `padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid ${C.line};` : ''}">
+<div style="font-size:13px;color:${C.ink};line-height:1.6;font-style:italic;padding-left:14px;border-left:3px solid ${C.brand};">“${esc(s.quote)}”</div>
+<div style="font-size:13px;color:${C.body};line-height:1.6;margin-top:6px;"><strong style="color:${C.brand};">${esc(s.move_label || 'Mirror')}:</strong> ${fmt(s.say)}</div></div>`).join('');
+    out.push(card(`${label('Their words — mirror them', C.brand)}${kw ? `<div style="margin-bottom:${rows ? '14' : '0'}px;">${kw}</div>` : ''}${rows}
+<div style="font-size:11px;color:${C.faint};margin-top:10px;font-style:italic;line-height:1.5;">Copied word for word from the previous conversation logged in Streak. Repeat their words, then stay silent.</div>`, { border: C.brand }));
+  }
+
   // v1.16.0: the research engine cannot read signed-in LinkedIn data. When none of the four LinkedIn
   // sections has data, one line says so instead of four "not checked" cards.
   const liKeys = ['network', 'posts', 'groups', 'events_attended'];
@@ -233,6 +246,8 @@ export function renderBriefText(d = {}) {
   if (d.person?.text) lines.push('', `THE PERSON — ${d.person.name || ''}`, d.person.text);
   if (d.company?.text) lines.push('', 'THE COMPANY', d.company.text);
   if (d.history?.text) lines.push('', 'PREVIOUS CONVERSATION', d.history.text);
+  if (d.mirror?.key_words?.length) lines.push('', 'THEIR WORDS', d.mirror.key_words.join(' · '));
+  if (d.mirror?.sentences?.length) lines.push(...(d.mirror.key_words?.length ? [] : ['', 'THEIR WORDS']), ...d.mirror.sentences.map((s) => `"${s.quote}" -> ${s.move_label || 'Mirror'}: ${s.say}`));
   if (d.hooks?.length) lines.push('', 'WORTH USING IN THE CALL', ...d.hooks.map((t) => `- ${t}`));
   if (d.talking_points?.length) lines.push('', 'KEY QUESTIONS', ...d.talking_points.map((t) => `- ${t}`));
   if (d.events?.length) lines.push('', `NEXT IMPORTANT ${(d.events_market || 'US').toUpperCase()} EVENTS`, ...d.events.map((e) => `- ${e.name}${e.when_where ? ` — ${e.when_where}` : ''}`));
