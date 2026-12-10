@@ -30,3 +30,10 @@ test('helpers', () => {
   assert.equal(shortDate('December 2, 2026'), 'Dec 2');
   assert.equal(gaSubject('Talking Points', '', 'Monday report'), 'Talking Points by Gershon.AI - Gershon Consulting - Monday report');
 });
+
+test('slug-like client names are shown as company names, real hyphenated names are kept', () => {
+  assert.equal(briefSubject('Finance-montreal', 'PCCA', 'Daniel Banov', 'December 2, 2026'), 'Talking Points by Gershon.AI - Finance Montreal - Talking points PCCA - Daniel Banov · Dec 2');
+  assert.equal(briefSubject('finance-montreal', 'PCCA', 'D B', 'December 2, 2026').split(' - ')[1], 'Finance Montreal');
+  assert.equal(briefSubject('Coca-Cola', 'X', 'Y', 'December 2, 2026').split(' - ')[1], 'Coca-Cola');
+  assert.equal(briefSubject('Finance Montréal (Steve)', 'X', 'Y', 'December 2, 2026').split(' - ')[1], 'Finance Montréal');
+});

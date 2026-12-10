@@ -47,8 +47,13 @@ export function clientSafe(data = {}) {
 export const forViewer = (data, u) => (isInternalUser(u) ? data : clientSafe(data));
 
 // Client name as shown in subjects: "#229 Altavia (Anne)" -> "Altavia", "Valos Srl" -> "Valos Srl".
-export const clientLabel = (name) =>
-  String(name || '').replace(/^\s*#\d+\s*/, '').replace(/\s*\([^)]*\)\s*$/, '').trim();
+export const clientLabel = (name) => {
+  const n = String(name || '').replace(/^\s*#\d+\s*/, '').replace(/\s*\([^)]*\)\s*$/, '').trim();
+  // A slug-like name ("Finance-montreal", "finance-montreal") is shown as a company name ("Finance Montreal").
+  // Names with a capital after the hyphen ("Coca-Cola") are real names and stay as they are.
+  if (/^[A-Za-z0-9]+(-[a-z0-9]+)+$/.test(n)) return n.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  return n;
+};
 
 // Gershon.AI subject standard (Olivier, 2026-12-01, "OK all"):
 //   TOOL by Gershon.AI - CLIENT - What the email is about - Major elements (joined by " · ")
