@@ -1,7 +1,7 @@
 import { json } from '../../_lib.js';
 import { sendEmail } from '../../_lib.js';
 import { buildAutoBrief } from '../../_auto.js';
-import { planBriefEmail, briefSubject } from '../../_audience.js';
+import { planBriefEmail, briefSubject, withStatusFooter } from '../../_audience.js';
 import { applyTemplate, getTemplate } from '../../_template.js';
 import { renderBrief, renderBriefText } from '../../_render.js';
 
@@ -24,12 +24,13 @@ export async function onRequestPost({ request, env }) {
   // Client view: plan as if a client address were on the list, but send to Olivier only.
   const plan = planBriefEmail(b.view === 'internal' ? [TEST_TO] : ['client@example.com', TEST_TO], data);
   const date = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
+  const testData = withStatusFooter(plan.data, 'Test (Cloudflare AI), not sent to client');
   await sendEmail(env, {
     to: [TEST_TO],
     from: plan.from,
-    subject: briefSubject(client.name, brief.company, brief.lead_name, date, { flag: 'Test (Cloudflare AI), not sent to client' }),
-    html: renderBrief(plan.data),
-    text: renderBriefText(plan.data),
+    subject: briefSubject(client.name, brief.company, brief.lead_name, date, {}),
+    html: renderBrief(testData),
+    text: renderBriefText(testData),
   });
   return json({ ok: true, to: TEST_TO, company: brief.company, lead: brief.lead_name, sections: Object.keys(plan.data).filter((k) => plan.data[k]) });
 }

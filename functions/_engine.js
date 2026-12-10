@@ -127,6 +127,7 @@ Write the talking-points brief ${clientName}'s team reads before calling this pr
  "in_common":{"best_match":{"name":"<team member or empty>","reason":"<one sentence>"},"items":["<real overlap between a team member and the lead>"]},
  "company":"<5-7 sentences: what they do, products, customers, locations, funding, recent news, US activity>",
  "history":{"said":"<what the prospect said or asked>","proposed":"<what ${clientName} proposed>","open_items":["<open action item>"]},
+ "mirror":{"key_words":["<a word or short expression the PROSPECT used, copied exactly>"],"sentences":[{"quote":"<one sentence the PROSPECT wrote or said, copied word for word from STREAK NOTES or CONVERSATION SO FAR>","move":"mirror|label|question","say":"<what to say back>"}]},
  "hooks":["<a concrete fact worth dropping into the call>"],
  "industry":[{"title":"<trend>","text":"<2 sentences: why it matters for THIS call — prospect's home market and the US>"}],
  "talking_points":["<question or point specific to this prospect>"],
@@ -143,7 +144,28 @@ Rules:
 8. industry: exactly 2 trends — one in the prospect's home market, one in ${MW}${M === 'US' ? '' : ' (or a second home-market trend when they are the same)'}.
 6. attention: list real gaps (missing priority/stage data, no reply since…, duplicate records, unreadable social audiences, facts to verify).
 10. ${ICP_RULE}
+11. mirror (Chris Voss): ONLY the prospect's own words, never ${clientName}'s or Gershon's. key_words: up to 8 words or short expressions (1-5 words) copied exactly. sentences: up to 5, quote copied word for word in its original language. move "mirror" = say = the last 1-3 key words of the quote as a question; "label" = say starts with "It sounds like" / "It seems like" (or "On dirait que" for a French quote); "question" = say is a calibrated question starting with How or What (Comment / Qu'est-ce que). No previous exchange with the prospect = "mirror":{"key_words":[],"sentences":[]}.
 7. Use **bold** for the key fact in a sentence. English.`;
+}
+
+// "Their words" (v1.20.0, Olivier 2026-12-09: Chris Voss mirroring — the key words of the people met
+// and sentences from the previous conversation). Nothing is kept unless it is literally in what the
+// app read from Streak (conversation, call notes, box notes): a quote the model reworded is dropped.
+const flat = (t) => String(t ?? '').toLowerCase().replace(/[\u2018\u2019\u02bc]/g, "'").replace(/[\u201c\u201d\u00ab\u00bb"]/g, '').replace(/\s+/g, ' ').trim();
+const MOVES = { mirror: 'Mirror', label: 'Label', question: 'Calibrated question' };
+export function buildMirror(ai, sourceText) {
+  const src = flat(sourceText);
+  if (!src) return null;
+  const said = (t) => { const f = flat(t).replace(/[.!?…]+$/, ''); return !!f && src.includes(f); };
+  const words = (t) => flat(t).split(' ').filter(Boolean).length;
+  const seen = new Set();
+  const keyWords = (Array.isArray(ai?.key_words) ? ai.key_words : []).map((w) => String(w ?? '').trim())
+    .filter((w) => w && w.length <= 60 && words(w) <= 5 && said(w) && !seen.has(flat(w)) && seen.add(flat(w))).slice(0, 8);
+  const sentences = (Array.isArray(ai?.sentences) ? ai.sentences : [])
+    .map((s) => ({ quote: String(s?.quote ?? '').trim().replace(/^["“«]\s*|\s*["”»]$/g, ''), move: MOVES[String(s?.move ?? '').toLowerCase()] ? String(s.move).toLowerCase() : 'mirror', say: String(s?.say ?? '').trim() }))
+    .filter((s) => s.quote && s.say && s.quote.length <= 320 && words(s.quote) >= 3 && said(s.quote))
+    .slice(0, 5).map((s) => ({ ...s, move_label: MOVES[s.move] }));
+  return keyWords.length || sentences.length ? { key_words: keyWords, sentences } : null;
 }
 
 export const SYSTEM = 'You are a senior B2B sales researcher at Gershon Consulting. You write precise, fact-dense call briefs. You never invent facts or figures; everything you state comes from the material provided. You answer with one JSON object only.';
@@ -221,6 +243,7 @@ export function assemble({ ai, research, lead, site, domain, clientName, financi
     company: clean(ai.company) ? { text: clean(ai.company) } : null,
     financials: finText ? { country: financials?.country || '', text: finText } : null,
     history: historyText ? { text: historyText } : null,
+    mirror: buildMirror(ai.mirror, `${lead.conversation || ''}\n${lead.notes || ''}`),
     hooks: arr(ai.hooks).map(clean).filter(Boolean),
     social: {
       rows: research.social.length

@@ -1,3 +1,13 @@
+## 1.20.0 — 2026-12-09
+- "Their words — mirror them" (Chris Voss mirroring, Olivier 2026-12-09): internal talking points now carry the prospect's own key words and up to 5 sentences from the previous conversation, each with what to say back (mirror, label or calibrated question). Card sits after "Previous conversation".
+- Nothing is kept unless it is literally in what the app read from Streak (box comments, box notes, call logs / meeting notes): a reworded quote is dropped (functions/_engine.js buildMirror).
+- Internal only: `mirror` is in INTERNAL_SECTIONS, so no client email or client dashboard view shows it.
+- Call logs / meeting notes of the box are now read into the conversation (optional call, never blocks a talking point).
+- Tests: test/mirror.test.mjs (96 tests total).
+
+## 1.19.0 — 2026-12-07
+- POST /api/matrix-stats: Talking Points status for the weekly platform status report.
+
 ## 1.17.0 — 2026-11-26
 - OpenAI writer (functions/_openai.js): when the OPENAI_API_KEY secret is set on the Pages project, talking points (engine + quick talking points) are written by OpenAI first (gpt-5, then gpt-4.1; override with the OPENAI_MODEL variable). Workers AI stays as the automatic fallback if OpenAI fails or the key is removed. The model used is recorded as openai/<model>.
 - Key added by Olivier in Cloudflare → gershon-talkingpoints → Settings → Variables and secrets (Secret, Production).

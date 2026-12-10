@@ -205,6 +205,16 @@ export async function loadLead(key, boxKey) {
       }
     } catch { /* optional */ }
   }
+  // Call logs and meeting notes logged on the box (v1.20.0): what the lead said on a previous call is
+  // what the "Their words" section mirrors. Optional: a failing call never blocks the talking point.
+  try {
+    const res = await streak(key, `/v2/boxes/${boxKey}/meetings`);
+    const list = Array.isArray(res) ? res : (res?.results || res?.meetings || []);
+    const notes = list.filter((m) => m && (m.notes || m.text))
+      .map((m) => `${String(m.meetingType || 'Call').replace(/_/g, ' ').toLowerCase()} notes (${new Date(m.startTimestamp || m.creationTimestamp || 0).toISOString().slice(0, 10)}): ${m.notes || m.text}`)
+      .join('\n---\n');
+    if (notes) conversation = [conversation, notes].filter(Boolean).join('\n---\n').slice(0, 8000);
+  } catch { /* optional */ }
   return {
     boxKey,
     pipelineKey: box.pipelineKey,
@@ -306,7 +316,7 @@ Return ONLY JSON:
 }
 
 // App version (semver), bumped with every change; also sent as the User-Agent.
-export const VERSION = '1.18.2';
+export const VERSION = '1.20.0';
 
 // Email goes out through Resend. With our own RESEND_API_KEY we call Resend directly; without
 // it, the email is queued in D1 and social.gershon.ai sends it with its Resend key (the relay

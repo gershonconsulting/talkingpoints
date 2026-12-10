@@ -17,7 +17,8 @@ export const REPORT_NUMBER = 21;
 // Brief keys that are for Gershon only (see _render.js for the brief JSON).
 // attention = "Needs your attention" (Streak / CRM data flags); the others are reserved for internal
 // notes so the research step can add them without leaking.
-export const INTERNAL_SECTIONS = ['attention', 'internal', 'internal_notes', 'crm_flags', 'streak_flags'];
+// mirror = "Their words" (v1.20.0): Gershon's own call preparation, never sent to a client.
+export const INTERNAL_SECTIONS = ['attention', 'mirror', 'internal', 'internal_notes', 'crm_flags', 'streak_flags'];
 
 const SENDER = 'talkingpoints@gershon.ai';
 export const FROM_INTERNAL = `GC Talking Points <${SENDER}>`;
@@ -69,11 +70,17 @@ export const shortDate = (date) => cleanPart(date).replace(/^([A-Za-z]{3})[A-Za-
 
 // Talking point subject, e.g.
 // "Talking Points by Gershon.AI - Finance Montréal - Talking points Morningstar - Mark Rooman · Dec 2"
-// flag: optional first Major element, e.g. "⚠ Held, not sent to client" (Olivier-only mails).
+// flag: optional first Major element, ONLY for a real problem (starts with "⚠ "). Status text goes in the footer (withStatusFooter).
 export const briefSubject = (clientName, company, name, date, { what, flag } = {}) =>
   gaSubject('Talking Points', clientLabel(clientName) || 'Gershon Consulting',
     what || (cleanPart(company) ? `Talking points ${cleanPart(company)}` : 'Talking points'),
     [flag, name || 'New lead', shortDate(date)]);
+
+// Internal-only status text ("Held, not sent to client", "Test ...") lives in the email footer, not the subject.
+export const withStatusFooter = (data, note) => ({
+  ...data,
+  footer: `${note} · ${data?.footer || 'Gershon Consulting · Talking Points'}`,
+});
 
 // Everything sendEmail needs except html/text rendering.
 export function planBriefEmail(to, data) {
