@@ -1,3 +1,5 @@
+import { aiEnvironment } from '../_ai_config.js';
+import { hasOpenAI } from '../_openai.js';
 import { pipelineKeyFrom, currentUser, json, streak, getSettings, encryptText, decryptText, clientStreakKey } from '../_lib.js';
 import { googleAccessToken, listCalendars } from '../_google.js';
 
@@ -38,7 +40,7 @@ export async function onRequestGet({ request, env }) {
       calendar_id: s.calendar_id || 'primary',
       calendars,
     },
-    ai: 'Cloudflare Workers AI',
+    ai: hasOpenAI(await aiEnvironment(env)) ? 'OpenAI (Cloudflare Workers AI fallback)' : 'Cloudflare Workers AI',
   });
 }
 

@@ -1,4 +1,4 @@
-// OpenAI writer (v1.17.0). Used first when the OPENAI_API_KEY secret is set on the Pages project;
+// OpenAI writer (v1.17.0). Used first with a Pages secret or the encrypted owner-configured key;
 // every caller falls back to Workers AI when the key is missing or OpenAI fails.
 // Model: OPENAI_MODEL (text variable, optional) or the defaults below, tried in order.
 
@@ -34,6 +34,7 @@ export async function openaiText(env, system, user, opts = {}, fetchImpl = fetch
         method: 'POST',
         headers: { authorization: `Bearer ${env.OPENAI_API_KEY.trim()}`, 'content-type': 'application/json' },
         body: JSON.stringify(chatBody(model, system, user, opts)),
+        signal: AbortSignal.timeout(60000),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) { errors.push(`openai/${model}: ${res.status} ${data?.error?.message || ''}`.trim()); continue; }

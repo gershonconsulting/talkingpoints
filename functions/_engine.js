@@ -10,6 +10,7 @@
 import { verifyNumbers, searchProvider } from './_research.js';
 import { computeIcpGrade, icpChip, ICP_JSON, ICP_RULE } from './_icp.js';
 import { hasOpenAI, openaiText } from './_openai.js';
+import { aiEnvironment } from './_ai_config.js';
 
 // Strongest Workers AI model first; the next one is used if a model fails or returns no JSON.
 export const MODELS = ['@cf/openai/gpt-oss-120b', '@cf/meta/llama-4-scout-17b-16e-instruct', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'];
@@ -43,7 +44,8 @@ export function firstJson(text) {
 
 export async function aiJson(env, system, prompt, openai = openaiText) {
   const errors = [];
-  // OpenAI first when the OPENAI_API_KEY secret is set (v1.17.0); Workers AI stays as the fallback.
+  try { env = await aiEnvironment(env); } catch { errors.push('OpenAI configuration could not be loaded'); }
+  // OpenAI first with a deployment secret or saved owner key; Workers AI stays as the fallback.
   if (hasOpenAI(env)) {
     try {
       const { text, model } = await openai(env, system, prompt, { maxTokens: 6000 });

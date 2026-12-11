@@ -124,6 +124,15 @@ CREATE TABLE IF NOT EXISTS quick_briefs (
 );
 CREATE INDEX IF NOT EXISTS quick_briefs_client ON quick_briefs(client_id, id DESC);
 
+CREATE TABLE IF NOT EXISTS ai_access_tokens (
+  id TEXT PRIMARY KEY,
+  client_id INTEGER NOT NULL REFERENCES clients(id),
+  name TEXT NOT NULL,
+  token_hash TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);
+
 INSERT OR IGNORE INTO clients (slug, name, pipeline_key, email_domains)
 VALUES ('valos', 'Valos Srl', 'pipeline:aina.andriamangason@gmail.com:5165361957781504', '');
 

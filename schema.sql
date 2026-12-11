@@ -134,3 +134,13 @@ CREATE TABLE IF NOT EXISTS quick_briefs (
   created_at  TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS quick_briefs_client ON quick_briefs(client_id, id DESC);
+
+-- Revocable, expiring read-only credentials for external analysis. Plaintext tokens are never stored.
+CREATE TABLE IF NOT EXISTS ai_access_tokens (
+  id TEXT PRIMARY KEY,
+  client_id INTEGER NOT NULL REFERENCES clients(id),
+  name TEXT NOT NULL,
+  token_hash TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);
