@@ -18,7 +18,16 @@ export async function buildAutoBrief(env, clientRow, boxKey, { save = true } = {
   const lead = await loadLead(await clientStreakKey(env, clientRow.id), boxKey);
   // Same guard as v1.5.5: a lead is only ever briefed for the client whose pipeline it is in.
   if (!samePipeline(lead.pipelineKey, clientRow.pipeline_key)) throw new Error(`wrong_client: ${boxKey} not in ${clientRow.slug}'s pipeline`);
+  const data = await researchLead(env, clientRow, lead);
+  const row = { company: lead.company, lead_name: lead.leadName, lead_role: lead.leadRole, stage: lead.stage };
+  if (!save) return { box_key: boxKey, ...row, status: 'test', data };   // test run: nothing written to D1
+  return saveBrief(env, clientRow.id, boxKey, { ...row, status: 'ready', data });
+}
 
+// The research + writing pass on its own (v1.21.0): used for a Streak lead (buildAutoBrief) and for a
+// prospect meeting whose attendee has no Streak box yet (functions/_prospect_meetings.js), where the
+// lead is built from the calendar invite. Returns the brief data; writes nothing.
+export async function researchLead(env, clientRow, lead) {
   const { target, site, how } = await resolveWebsite(env, lead, clientRow);
   const tpl = await getTemplate(env, clientRow.id);
   const team = (await env.DB.prepare('SELECT name, title, background FROM members WHERE client_id = ? AND is_admin = 0').bind(clientRow.id).all()).results;
@@ -54,10 +63,7 @@ export async function buildAutoBrief(env, clientRow, boxKey, { save = true } = {
   if (who) data.attention.unshift(who);
   data.quality = briefQuality(data);
   data.footer = `Gershon Consulting · Talking Points · prepared ${date}`;
-
-  const row = { company: lead.company, lead_name: lead.leadName, lead_role: lead.leadRole, stage: lead.stage };
-  if (!save) return { box_key: boxKey, ...row, status: 'test', data };   // test run: nothing written to D1
-  return saveBrief(env, clientRow.id, boxKey, { ...row, status: 'ready', data });
+  return data;
 }
 
 // Short sector label for the US-events search ("plant-based protein ingredients", "surgical instrument tracking").
