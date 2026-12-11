@@ -1,4 +1,5 @@
 import { hasOpenAI, openaiText } from './_openai.js';
+import { aiEnvironment } from './_ai_config.js';
 // Quick talking point (v1.10.0, 2026-11-12): built on the fly from a website or a professional email,
 // with Cloudflare Workers AI. It reads the company's public website (home + a few standard pages),
 // then the AI writes the brief against the client's company, ICP and team.
@@ -157,8 +158,10 @@ Return ONLY JSON:
  "attention":[{"title":"<missing data or risk>","text":"<what to check before the call>"}]}`;
 
   let out = null;
+  let writer = 'Cloudflare Workers AI';
+  try { env = await aiEnvironment(env); } catch { /* Workers AI remains available. */ }
   if (hasOpenAI(env)) {
-    try { out = { response: (await openaiText(env, '', prompt, { maxTokens: 3500 })).text }; } catch { out = null; }
+    try { const result = await openaiText(env, '', prompt, { maxTokens: 3500 }); out = { response: result.text }; writer = result.model; } catch { out = null; }
   }
   if (!out) out = await env.AI.run(MODEL, { messages: [{ role: 'user', content: prompt }], max_tokens: 3500, temperature: 0.2 });
   const raw = typeof out === 'string' ? out : out?.response ?? JSON.stringify(out);
@@ -214,6 +217,6 @@ Return ONLY JSON:
       { used: !!icp, text: icp ? `${clientName}: company & ICP (Settings)` : `${clientName}: no ICP on file` },
       { used: false, text: 'LinkedIn, Streak history and company registries: not used in a quick talking point' },
     ],
-    footer: `Gershon Consulting · Quick talking point (Cloudflare Workers AI) · prepared ${today()}`,
+    footer: `Gershon Consulting · Quick talking point (${writer}) · prepared ${today()}`,
   };
 }

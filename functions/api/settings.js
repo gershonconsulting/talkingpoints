@@ -1,5 +1,7 @@
 import { pipelineKeyFrom, currentUser, json, streak, getSettings, encryptText, decryptText, clientStreakKey } from '../_lib.js';
 import { googleAccessToken, listCalendars } from '../_google.js';
+import { aiEnvironment } from '../_ai_config.js';
+import { hasOpenAI } from '../_openai.js';
 
 // GET /api/settings → the client's settings (secrets never returned)
 // PUT /api/settings → update (members with can_manage, or Gershon admins)
@@ -44,7 +46,7 @@ export async function onRequestGet({ request, env }) {
       error: calendarError,
       sync: await env.DB.prepare('SELECT checked_at, error FROM calendar_sync WHERE client_id = ?').bind(u.client_id).first(),
     },
-    ai: 'Cloudflare Workers AI',
+    ai: hasOpenAI(await aiEnvironment(env)) ? 'OpenAI (Cloudflare Workers AI fallback)' : 'Cloudflare Workers AI',
   });
 }
 

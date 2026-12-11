@@ -1,9 +1,15 @@
-## 1.22.0 — 2026-12-11
+## 1.22.1 — 2026-12-11
 
 - Settings: Connect Google, calendar selection, reconnect/disconnect and daily check status.
 - Daily server checks create saved TalkingPoints for new red/Basil meetings in the next 90 days, including prospects without a Streak box. View them on Leads.
 - Paginated Calendar reads, daily leases, duplicate prevention and research retries. This scheduled meeting flow saves briefs without automatic email; the legacy internal email endpoint remains available manually.
 - Setup: GOOGLE-CALENDAR.md. Validation: eight Calendar regression tests plus the existing suite.
+
+## 1.22.0 — 2026-12-11
+
+- Owner-only OpenAI configuration with a live model test before encrypted storage; existing deployment secrets override saved settings. Researched and quick talking points use the saved connection, with existing AI fallbacks.
+- Client-scoped read-only API for external AI analysis: ready briefs and company/ICP context, with expiring, revocable access keys stored as hashes. Internal sections and disabled template sections are excluded.
+- Admin connection/key controls, public OpenAPI specification, setup guide, and credential/authorization/isolation/pagination tests. Deployment and owner configuration are still required to activate.
 
 ## 1.21.1 — 2026-12-11
 - Meeting talking points follow Olivier's calendar colours (2026-12-11: "Talking points is for Red closing and Basil Opening meetings! Not blue!"): RED (colorId 11) = closing, BASIL green (colorId 10) = opening. Blue no longer gets a talking point. Cause of the missed Bio-Gram Diagnostics call (Basil) on Dec 11.
