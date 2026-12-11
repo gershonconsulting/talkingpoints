@@ -57,7 +57,7 @@ export async function onRequestPost({ request, env }) {
     try { monday_report = await maybeSendMondayReport(env); } catch (e) { monday_report = { error: e.message || String(e) }; }
   }
   if (step === 'reports') {
-    // v1.21.0 (Olivier, 2026-12-11: "should not depend upon a computer"): tomorrow's red/blue prospect calls
+    // v1.21.0 (Olivier, 2026-12-11: "should not depend upon a computer"): tomorrow's red/Basil prospect calls
     // on Olivier's calendar → talking points emailed to him only. Rides on the hourly reports call, after the reports: one
     // talking point per hour from 7 AM New York (functions/_prospect_meetings.js, also POST /api/cron/prospect-meetings).
     try {

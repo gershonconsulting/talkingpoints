@@ -3,7 +3,7 @@ import { prospectMeetings, PROSPECT_CLIENT } from '../../_prospect_meetings.js';
 
 // POST /api/cron/prospect-meetings  (Authorization: Bearer <INGEST_TOKEN>, or the GitHub OIDC token via
 // _middleware.js) — v1.21.0, called by the hourly .github/workflows/cron.yml. Talking points for
-// tomorrow's red/blue prospect calls on Olivier's calendar, emailed to him only (functions/_prospect_meetings.js).
+// tomorrow's red (closing) / Basil (opening) prospect calls on Olivier's calendar, emailed to him only (functions/_prospect_meetings.js).
 // One talking point per call; answers more:true while others wait.
 export async function onRequestPost({ request, env }) {
   if (!env.INGEST_TOKEN || request.headers.get('authorization') !== `Bearer ${env.INGEST_TOKEN}`) return json({ error: 'forbidden' }, 403);

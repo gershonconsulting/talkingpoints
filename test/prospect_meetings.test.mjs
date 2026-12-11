@@ -1,4 +1,4 @@
-// v1.21.0: tomorrow's red/blue prospect calls → talking points emailed to Olivier by the app itself.
+// v1.21.0: tomorrow's red/Basil prospect calls → talking points emailed to Olivier by the app itself.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -18,13 +18,13 @@ const ev = (over = {}) => ({
   ...over,
 });
 
-test('red and blue calls with an outside attendee are prospect meetings', () => {
+test('red (closing) and Basil (opening) calls with an outside attendee are prospect meetings', () => {
   assert.equal(isProspectEvent(ev()), true);
-  assert.equal(isProspectEvent(ev({ colorId: '1' })), true);
+  assert.equal(isProspectEvent(ev({ colorId: '10' })), true);
 });
 
 test('other colours, KickOffs, all-day, cancelled and internal-only events are not', () => {
-  for (const c of ['7', '10', '8', '5', undefined]) assert.equal(isProspectEvent(ev({ colorId: c })), false, `colour ${c}`);
+  for (const c of ['1', '7', '8', '5', '3', undefined]) assert.equal(isProspectEvent(ev({ colorId: c })), false, `colour ${c}`);
   assert.equal(isProspectEvent(ev({ summary: 'KickOff Jane [Acme]' })), false);
   assert.equal(isProspectEvent(ev({ summary: 'Kick-off Jane [Acme]' })), false);
   assert.equal(isProspectEvent(ev({ start: { date: '2026-12-09' } })), false);
