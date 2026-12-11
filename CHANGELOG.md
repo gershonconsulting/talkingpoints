@@ -1,3 +1,7 @@
+## 1.22.2 — 2026-12-11
+
+- Save Calendar shows a persistent green check and “Calendar saved” after success, a Saving state while waiting, and an inline error on failure. Changing the selection shows Unsaved changes.
+
 ## 1.22.1 — 2026-12-11
 
 - Settings: Connect Google, calendar selection, reconnect/disconnect and daily check status.

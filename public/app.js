@@ -13,7 +13,7 @@
   }
 
   // An open tab reloads itself when a new version is deployed, so nobody keeps using stale code.
-  const APP_VERSION = '1.22.1';
+  const APP_VERSION = '1.22.2';
   async function checkVersion() {
     try {
       const v = (await (await fetch(`/version.txt?t=${Date.now()}`, { cache: 'no-store' })).text()).trim();
@@ -325,7 +325,32 @@
     saveSettings(body, 'Streak settings saved').then(() => loadLeads());
   });
   $('sRemove').addEventListener('click', () => saveSettings({ remove_streak: true }, 'Streak disconnected'));
-  $('calendarForm').addEventListener('submit', (e) => { e.preventDefault(); saveSettings({ calendar_id: $('googleCalendar').value }, 'Calendar saved'); });
+  function calendarSaveStatus(message, color) {
+    const status = $('calendarSaveStatus');
+    status.textContent = message;
+    status.style.color = color;
+    status.hidden = !message;
+  }
+  $('googleCalendar').addEventListener('change', () => calendarSaveStatus('Unsaved changes', 'var(--text-muted)'));
+  $('calendarForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = $('calendarSave');
+    if (button.disabled) return;
+    button.disabled = $('googleCalendar').disabled = $('googleDisconnect').disabled = true;
+    button.textContent = 'Saving…';
+    $('calendarForm').setAttribute('aria-busy', 'true');
+    calendarSaveStatus('', '');
+    try {
+      await api('/api/settings', { method: 'PUT', body: JSON.stringify({ calendar_id: $('googleCalendar').value }) });
+      calendarSaveStatus('✓ Calendar saved', 'var(--success)');
+    } catch (err) {
+      calendarSaveStatus(err.body?.error || 'Calendar not saved. Try again.', 'var(--error)');
+    } finally {
+      button.disabled = $('googleCalendar').disabled = $('googleDisconnect').disabled = false;
+      button.textContent = 'Save calendar';
+      $('calendarForm').removeAttribute('aria-busy');
+    }
+  });
   $('googleDisconnect').addEventListener('click', () => saveSettings({ disconnect_google: true }, 'Google disconnected'));
   $('emailForm').addEventListener('submit', (e) => {
     e.preventDefault();
