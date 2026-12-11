@@ -124,6 +124,36 @@ CREATE TABLE IF NOT EXISTS quick_briefs (
 );
 CREATE INDEX IF NOT EXISTS quick_briefs_client ON quick_briefs(client_id, id DESC);
 
+CREATE TABLE IF NOT EXISTS ai_access_tokens (
+  id TEXT PRIMARY KEY,
+  client_id INTEGER NOT NULL REFERENCES clients(id),
+  name TEXT NOT NULL,
+  token_hash TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS calendar_sync (
+  client_id INTEGER PRIMARY KEY REFERENCES clients(id),
+  checked_day TEXT NOT NULL DEFAULT '',
+  checked_at TEXT,
+  lease_until INTEGER NOT NULL DEFAULT 0,
+  error TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS calendar_briefs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  client_id INTEGER NOT NULL REFERENCES clients(id),
+  calendar_id TEXT NOT NULL,
+  event_id TEXT NOT NULL,
+  event TEXT NOT NULL,
+  starts_at TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending',
+  data TEXT NOT NULL DEFAULT '{}',
+  error TEXT NOT NULL DEFAULT '',
+  lease_until INTEGER NOT NULL DEFAULT 0,
+  UNIQUE(client_id, calendar_id, event_id)
+);
+
 INSERT OR IGNORE INTO clients (slug, name, pipeline_key, email_domains)
 VALUES ('valos', 'Valos Srl', 'pipeline:aina.andriamangason@gmail.com:5165361957781504', '');
 

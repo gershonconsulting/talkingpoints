@@ -7,7 +7,7 @@ export const GOOGLE_SCOPES = 'openid email https://www.googleapis.com/auth/calen
 
 export async function googleAccessToken(env, settings) {
   const refresh = await decryptText(env, settings?.google_refresh_enc);
-  if (!refresh || !env.GOOGLE_CLIENT_ID) return null;
+  if (!refresh || !env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return null;
   const r = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
@@ -27,17 +27,34 @@ export async function listEvents(token, calendarId, timeMin, timeMax) {
     timeMin: timeMin.toISOString(), timeMax: timeMax.toISOString(),
     singleEvents: 'true', orderBy: 'startTime', maxResults: '100',
   });
-  const r = await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId || 'primary')}/events?${q}`, {
-    headers: { authorization: `Bearer ${token}` },
-  });
-  if (!r.ok) throw new Error(`Google Calendar ${r.status}`);
-  return (await r.json()).items || [];
+  const events = [];
+  let page;
+  do {
+    if (page) q.set('pageToken', page);
+    const r = await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId || 'primary')}/events?${q}`, {
+      headers: { authorization: `Bearer ${token}` },
+    });
+    if (!r.ok) throw new Error(`Google Calendar ${r.status}`);
+    const data = await r.json();
+    events.push(...(data.items || []));
+    page = data.nextPageToken;
+  } while (page);
+  return events;
 }
 
 export async function listCalendars(token) {
-  const r = await fetch('https://www.googleapis.com/calendar/v3/users/me/calendarList?minAccessRole=reader', {
-    headers: { authorization: `Bearer ${token}` },
-  });
-  if (!r.ok) return [];
-  return ((await r.json()).items || []).map((c) => ({ id: c.id, name: c.summaryOverride || c.summary, primary: !!c.primary }));
+  const q = new URLSearchParams({ minAccessRole: 'reader' });
+  const calendars = [];
+  let page;
+  do {
+    if (page) q.set('pageToken', page);
+    const r = await fetch(`https://www.googleapis.com/calendar/v3/users/me/calendarList?${q}`, {
+      headers: { authorization: `Bearer ${token}` },
+    });
+    if (!r.ok) throw new Error(`Google Calendar ${r.status}`);
+    const data = await r.json();
+    calendars.push(...(data.items || []));
+    page = data.nextPageToken;
+  } while (page);
+  return calendars.map((c) => ({ id: c.id, name: c.summaryOverride || c.summary, primary: !!c.primary }));
 }

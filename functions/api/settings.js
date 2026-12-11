@@ -21,9 +21,13 @@ export async function onRequestGet({ request, env }) {
   }
 
   let calendars = [];
+  let calendarError = '';
   if (s.google_refresh_enc) {
-    const token = await googleAccessToken(env, s);
-    if (token) calendars = await listCalendars(token);
+    try {
+      const token = await googleAccessToken(env, s);
+      if (token) calendars = await listCalendars(token);
+      else calendarError = 'Google access expired. Reconnect Google.';
+    } catch { calendarError = 'Google Calendar could not be reached. Try again later.'; }
   }
 
   return json({
@@ -32,11 +36,13 @@ export async function onRequestGet({ request, env }) {
     recipients: s.recipients || '',
     lead_hours: s.lead_hours || 48,
     calendar: {
-      available: !!env.GOOGLE_CLIENT_ID,
+      available: !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET,
       connected: !!s.google_refresh_enc,
       email: s.google_email || '',
       calendar_id: s.calendar_id || 'primary',
       calendars,
+      error: calendarError,
+      sync: await env.DB.prepare('SELECT checked_at, error FROM calendar_sync WHERE client_id = ?').bind(u.client_id).first(),
     },
     ai: 'Cloudflare Workers AI',
   });
@@ -88,7 +94,14 @@ export async function onRequestPut({ request, env }) {
     await env.DB.prepare('UPDATE client_settings SET lead_hours = ? WHERE client_id = ?').bind(h, u.client_id).run();
   }
   if (typeof b.calendar_id === 'string' && b.calendar_id) {
-    await env.DB.prepare('UPDATE client_settings SET calendar_id = ? WHERE client_id = ?').bind(b.calendar_id, u.client_id).run();
+    const settings = await getSettings(env, u.client_id);
+    const token = await googleAccessToken(env, settings);
+    const calendar = token && (await listCalendars(token)).find((c) => c.id === b.calendar_id || (b.calendar_id === 'primary' && c.primary));
+    if (!calendar) {
+      return json({ error: 'Choose a readable calendar from your connected Google account.' }, 400);
+    }
+    await env.DB.prepare('UPDATE client_settings SET calendar_id = ? WHERE client_id = ?').bind(calendar.primary ? 'primary' : calendar.id, u.client_id).run();
+    await env.DB.prepare('DELETE FROM calendar_sync WHERE client_id = ?').bind(u.client_id).run();
   }
   if (b.disconnect_google) {
     await env.DB.prepare("UPDATE client_settings SET google_refresh_enc = '', google_email = '', calendar_id = 'primary' WHERE client_id = ?").bind(u.client_id).run();

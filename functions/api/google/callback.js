@@ -6,8 +6,10 @@ export async function onRequestGet({ request, env }) {
   if (!u) return redirect('/login');
   const url = new URL(request.url);
   const back = (q) => redirect(`/app?google=${q}#settings`, { 'set-cookie': cookie('tp_gstate', '', { maxAge: 0 }) });
+  if (!u.can_manage && !u.is_admin) return back('forbidden');
   if (url.searchParams.get('error')) return back('cancelled');
-  if (url.searchParams.get('state') !== getCookie(request, 'tp_gstate')) return back('expired');
+  const state = url.searchParams.get('state');
+  if (!state || `${u.id}:${u.client_id}:${state}` !== getCookie(request, 'tp_gstate')) return back('expired');
 
   const r = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
@@ -22,6 +24,7 @@ export async function onRequestGet({ request, env }) {
   });
   if (!r.ok) return back('failed');
   const t = await r.json();
+  if (!String(t.scope || '').split(' ').includes('https://www.googleapis.com/auth/calendar.readonly')) return back('scope');
   if (!t.refresh_token) return back('norefresh');
 
   let email = '';
@@ -31,7 +34,8 @@ export async function onRequestGet({ request, env }) {
   } catch { /* optional */ }
 
   await env.DB.prepare('INSERT OR IGNORE INTO client_settings (client_id) VALUES (?)').bind(u.client_id).run();
-  await env.DB.prepare("UPDATE client_settings SET google_refresh_enc = ?, google_email = ?, updated_at = datetime('now') WHERE client_id = ?")
+  await env.DB.prepare("UPDATE client_settings SET google_refresh_enc = ?, google_email = ?, calendar_id = 'primary', updated_at = datetime('now') WHERE client_id = ?")
     .bind(await encryptText(env, t.refresh_token), email, u.client_id).run();
+  await env.DB.prepare('DELETE FROM calendar_sync WHERE client_id = ?').bind(u.client_id).run();
   return back('connected');
 }

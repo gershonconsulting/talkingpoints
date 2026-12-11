@@ -93,7 +93,7 @@
   .mtg-when { color: var(--text-muted); font-size: 13px; white-space: nowrap; }
   button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid rgba(254,27,4,0.3); outline-offset: 2px; }
 </style>
-<link rel="stylesheet" href="/unified-theme.css?v=1.21.1" />
+<link rel="stylesheet" href="/unified-theme.css?v=1.22.0" />
 </head>
 <body>
 <div class="app">
@@ -110,7 +110,7 @@
     <a class="nav-item" href="#settings" data-view="settings"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
     <div class="nav-spacer"></div>
     <div class="user-chip" id="userChip"></div>
-    <div class="sidebar-footer">© 2026 Gershon Consulting<span class="version" title="Talking Points by Gershon.AI version" data-app-version data-app-version-prefix="Talking Points by Gershon.AI · v">Talking Points by Gershon.AI · v1.21.1</span></div>
+    <div class="sidebar-footer">© 2026 Gershon Consulting<span class="version" title="Talking Points by Gershon.AI version" data-app-version data-app-version-prefix="Talking Points by Gershon.AI · v">Talking Points by Gershon.AI · v1.22.0</span></div>
   </aside>
   <main>
     <div class="topbar">
@@ -123,6 +123,7 @@
     <div class="content">
 
       <section id="view-leads">
+        <div class="card meetings-card"><h3>Meeting talking points</h3><p class="muted">New red and Basil green meetings are checked daily. <a href="#settings">Connect Google in Settings</a>.</p><div id="calendarBriefs" role="list"></div></div>
         <div class="leads-layout">
           <div>
             <div class="filter-row"><input id="filter" type="search" placeholder="Filter by company or name" aria-label="Filter leads" /></div>
@@ -169,6 +170,18 @@
       </section>
 
       <section id="view-settings" hidden>
+        <div class="card form-card set-card">
+          <div class="card-header"><h3>Google Calendar</h3><span class="tag" id="googleStatus"></span></div>
+          <p class="muted">Connect Google with read-only Calendar access. Once a day, we check the next 90 days and create a TalkingPoint for each new red (closing) or Basil green (opening) meeting with an outside attendee. Blue meetings and kickoffs are excluded. TalkingPoints appear under Meetings on the Leads page; this does not send emails automatically.</p>
+          <p id="googleMessage" role="status"></p>
+          <a class="btn primary" id="googleConnect" href="/api/google/start">Connect Google</a>
+          <form id="calendarForm" hidden>
+            <div class="field"><label for="googleCalendar">Calendar to check</label><select id="googleCalendar"></select></div>
+            <button class="btn primary" type="submit">Save calendar</button>
+            <button class="btn" id="googleDisconnect" type="button">Disconnect Google</button>
+          </form>
+          <p class="hint" id="googleSync"></p>
+        </div>
         <p class="settings-note" id="settingsNote" hidden>Only your account manager can change the Streak connection and the template.</p>
 
         <div class="card form-card set-card">
@@ -216,7 +229,7 @@
 </div>
 <div id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
-<script src="/version.js?v=1.21.1"></script>
-<script src="/app.js?v=1.21.1"></script>
+<script src="/version.js?v=1.22.0"></script>
+<script src="/app.js?v=1.22.0"></script>
 </body>
 </html>

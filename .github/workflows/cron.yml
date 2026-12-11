@@ -47,7 +47,9 @@ jobs:
             for i in 1 2 3 4 5 6 7 8; do            # up to 8 new talking points per client per run
               if call "client=$c&step=leads&budget=1"; then [ -n "$(more)" ] || break; else fails=$((fails+1)); break; fi
             done
-            call "client=$c&step=meetings" || fails=$((fails+1))
+            for i in 1 2 3 4 5 6 7 8; do
+              if call "client=$c&step=meetings"; then [ -n "$(more)" ] || break; else fails=$((fails+1)); break; fi
+            done
             call "client=$c&step=send" || fails=$((fails+1))
           done
           call "step=reports" || fails=$((fails+1))

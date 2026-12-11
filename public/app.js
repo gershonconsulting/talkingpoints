@@ -13,7 +13,7 @@
   }
 
   // An open tab reloads itself when a new version is deployed, so nobody keeps using stale code.
-  const APP_VERSION = '1.21.1';
+  const APP_VERSION = '1.22.0';
   async function checkVersion() {
     try {
       const v = (await (await fetch(`/version.txt?t=${Date.now()}`, { cache: 'no-store' })).text()).trim();
@@ -277,6 +277,17 @@
     if (pUrl) { $('sPipeLink').href = pUrl; $('sPipeUrl').textContent = pUrl; }
 
     $('sRecipients').value = st.recipients || ''; // empty means nobody yet — no pre-filled address that only looks saved
+    const cal = st.calendar;
+    $('googleStatus').textContent = cal.connected ? `Connected: ${cal.email}` : 'Not connected';
+    $('googleConnect').hidden = locked || !cal.available;
+    $('googleConnect').textContent = cal.connected ? 'Reconnect Google' : 'Connect Google';
+    $('calendarForm').hidden = !cal.connected;
+    $('googleCalendar').innerHTML = `<option value="primary">Primary calendar</option>${cal.calendars.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}`;
+    $('googleCalendar').value = cal.calendar_id;
+    const outcomes = { connected: 'Google Calendar connected.', cancelled: 'Google connection cancelled.', expired: 'Connection expired. Please try again.', failed: 'Google connection failed. Please try again.', norefresh: 'Google did not grant offline access. Please reconnect.', scope: 'Please grant read-only Calendar access when connecting.', forbidden: 'Only your account manager can connect Google.', unavailable: 'Google connection needs to be configured by the site administrator.' };
+    const outcome = new URLSearchParams(location.search).get('google');
+    $('googleMessage').textContent = outcomes[outcome] || (!cal.available ? outcomes.unavailable : '');
+    $('googleSync').textContent = cal.error || cal.sync?.error || (cal.sync?.checked_at ? `Last checked: ${new Date(cal.sync.checked_at).toLocaleString()}. Checked daily.` : 'First check runs automatically after connecting.');
   }
 
   // ---------- Talking points template ----------
@@ -314,6 +325,8 @@
     saveSettings(body, 'Streak settings saved').then(() => loadLeads());
   });
   $('sRemove').addEventListener('click', () => saveSettings({ remove_streak: true }, 'Streak disconnected'));
+  $('calendarForm').addEventListener('submit', (e) => { e.preventDefault(); saveSettings({ calendar_id: $('googleCalendar').value }, 'Calendar saved'); });
+  $('googleDisconnect').addEventListener('click', () => saveSettings({ disconnect_google: true }, 'Google disconnected'));
   $('emailForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const btn = e.submitter || $('emailForm').querySelector('button'); btn.disabled = true;
@@ -325,6 +338,7 @@
 
 
   async function loadLeads() {
+    loadCalendarBriefs();
     try {
       const res = await api('/api/leads');
       leads = res.leads;
@@ -335,6 +349,17 @@
       }
       renderList();
     } catch { $('leadList').innerHTML = '<p style="color:var(--text-muted)">Your leads could not be loaded. Refresh to try again.</p>'; }
+  }
+
+  async function loadCalendarBriefs() {
+    try {
+      const { meetings } = await api('/api/calendar-briefs');
+      $('calendarBriefs').innerHTML = meetings.length ? meetings.map((m) => `<p>${esc(m.title)} · ${esc(new Date(m.starts_at).toLocaleString())} ${m.status === 'ready' ? `<button class="btn" data-meeting="${m.id}">Open TalkingPoint</button>` : '<span class="tag">Research pending</span>'}</p>`).join('') : '<p class="muted">No meeting talking points yet.</p>';
+      $('calendarBriefs').querySelectorAll('[data-meeting]').forEach((button) => button.addEventListener('click', async () => {
+        try { const brief = await api(`/api/calendar-briefs?id=${button.dataset.meeting}`); $('briefPane').innerHTML = brief.html; }
+        catch { toast('TalkingPoint could not be opened.'); }
+      }));
+    } catch { $('calendarBriefs').textContent = 'Meeting talking points could not be loaded.'; }
   }
 
   // ---------- Owner: User view / Admin view ----------

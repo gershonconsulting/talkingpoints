@@ -1,22 +1,22 @@
-import { json, streak, clientStreakKey, getSettings, rowToBrief, scheduledOnly, scheduledBoxes } from '../../_lib.js';
-import { emailBrief, samePipeline, recipients, REVIEW_TO } from '../../_brief.js';
+import { json, streak, clientStreakKey, rowToBrief, scheduledOnly, scheduledBoxes } from '../../_lib.js';
+import { recipients, REVIEW_TO } from '../../_brief.js';
 import { sendEmail, logSend } from '../../_lib.js';
 import { renderBrief, renderBriefText } from '../../_render.js';
 import { planBriefEmail, briefSubject, withStatusFooter } from '../../_audience.js';
 import { getTemplate, applyTemplate } from '../../_template.js';
-import { googleAccessToken, listEvents } from '../../_google.js';
 import { fridayRun, sameDayStart, sameDayCutoff, sameDayEligible } from '../../_weekly.js';
 import { buildAutoBrief, briefQuality } from '../../_auto.js';
 import { maybeSendFridayReport } from '../../_friday_report.js';
 import { maybeSendMondayReport } from '../../_monday_report.js';
-import { prospectMeetings, PROSPECT_CLIENT } from '../../_prospect_meetings.js';
+import { PROSPECT_CLIENT } from '../../_prospect_meetings.js';
+import { syncCalendar } from '../../_calendar_sync.js';
 
 // POST /api/cron/run  (Authorization: Bearer <INGEST_TOKEN>) — called every hour by
 // .github/workflows/cron.yml. For every client:
 //   1. New leads — EVERY run: each new Streak lead (since the same-day start; first run: last 24h) without a talking point gets one
 //      built by Cloudflare AI in the brief format (functions/_auto.js).
-//   2. Meetings: every calendar meeting with an outside attendee starting within the next
-//      `lead_hours` (default 48h) gets its talking points prepared and emailed once.
+//   2. Meetings: daily Google discovery of new red/Basil meetings in the next 90 days.
+//      One TalkingPoint is researched and saved per call; no automatic meeting email.
 //   3. Same day (every run from 4 pm New York time, Mon-Thu; Fridays from 7 am; never Sat/Sun): every researched new lead
 //      not sent yet gets its talking point emailed — never twice for the same lead (functions/_weekly.js); then a report of the
 //      number sent per client goes to report@gershonconsulting.com (functions/_friday_report.js).
@@ -43,7 +43,7 @@ export async function onRequestPost({ request, env }) {
     for (const c of clients) {
       const r = { client: c.slug, new_leads: 0, meetings_prepared: 0, emails_sent: 0, more: false, notes: [] };
       if (step === 'all' || step === 'leads') { try { await newLeads(env, c, r); } catch (e) { r.notes.push(`leads: ${e.message}`); } }
-      if (step === 'all' || step === 'meetings') { try { await meetings(env, c, r); } catch (e) { r.notes.push(`calendar: ${e.message}`); } }
+      if (step === 'all' || step === 'meetings') { try { await syncCalendar(env, c, r); } catch (e) { r.notes.push(`calendar: ${e.message}`); } }
       if (step === 'all' || step === 'send') { try { await fridayRun(env, c, r); } catch (e) { r.notes.push(`friday: ${e.message}`); } }
       report.push(r);
     }
@@ -57,12 +57,10 @@ export async function onRequestPost({ request, env }) {
     try { monday_report = await maybeSendMondayReport(env); } catch (e) { monday_report = { error: e.message || String(e) }; }
   }
   if (step === 'reports') {
-    // v1.21.0 (Olivier, 2026-12-11: "should not depend upon a computer"): tomorrow's red/Basil prospect calls
-    // on Olivier's calendar → talking points emailed to him only. Rides on the hourly reports call, after the reports: one
-    // talking point per hour from 7 AM New York (functions/_prospect_meetings.js, also POST /api/cron/prospect-meetings).
+    // The owner's calendar uses the same daily discovery and saved research queue.
     try {
       const c = clients.find((x) => x.slug === PROSPECT_CLIENT);
-      if (c) { prospect_meetings = { client: c.slug, meetings_prepared: 0, emails_sent: 0, more: false, notes: [] }; await prospectMeetings(env, c, prospect_meetings); }
+      if (c) { prospect_meetings = { client: c.slug, meetings_prepared: 0, emails_sent: 0, more: false, notes: [] }; await syncCalendar(env, c, prospect_meetings); }
     } catch (e) { prospect_meetings = { error: e.message || String(e) }; }
   }
   return json({ ok: true, at: new Date().toISOString(), step, more: report.some((r) => r.more), report, friday_report, monday_report, prospect_meetings });
@@ -116,82 +114,6 @@ async function newLeads(env, client, r) {
       r.new_leads++;
     }
     catch (e) { r.notes.push(`talking point failed: ${b.name || boxKey}: ${e.message || e}`); }
-  }
-}
-
-async function meetings(env, client, r) {
-  const s = await getSettings(env, client.id);
-  if (!s?.google_refresh_enc) { r.notes.push('calendar not connected'); return; }
-  const token = await googleAccessToken(env, s);
-  if (!token) { r.notes.push('calendar access expired, reconnect in Settings'); return; }
-
-  const now = new Date();
-  const until = new Date(now.getTime() + (s.lead_hours || 48) * 3600 * 1000);
-  const events = await listEvents(token, s.calendar_id, new Date(now.getTime() + 3600 * 1000), until);
-
-  // People who are "us": the client's own members, their email domains and the calendar owner.
-  const members = (await env.DB.prepare('SELECT email FROM members WHERE client_id = ?').bind(client.id).all()).results.map((m) => m.email.toLowerCase());
-  const ownDomains = new Set([
-    ...String(client.email_domains || '').split(',').map((d) => d.trim().toLowerCase()).filter(Boolean),
-    (s.google_email || '').split('@')[1],
-    'gershonconsulting.com',
-  ].filter(Boolean));
-  const isOutside = (a) => a.email && !a.self && !a.resource && !members.includes(a.email.toLowerCase()) && !ownDomains.has(a.email.split('@')[1].toLowerCase());
-
-  const key = await clientStreakKey(env, client.id);
-  for (const ev of events) {
-    if (ev.status === 'cancelled' || !ev.start?.dateTime) continue;
-    const guest = (ev.attendees || []).find(isOutside);
-    if (!guest || guest.responseStatus === 'declined') continue;
-
-    const seen = await env.DB.prepare('SELECT * FROM meetings WHERE client_id = ? AND event_id = ?').bind(client.id, ev.id).first();
-    if (seen?.sent_at) continue;
-
-    const when = new Date(ev.start.dateTime);
-    const whenText = when.toLocaleString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: ev.start.timeZone || 'America/New_York', timeZoneName: 'short' });
-    const header = {
-      when: whenText,
-      location: ev.hangoutLink ? `Google Meet · ${ev.hangoutLink.replace('https://', '')}` : ev.location || '',
-      chips: [{ label: 'MEETING', tone: 'brand' }],
-      source_line: ev.summary ? `Calendar: _${ev.summary}_` : '',
-    };
-
-    // Find the lead in Streak by the attendee's email; otherwise brief from the invite itself.
-    let boxKey = seen?.box_key || '';
-    if (!boxKey && key) {
-      try {
-        const found = await streak(key, `/v1/search?query=${encodeURIComponent(guest.email)}`);
-        const boxes = found?.results?.boxes || [];
-        // Only a box in THIS client's pipeline — never another client's lead (2026-10-30).
-        boxKey = (boxes.find((b) => samePipeline(b.pipelineKey, client.pipeline_key)) || {}).boxKey || '';
-      } catch { /* not found */ }
-    }
-
-    let brief;
-    if (boxKey) {
-      // Only a researched brief is ever sent before a meeting — no quick drafts (2026-10-30).
-      brief = rowToBrief(await env.DB.prepare("SELECT * FROM briefs WHERE box_key = ? AND status = 'ready'").bind(boxKey).first());
-      if (!brief) { r.notes.push(`research needed before meeting: ${guest.email}`); continue; }
-      if (awaitingReview(brief)) { r.notes.push(`waiting for Olivier's review: ${guest.email}`); continue; }
-      brief.data.header = { ...brief.data.header, ...header };
-    } else {
-      r.notes.push(`${guest.email} is not in Streak — no talking points sent`); continue;
-    }
-
-    await env.DB.prepare(
-      `INSERT INTO meetings (client_id, event_id, box_key, title, attendee, starts_at) VALUES (?, ?, ?, ?, ?, ?)
-       ON CONFLICT(client_id, event_id) DO UPDATE SET box_key = excluded.box_key, title = excluded.title, starts_at = excluded.starts_at`
-    ).bind(client.id, ev.id, boxKey, ev.summary || '', guest.email, when.toISOString()).run();
-    r.meetings_prepared++;
-
-    const sent = await emailBrief(env, client, brief, {
-      force: true,
-      subjectDate: when.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
-    });
-    if (sent) {
-      r.emails_sent++;
-      await env.DB.prepare("UPDATE meetings SET sent_at = datetime('now') WHERE client_id = ? AND event_id = ?").bind(client.id, ev.id).run();
-    }
   }
 }
 

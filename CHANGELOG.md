@@ -1,3 +1,10 @@
+## 1.22.0 — 2026-12-11
+
+- Settings: Connect Google, calendar selection, reconnect/disconnect and daily check status.
+- Daily server checks create saved TalkingPoints for new red/Basil meetings in the next 90 days, including prospects without a Streak box. View them on Leads.
+- Paginated Calendar reads, daily leases, duplicate prevention and research retries. This scheduled meeting flow saves briefs without automatic email; the legacy internal email endpoint remains available manually.
+- Setup: GOOGLE-CALENDAR.md. Validation: eight Calendar regression tests plus the existing suite.
+
 ## 1.21.1 — 2026-12-11
 - Meeting talking points follow Olivier's calendar colours (2026-12-11: "Talking points is for Red closing and Basil Opening meetings! Not blue!"): RED (colorId 11) = closing, BASIL green (colorId 10) = opening. Blue no longer gets a talking point. Cause of the missed Bio-Gram Diagnostics call (Basil) on Dec 11.
 - Version files now match the release (1.21.0 shipped with 1.20.0 still shown).

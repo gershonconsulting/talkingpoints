@@ -1,11 +1,11 @@
 # Talking Points (talkingpoints.gershon.ai) — status
-Last updated: 2026-12-11 · v1.21.1 (meeting talking points: red closing + Basil opening, not blue) · deploy: push/merge to main → .github/workflows/deploy.yml (Pages project gershon-talkingpoints)
+Last updated: 2026-12-11 · v1.22.0 (Google Connect and daily meeting TalkingPoints) · deploy: push/merge to main → .github/workflows/deploy.yml (Pages project gershon-talkingpoints)
 Release: edit VERSION, run `node scripts/version.mjs sync` (updates every copy), `node scripts/version.mjs check` must pass.
 
 ## Runs (hourly GitHub cron → POST /api/cron/run)
 - Every run: new Streak leads (since the same-day start; first run last 24h) → talking point built by Cloudflare AI (functions/_auto.js), max 8 per run.
 - Same day: every run from 4 PM NY Mon–Thu (Fridays from 7 AM; never Sat/Sun) sends new leads' talking points not sent yet (send_log, "same-day run").
-- Meetings: researched talking point emailed before calendar meetings (if calendar connected).
+- Meetings: daily Google discovery creates saved TalkingPoints for red/Basil meetings in the next 90 days. View on Leads; no automatic email in this flow. Setup: GOOGLE-CALENDAR.md.
 - Fridays (every hourly run from 7 AM NY): every new lead (last 14 days) per client, researched only, never twice (send_log), to Settings + logins + client.gershon.ai report recipients.
 - Friday report: first run from 6 PM NY Friday (Saturday fallback) → report@gershonconsulting.com, number sent per client. Once per date: atomic claim row WEEKLY_REPORT_SENT:<date> + Resend Idempotency-Key tp-report-<date>.
 
