@@ -32,7 +32,7 @@ export async function onRequestPost({ request, env }) {
   const site = await readWebsite(target);
   let data;
   try {
-    data = await buildQuickBrief(env, { target, site, clientName: u.client_name, company: tpl.company, icp: tpl.icp, team });
+    data = await buildQuickBrief({ ...env, AI_MEMBER_ID: u.id }, { target, site, clientName: u.client_name, company: tpl.company, icp: tpl.icp, team });
   } catch (e) {
     return json({ error: 'Cloudflare AI could not write the talking point. Try again in a minute.', detail: String(e.message || e) }, 502);
   }

@@ -1,4 +1,4 @@
-// OpenAI writer (v1.17.0). Used first with a Pages secret or the encrypted owner-configured key;
+// OpenAI writer. Request handlers resolve the requesting member's encrypted personal key;
 // every caller falls back to Workers AI when the key is missing or OpenAI fails.
 // Model: OPENAI_MODEL (text variable, optional) or the defaults below, tried in order.
 

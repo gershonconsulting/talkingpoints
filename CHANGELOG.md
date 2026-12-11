@@ -1,3 +1,9 @@
+## 1.23.0 — 2026-12-11
+
+- AI connections now belong to each individual member, configured and tested in their own Settings. Personal OpenAI keys are encrypted and used only for requests attributed to that person; scheduled work uses Workers AI. Collective deployment and Admin credentials are ignored.
+- External AI access keys are created/listed/revoked in personal Settings and remain scoped to the issuing member and campaign. Old collective access keys are retired.
+- Regression coverage checks teammate isolation, request attribution, no personal charges for scheduled work, revocation, expiry, and client visibility.
+
 ## 1.22.2 — 2026-12-11
 
 - Save Calendar shows a persistent green check and “Calendar saved” after success, a Saving state while waiting, and an inline error on failure. Changing the selection shows Unsaved changes.

@@ -16,7 +16,8 @@ export async function aiClient(env, request) {
   if (!token) return null;
   const id = token.slice(5, token.indexOf('.'));
   const row = await env.DB.prepare(`SELECT t.token_hash, t.expires_at, c.id, c.slug, c.name
-    FROM ai_access_tokens t JOIN clients c ON c.id = t.client_id WHERE t.id = ?`).bind(id).first();
+    FROM member_ai_access_tokens t JOIN clients c ON c.id = t.client_id
+    JOIN members m ON m.id = t.member_id AND m.client_id = t.client_id WHERE t.id = ?`).bind(id).first();
   if (!row || !(Date.parse(row.expires_at) > Date.now())) return null;
   const hash = await tokenHash(token);
   if (hash.length !== row.token_hash.length) return null;

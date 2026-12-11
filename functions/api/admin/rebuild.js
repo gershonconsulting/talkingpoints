@@ -1,4 +1,4 @@
-import { json } from '../../_lib.js';
+import { json, currentUser, isOwner } from '../../_lib.js';
 import { buildAutoBrief } from '../../_auto.js';
 import { lastLeads } from '../../_weekly.js';
 
@@ -8,6 +8,9 @@ import { lastLeads } from '../../_weekly.js';
 // (client knowledge base, Streak conversation, quality check — 2026-11-20). Never emails: the app's
 // runs send them. Returns each lead's quality check.
 export async function onRequestPost({ request, env }) {
+  const user = await currentUser(env, request);
+  if (!isOwner(user)) return json({ error: 'Not found' }, 404);
+  env = { ...env, AI_MEMBER_ID: user.id };
   const b = await request.json().catch(() => ({}));
   if (!b.client) return json({ error: 'client is required' }, 400);
   const client = await env.DB.prepare('SELECT * FROM clients WHERE slug = ?').bind(b.client).first();

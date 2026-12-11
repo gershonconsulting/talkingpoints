@@ -13,7 +13,7 @@
   }
 
   // An open tab reloads itself when a new version is deployed, so nobody keeps using stale code.
-  const APP_VERSION = '1.22.2';
+  const APP_VERSION = '1.23.0';
   async function checkVersion() {
     try {
       const v = (await (await fetch(`/version.txt?t=${Date.now()}`, { cache: 'no-store' })).text()).trim();
@@ -44,7 +44,7 @@
     $('pageTitle').textContent = titles[view];
     document.title = `${titles[view]} · Talking Points by Gershon.AI`;
     $('sidebar').classList.remove('open');
-    if (view === 'settings') { loadSettings(); loadTemplate(); }
+    if (view === 'settings') { loadSettings(); loadTemplate(); loadAI(); loadAITokens(); }
     if (view === 'quick') loadQuick();
   }
   window.addEventListener('hashchange', route);
@@ -213,7 +213,7 @@
     const input = $('quickInput').value.trim();
     if (!input) { $('quickInput').focus(); return; }
     const go = $('quickGo'); go.disabled = true; go.textContent = 'Reading the website…';
-    $('quickPane').innerHTML = '<div class="empty"><h3>Building your talking point…</h3><p>Reading the website and asking Cloudflare AI. This takes about 20 seconds.</p></div>';
+    $('quickPane').innerHTML = '<div class="empty"><h3>Building your talking point…</h3><p>Reading the website and asking AI. This takes about 20 seconds.</p></div>';
     const t = setTimeout(() => { go.textContent = 'Writing the talking point…'; }, 6000);
     try {
       const { brief } = await api('/api/quick', { method: 'POST', body: JSON.stringify({ input }) });
@@ -259,7 +259,7 @@
     const st = settings;
     const locked = !st.can_manage;
     $('settingsNote').hidden = !locked;
-    document.querySelectorAll('#view-settings input, #view-settings select, #view-settings textarea, #view-settings button').forEach((el) => { if (!el.closest('#templateForm')) el.disabled = locked; });
+    document.querySelectorAll('#view-settings input, #view-settings select, #view-settings textarea, #view-settings button').forEach((el) => { if (!el.closest('#templateForm') && !el.closest('.personal-ai')) el.disabled = locked; });
     document.querySelectorAll('#emailForm textarea, #emailForm button').forEach((el) => { el.disabled = false; });
 
     $('streakStatus').textContent = st.streak.connected ? `Connected (key ends ${st.streak.hint})` : 'Not connected';
@@ -289,6 +289,57 @@
     $('googleMessage').textContent = outcomes[outcome] || (!cal.available ? outcomes.unavailable : '');
     $('googleSync').textContent = cal.error || cal.sync?.error || (cal.sync?.checked_at ? `Last checked: ${new Date(cal.sync.checked_at).toLocaleString()}. Checked daily.` : 'First check runs automatically after connecting.');
   }
+
+  async function loadAI() {
+    try {
+      const s = await api('/api/settings/ai');
+      $('aiStatus').textContent = s.configured ? `Configured · ${s.model}` : 'Using Cloudflare Workers AI';
+      $('aiForm').elements.model.value = s.model;
+      $('aiDisconnect').hidden = !s.configured;
+    } catch { $('aiStatus').textContent = 'Could not load AI settings'; }
+  }
+  $('aiForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = e.target, button = f.querySelector('button');
+    button.disabled = true; button.textContent = 'Testing…';
+    try {
+      await api('/api/settings/ai', { method: 'POST', body: JSON.stringify({ key: f.elements.key.value, model: f.elements.model.value }) });
+      f.elements.key.value = ''; toast('OpenAI connected and tested'); await loadAI();
+    } catch (err) { toast(err.message); }
+    finally { button.disabled = false; button.textContent = 'Test and save'; }
+  });
+  $('aiDisconnect').addEventListener('click', async () => {
+    try { await api('/api/settings/ai', { method: 'DELETE' }); toast('Saved key removed'); await loadAI(); }
+    catch (err) { toast(err.message); }
+  });
+  async function loadAITokens() {
+    try {
+      const s = await api('/api/settings/ai-tokens');
+      $('aiTokenRows').innerHTML = s.tokens.map((t) => `<tr><td>${esc(t.name)}</td><td>${esc(new Date(t.expires_at).toLocaleDateString())}${Date.parse(t.expires_at) <= Date.now() ? ' (expired)' : ''}</td><td><button type="button" class="linkish" data-revoke-ai="${esc(t.id)}">Revoke</button></td></tr>`).join('') || '<tr><td colspan="3" class="muted">No access keys yet.</td></tr>';
+    } catch { $('aiTokenRows').innerHTML = '<tr><td colspan="3">Could not load access keys.</td></tr>'; }
+  }
+  $('aiTokenForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = e.target, button = f.querySelector('button'); button.disabled = true;
+    $('aiTokenValue').value = ''; $('aiTokenResult').hidden = true;
+    try {
+      const s = await api('/api/settings/ai-tokens', { method: 'POST', body: JSON.stringify({ name: f.elements.name.value }) });
+      $('aiTokenValue').value = s.token; $('aiTokenResult').hidden = false; $('aiTokenValue').focus(); $('aiTokenValue').select();
+      await loadAITokens();
+    } catch (err) { toast(err.message); }
+    finally { button.disabled = false; }
+  });
+  $('aiTokenHide').addEventListener('click', () => { $('aiTokenValue').value = ''; $('aiTokenResult').hidden = true; });
+  $('aiTokenRows').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-revoke-ai]'); if (!b) return;
+    b.disabled = true;
+    try {
+      await api('/api/settings/ai-tokens', { method: 'DELETE', body: JSON.stringify({ id: b.dataset.revokeAi }) });
+      $('aiTokenValue').value = ''; $('aiTokenResult').hidden = true;
+      toast('Access revoked'); await loadAITokens();
+    } catch (err) { toast(err.message); b.disabled = false; }
+  });
+
 
   // ---------- Talking points template ----------
   async function loadTemplate() {

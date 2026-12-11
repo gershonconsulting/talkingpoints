@@ -3,6 +3,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { hasOpenAI, openaiModels, chatBody, openaiText } from '../functions/_openai.js';
 import { aiJson } from '../functions/_engine.js';
+import { encryptText } from '../functions/_lib.js';
+
+async function personalEnv(extra = {}) {
+  const env = { SESSION_SECRET: 'test-only', AI_MEMBER_ID: 1, ...extra };
+  const key_enc = await encryptText(env, 'sk-test');
+  env.DB = { prepare: () => ({ bind: () => ({ first: async () => ({ key_enc, model: 'gpt-5' }) }) }) };
+  return env;
+}
 
 test('OpenAI is used only when the secret is set', () => {
   assert.equal(hasOpenAI({}), false);
@@ -39,14 +47,14 @@ test('openaiText falls through to the next model on an error', async () => {
 });
 
 test('aiJson uses OpenAI first and never calls Workers AI when it answers', async () => {
-  const env = { OPENAI_API_KEY: 'sk-test', AI: { run: async () => { throw new Error('should not be called'); } } };
+  const env = await personalEnv({ AI: { run: async () => { throw new Error('should not be called'); } } });
   const r = await aiJson(env, 's', 'p', async () => ({ text: '{"company":"Acme","lead_with":[]}', model: 'openai/gpt-5' }));
   assert.equal(r.model, 'openai/gpt-5');
   assert.equal(r.json.company, 'Acme');
 });
 
 test('aiJson falls back to Workers AI when OpenAI fails', async () => {
-  const env = { OPENAI_API_KEY: 'sk-test', AI: { run: async () => ({ response: '{"company":"Acme"}' }) } };
+  const env = await personalEnv({ AI: { run: async () => ({ response: '{"company":"Acme"}' }) } });
   const r = await aiJson(env, 's', 'p', async () => { const e = new Error('x'); e.errors = ['openai/gpt-5: 401']; throw e; });
   assert.equal(r.model, '@cf/openai/gpt-oss-120b');
 });

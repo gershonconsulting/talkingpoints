@@ -44,7 +44,7 @@
   .kpi span { font-size: 12px; color: var(--text-muted); }
   .dash-wrap { overflow-x: auto; }
 </style>
-<link rel="stylesheet" href="/unified-theme.css?v=1.22.2" />
+<link rel="stylesheet" href="/unified-theme.css?v=1.23.0" />
 </head>
 <body>
 <div class="app">
@@ -54,7 +54,7 @@
     <a class="nav-item active" href="/admin">Admin</a>
     <a class="nav-item" href="/app" onclick="try{localStorage.setItem('tp_view','admin')}catch(e){}">Back to dashboard (Admin view)</a>
     <div class="nav-spacer"></div>
-    <div class="sidebar-footer">Only you can see this page. · <span data-app-version data-app-version-prefix="Talking Points by Gershon.AI · v">Talking Points by Gershon.AI · v1.22.2</span></div>
+    <div class="sidebar-footer">Only you can see this page. · <span data-app-version data-app-version-prefix="Talking Points by Gershon.AI · v">Talking Points by Gershon.AI · v1.23.0</span></div>
   </aside>
   <main>
     <div class="topbar">
@@ -73,32 +73,6 @@
           <tbody id="dashRows"><tr><td colspan="10" class="muted">Loading…</td></tr></tbody>
         </table></div>
         <p class="muted" style="font-size:12px;margin-top:8px">✅ Streak link = the client's Streak pipeline is linked. Logins = client people who can sign in. Recipients = emails that receive the talking points. Researched = talking points the client can see. Drafts = old quick drafts, hidden from clients. Sent = talking points emailed at least once (logged since Oct 28, 2026).</p>
-      </div>
-      <div class="card client">
-        <div class="card-header"><h3>AI analysis</h3><span class="tag" id="aiStatus">Checking…</span></div>
-        <p class="muted" style="font-size:13px">Connect OpenAI to write researched and quick talking points. The key is encrypted on the server. Cloudflare Workers AI is used if OpenAI fails. Connecting sends talking-point research and client context to OpenAI; API usage is billed to your OpenAI account.</p>
-        <form class="new-client" id="aiForm" style="grid-template-columns:2fr 1fr auto">
-          <input name="key" type="password" autocomplete="off" placeholder="OpenAI API key (leave blank to keep current)" aria-label="OpenAI API key" />
-          <input name="model" placeholder="Model, e.g. gpt-5" aria-label="OpenAI model" required />
-          <button class="btn primary" type="submit">Test and save</button>
-        </form>
-        <p><button class="linkish" type="button" id="aiDisconnect" hidden>Disconnect saved OpenAI key</button></p>
-      </div>
-      <div class="card client">
-        <div class="card-header"><h3>External AI access</h3><small class="muted">Read-only · one client per key</small></div>
-        <p class="muted" style="font-size:13px">Create a key for an AI tool you trust. It can read that client's ready talking points and company/ICP context. Keys expire after 90 days and can be revoked below. <a href="/ai-openapi.json" target="_blank" rel="noopener">API specification</a></p>
-        <form class="new-client" id="aiTokenForm" style="grid-template-columns:1fr 1fr auto">
-          <select name="client_id" required aria-label="Client for AI access"><option value="">Choose a client</option></select>
-          <input name="name" required maxlength="80" placeholder="Tool name, e.g. Research assistant" aria-label="AI tool name" />
-          <button class="btn primary" type="submit">Create access key</button>
-        </form>
-        <div id="aiTokenResult" hidden>
-          <p>Copy this key now. It will only be shown once.</p>
-          <input id="aiTokenValue" readonly aria-label="New AI access key" style="width:100%" />
-          <p class="muted">Use the key as a Bearer token with <code>GET /api/ai/briefs</code> and <code>GET /api/ai/context</code>.</p>
-          <button class="btn" id="aiTokenHide" type="button">Done — hide key</button>
-        </div>
-        <table><thead><tr><th>Tool</th><th>Client</th><th>Expires</th><th></th></tr></thead><tbody id="aiTokenRows"></tbody></table>
       </div>
       <div class="card client">
         <div class="card-header"><h3>Gershon Streak key</h3><span class="tag" id="gkStatus">Checking…</span></div>
@@ -325,66 +299,12 @@
   });
   loadKey();
 
-  async function loadAI() {
-    try {
-      const s = await api('/api/admin/ai');
-      $('aiStatus').textContent = s.configured ? `Configured · ${s.model}${s.from_secret ? ' · deployment secret' : ''}` : 'Using Cloudflare Workers AI';
-      $('aiForm').elements.model.value = s.model;
-      $('aiForm').elements.model.disabled = s.model_from_secret;
-      $('aiForm').elements.key.disabled = s.from_secret;
-      $('aiDisconnect').hidden = !s.configured || s.from_secret;
-    } catch { $('aiStatus').textContent = 'Could not load AI settings'; }
-  }
-  $('aiForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const f = e.target, button = f.querySelector('button');
-    button.disabled = true; button.textContent = 'Testing…';
-    try {
-      await api('/api/admin/ai', { method: 'POST', body: JSON.stringify({ key: f.elements.key.value, model: f.elements.model.value }) });
-      f.elements.key.value = ''; toast('OpenAI connected and tested'); await loadAI();
-    } catch (err) { toast(err.message); }
-    finally { button.disabled = false; button.textContent = 'Test and save'; }
-  });
-  $('aiDisconnect').addEventListener('click', async () => {
-    try { await api('/api/admin/ai', { method: 'DELETE' }); toast('Saved key removed'); await loadAI(); }
-    catch (err) { toast(err.message); }
-  });
-  async function loadAITokens() {
-    try {
-      const s = await api('/api/admin/ai-tokens');
-      const select = $('aiTokenForm').elements.client_id, selected = select.value;
-      select.innerHTML = '<option value="">Choose a client</option>' + s.clients.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
-      select.value = selected;
-      $('aiTokenRows').innerHTML = s.tokens.map((t) => `<tr><td>${esc(t.name)}</td><td>${esc(t.client_name)}</td><td>${esc(new Date(t.expires_at).toLocaleDateString())}${Date.parse(t.expires_at) <= Date.now() ? ' (expired)' : ''}</td><td><button type="button" class="linkish" data-revoke-ai="${esc(t.id)}">Revoke</button></td></tr>`).join('') || '<tr><td colspan="4" class="muted">No access keys yet.</td></tr>';
-    } catch { $('aiTokenRows').innerHTML = '<tr><td colspan="4">Could not load access keys.</td></tr>'; }
-  }
-  $('aiTokenForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const f = e.target, button = f.querySelector('button'); button.disabled = true;
-    $('aiTokenValue').value = ''; $('aiTokenResult').hidden = true;
-    try {
-      const s = await api('/api/admin/ai-tokens', { method: 'POST', body: JSON.stringify({ client_id: Number(f.elements.client_id.value), name: f.elements.name.value }) });
-      $('aiTokenValue').value = s.token; $('aiTokenResult').hidden = false; $('aiTokenValue').focus(); $('aiTokenValue').select();
-      await loadAITokens();
-    } catch (err) { toast(err.message); }
-    finally { button.disabled = false; }
-  });
-  $('aiTokenHide').addEventListener('click', () => { $('aiTokenValue').value = ''; $('aiTokenResult').hidden = true; });
-  $('aiTokenRows').addEventListener('click', async (e) => {
-    const b = e.target.closest('[data-revoke-ai]'); if (!b) return;
-    b.disabled = true;
-    try {
-      await api('/api/admin/ai-tokens', { method: 'DELETE', body: JSON.stringify({ id: b.dataset.revokeAi }) });
-      $('aiTokenValue').value = ''; $('aiTokenResult').hidden = true;
-      toast('Access revoked'); await loadAITokens();
-    } catch (err) { toast(err.message); b.disabled = false; }
-  });
-  loadAI(); loadAITokens();
+
 
   api('/api/me').then((me) => { $('who').textContent = me.member.email; }).catch(() => {});
   load().catch(() => { $('clients').innerHTML = '<p class="muted">Could not load clients. Refresh to try again.</p>'; });
 })();
 </script>
-<script src="/version.js?v=1.22.2"></script>
+<script src="/version.js?v=1.23.0"></script>
 </body>
 </html>

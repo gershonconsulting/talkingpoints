@@ -1,5 +1,5 @@
 # Talking Points (talkingpoints.gershon.ai) — status
-Last updated: 2026-12-11 · v1.22.2 (Save Calendar green success confirmation) · deploy: push/merge to main → .github/workflows/deploy.yml (Pages project gershon-talkingpoints)
+Last updated: 2026-12-11 · v1.23.0 (individual AI connections and external access keys in Settings) · deploy: push/merge to main → .github/workflows/deploy.yml
 Release: edit VERSION, run `node scripts/version.mjs sync` (updates every copy), `node scripts/version.mjs check` must pass.
 
 ## Runs (hourly GitHub cron → POST /api/cron/run)
@@ -10,6 +10,7 @@ Release: edit VERSION, run `node scripts/version.mjs sync` (updates every copy),
 - Friday report: first run from 6 PM NY Friday (Saturday fallback) → report@gershonconsulting.com, number sent per client. Once per date: atomic claim row WEEKLY_REPORT_SENT:<date> + Resend Idempotency-Key tp-report-<date>.
 
 ## ✅ Done
+- ✅ v1.23.0: AI keys are per individual, managed in Settings. Only the requesting person’s OpenAI key can be used; scheduled work uses Workers AI. External read keys also belong to the individual and their campaign. Collective keys are retired; each person configures their own connection.
 - ✅ v1.22.0 (2026-12-11): owner Admin → AI analysis validates and saves an encrypted OpenAI key/model; researched and quick generators load it, deployment secrets take precedence. Admin → External AI access creates/revokes hashed, expiring client-scoped Bearer keys. GET /api/ai/briefs exports paginated ready briefs with client visibility/template rules; GET /api/ai/context exports company/ICP only. OpenAPI: /ai-openapi.json; setup: AI-API.md. OpenAI activation and external access keys require owner configuration. Existing send controls unchanged.
 - ✅ v1.21.1 (2026-12-11) Meeting talking points colours fixed (Olivier: "Red closing and Basil Opening meetings! Not blue!"): PROSPECT_COLORS = red 11 CLOSING + Basil 10 OPENING; blue removed. Bio-Gram Diagnostics (Basil, Dec 11) had been missed. test/prospect_meetings.test.mjs.
 - ❌ To verify: first live run of the meeting step (no rows in `meetings`, no PROSPECT_* marker as of Dec 11); "Gershon Consulting (Olivier)" has no Google Calendar connection — the app borrows the oattia@gmail.com one, not confirmed it can read olivier@gershonconsulting.com.

@@ -159,7 +159,7 @@ Return ONLY JSON:
 
   let out = null;
   let writer = 'Cloudflare Workers AI';
-  try { env = await aiEnvironment(env); } catch { /* Workers AI remains available. */ }
+  try { env = await aiEnvironment(env); } catch { env = { ...env, OPENAI_API_KEY: '', OPENAI_MODEL: '' }; }
   if (hasOpenAI(env)) {
     try { const result = await openaiText(env, '', prompt, { maxTokens: 3500 }); out = { response: result.text }; writer = result.model; } catch { out = null; }
   }
