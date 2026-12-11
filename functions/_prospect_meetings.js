@@ -4,7 +4,7 @@
 // Streak, web, LinkedIn through his Chrome). Now the app does it itself, from the hourly GitHub cron:
 //   - from 7 AM New York, read TOMORROW's events on Olivier's calendars (olivier@gershonconsulting.com
 //     and his primary calendar);
-//   - keep the prospect calls: RED (colorId 11, closing) or BLUE (colorId 1, pitch) with an outside
+//   - keep the prospect calls: RED (colorId 11, closing) or BASIL green (colorId 10, opening) with an outside
 //     attendee; never "KickOff …" events (signed clients' onboarding);
 //   - for each one, research the prospect with the app's own engine (Streak box when the attendee has
 //     one, otherwise the invite itself) and email the talking point to Olivier, once per event;
@@ -20,7 +20,8 @@ export const PROSPECT_TO = ['olivier@gershonconsulting.com'];
 export const PROSPECT_FROM = 'Gershon Talking Points <talkingpoints@gershon.ai>';
 export const OWNER_EMAILS = ['olivier@gershonconsulting.com', 'oattia@gmail.com'];
 export const DEFAULT_CALENDARS = ['olivier@gershonconsulting.com', 'primary'];
-export const PROSPECT_COLORS = { 11: 'CLOSING', 1: 'PITCH' };
+// Olivier, 2026-12-11: "Talking points is for Red closing and Basil opening meetings! Not blue!"
+export const PROSPECT_COLORS = { 11: 'CLOSING', 10: 'OPENING' };
 const OUR_DOMAINS = ['gershonconsulting.com', 'gershonconsulting.net', 'gershon.ai'];
 const START_HOUR = 7;           // first run from 7 AM New York prepares tomorrow's meetings
 const PER_CALL = 1;             // each talking point runs ~30 research requests: one per HTTP call
@@ -61,7 +62,7 @@ export function outsideGuest(ev = {}) {
   return (ev.attendees || []).find((a) => a.email && !a.self && !a.resource && !isOurs(a.email)) || null;
 }
 
-// RED or BLUE, timed, not cancelled, not a KickOff, with an outside attendee.
+// RED or BASIL, timed, not cancelled, not a KickOff, with an outside attendee.
 export function isProspectEvent(ev = {}) {
   if (ev.status === 'cancelled' || !ev.start?.dateTime) return false;
   if (!PROSPECT_COLORS[String(ev.colorId || '')]) return false;
@@ -215,7 +216,7 @@ export async function prospectMeetings(env, client, r, { now = Date.now(), budge
   if (!prospects.length) {
     const label = new Date(from.getTime() + 12 * 3600e3).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: TZ });
     if (await sendNotice(env, `PROSPECT_NONE:${day}`, `Talking Points : No prospect meetings - ${label}`,
-      `No red or blue prospect meetings on your calendar for ${label}.`)) r.emails_sent++;
+      `No red (closing) or Basil green (opening) prospect meetings on your calendar for ${label}.`)) r.emails_sent++;
     r.notes.push(`prospect meetings: none on ${day}`);
     return;
   }

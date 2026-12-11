@@ -1,3 +1,11 @@
+## 1.21.1 — 2026-12-11
+- Meeting talking points follow Olivier's calendar colours (2026-12-11: "Talking points is for Red closing and Basil Opening meetings! Not blue!"): RED (colorId 11) = closing, BASIL green (colorId 10) = opening. Blue no longer gets a talking point. Cause of the missed Bio-Gram Diagnostics call (Basil) on Dec 11.
+- Version files now match the release (1.21.0 shipped with 1.20.0 still shown).
+- Tests: test/prospect_meetings.test.mjs (Basil accepted, blue refused).
+
+## 1.21.0 — 2026-12-11
+- Prospect meeting talking points built by the app from the hourly cron (functions/_prospect_meetings.js), emailed to Olivier only.
+
 ## 1.20.0 — 2026-12-09
 - "Their words — mirror them" (Chris Voss mirroring, Olivier 2026-12-09): internal talking points now carry the prospect's own key words and up to 5 sentences from the previous conversation, each with what to say back (mirror, label or calibrated question). Card sits after "Previous conversation".
 - Nothing is kept unless it is literally in what the app read from Streak (box comments, box notes, call logs / meeting notes): a reworded quote is dropped (functions/_engine.js buildMirror).
