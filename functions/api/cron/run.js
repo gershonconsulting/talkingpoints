@@ -9,6 +9,7 @@ import { fridayRun, sameDayStart, sameDayCutoff, sameDayEligible } from '../../_
 import { buildAutoBrief, briefQuality } from '../../_auto.js';
 import { maybeSendFridayReport } from '../../_friday_report.js';
 import { maybeSendMondayReport } from '../../_monday_report.js';
+import { prospectMeetings, PROSPECT_CLIENT } from '../../_prospect_meetings.js';
 
 // POST /api/cron/run  (Authorization: Bearer <INGEST_TOKEN>) — called every hour by
 // .github/workflows/cron.yml. For every client:
@@ -27,7 +28,7 @@ export async function onRequestPost({ request, env }) {
   //   ?step=plan                         → the client slugs
   //   ?client=<slug>&step=leads&budget=1 → builds at most `budget` talking points, answers more:true if leads wait
   //   ?client=<slug>&step=meetings | step=send
-  //   ?step=reports                      → Friday / Monday reports
+  //   ?step=reports                      → Friday / Monday reports + Olivier's prospect meetings (v1.21.0)
   // No parameters = the old all-in-one run (kept for manual use).
   const url = new URL(request.url);
   const step = url.searchParams.get('step') || 'all';
@@ -47,7 +48,7 @@ export async function onRequestPost({ request, env }) {
       report.push(r);
     }
   }
-  let friday_report = null, monday_report = null;
+  let friday_report = null, monday_report = null, prospect_meetings = null;
   if (step === 'all' || step === 'reports') {
     // 4. Once the Friday run is done: one email to report@gershonconsulting.com with the number of
     //    talking points sent per client (functions/_friday_report.js).
@@ -55,7 +56,16 @@ export async function onRequestPost({ request, env }) {
     // 5. Mondays from 8 AM NY: talking points generated per client last week, each with its grade.
     try { monday_report = await maybeSendMondayReport(env); } catch (e) { monday_report = { error: e.message || String(e) }; }
   }
-  return json({ ok: true, at: new Date().toISOString(), step, more: report.some((r) => r.more), report, friday_report, monday_report });
+  if (step === 'reports') {
+    // v1.21.0 (Olivier, 2026-12-11: "should not depend upon a computer"): tomorrow's red/blue prospect calls
+    // on Olivier's calendar → talking points emailed to him only. Rides on the hourly reports call, after the reports: one
+    // talking point per hour from 7 AM New York (functions/_prospect_meetings.js, also POST /api/cron/prospect-meetings).
+    try {
+      const c = clients.find((x) => x.slug === PROSPECT_CLIENT);
+      if (c) { prospect_meetings = { client: c.slug, meetings_prepared: 0, emails_sent: 0, more: false, notes: [] }; await prospectMeetings(env, c, prospect_meetings); }
+    } catch (e) { prospect_meetings = { error: e.message || String(e) }; }
+  }
+  return json({ ok: true, at: new Date().toISOString(), step, more: report.some((r) => r.more), report, friday_report, monday_report, prospect_meetings });
 }
 
 // Cloudflare AI talking points built per hourly run (all clients together); the rest wait for the next hour.
