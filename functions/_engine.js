@@ -44,8 +44,8 @@ export function firstJson(text) {
 
 export async function aiJson(env, system, prompt, openai = openaiText) {
   const errors = [];
-  try { env = await aiEnvironment(env); } catch { errors.push('OpenAI configuration could not be loaded'); }
-  // OpenAI first with a deployment secret or saved owner key; Workers AI stays as the fallback.
+  try { env = await aiEnvironment(env); } catch { env = { ...env, OPENAI_API_KEY: '', OPENAI_MODEL: '' }; errors.push('Your OpenAI configuration could not be loaded'); }
+  // Personal OpenAI only for explicitly attributed requests. Scheduled work uses Workers AI.
   if (hasOpenAI(env)) {
     try {
       const { text, model } = await openai(env, system, prompt, { maxTokens: 6000 });

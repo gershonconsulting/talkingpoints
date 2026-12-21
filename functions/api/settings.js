@@ -46,7 +46,7 @@ export async function onRequestGet({ request, env }) {
       error: calendarError,
       sync: await env.DB.prepare('SELECT checked_at, error FROM calendar_sync WHERE client_id = ?').bind(u.client_id).first(),
     },
-    ai: hasOpenAI(await aiEnvironment(env)) ? 'OpenAI (Cloudflare Workers AI fallback)' : 'Cloudflare Workers AI',
+    ai: hasOpenAI(await aiEnvironment(env, u.id)) ? 'Your OpenAI connection (Cloudflare Workers AI fallback)' : 'Cloudflare Workers AI',
   });
 }
 

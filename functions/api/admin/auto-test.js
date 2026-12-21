@@ -1,4 +1,4 @@
-import { json } from '../../_lib.js';
+import { json, currentUser, isOwner } from '../../_lib.js';
 import { sendEmail } from '../../_lib.js';
 import { buildAutoBrief } from '../../_auto.js';
 import { planBriefEmail, briefSubject, withStatusFooter } from '../../_audience.js';
@@ -13,6 +13,9 @@ import { renderBrief, renderBriefText } from '../../_render.js';
 export const TEST_TO = 'olivier@gershonconsulting.com';
 
 export async function onRequestPost({ request, env }) {
+  const user = await currentUser(env, request);
+  if (!isOwner(user)) return json({ error: 'Not found' }, 404);
+  env = { ...env, AI_MEMBER_ID: user.id };
   const b = await request.json().catch(() => null);
   if (!b?.client || !b?.box_key) return json({ error: 'client and box_key are required' }, 400);
   const client = await env.DB.prepare('SELECT * FROM clients WHERE slug = ?').bind(b.client).first();

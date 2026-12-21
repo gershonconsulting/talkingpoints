@@ -145,6 +145,22 @@ CREATE TABLE IF NOT EXISTS ai_access_tokens (
   expires_at TEXT NOT NULL
 );
 
+-- Individual AI credentials; no campaign or organization-wide OpenAI key is used.
+CREATE TABLE IF NOT EXISTS member_ai_settings (
+  member_id INTEGER PRIMARY KEY REFERENCES members(id),
+  key_enc TEXT NOT NULL,
+  model TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS member_ai_access_tokens (
+  id TEXT PRIMARY KEY,
+  member_id INTEGER NOT NULL REFERENCES members(id),
+  client_id INTEGER NOT NULL REFERENCES clients(id),
+  name TEXT NOT NULL,
+  token_hash TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);
+
 -- Daily Google discovery is separate from the slower research queue.
 CREATE TABLE IF NOT EXISTS calendar_sync (
   client_id INTEGER PRIMARY KEY REFERENCES clients(id),

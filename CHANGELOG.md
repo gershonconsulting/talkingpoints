@@ -1,16 +1,12 @@
-## 1.22.2 — 2026-12-11
+## 1.23.0 — 2026-12-11
 
-- Save Calendar shows a persistent green check and “Calendar saved” after success, a Saving state while waiting, and an inline error on failure. Changing the selection shows Unsaved changes.
-
-## 1.22.1 — 2026-12-11
-
-- Settings: Connect Google, calendar selection, reconnect/disconnect and daily check status.
-- Daily server checks create saved TalkingPoints for new red/Basil meetings in the next 90 days, including prospects without a Streak box. View them on Leads.
-- Paginated Calendar reads, daily leases, duplicate prevention and research retries. This scheduled meeting flow saves briefs without automatic email; the legacy internal email endpoint remains available manually.
-- Setup: GOOGLE-CALENDAR.md. Validation: eight Calendar regression tests plus the existing suite.
+- AI connections now belong to each individual member, configured and tested in their own Settings. Personal OpenAI keys are encrypted and used only for requests attributed to that person; scheduled work uses Workers AI. Collective deployment and Admin credentials are ignored.
+- External AI access keys are created/listed/revoked in personal Settings and remain scoped to the issuing member and campaign. Old collective access keys are retired.
+- Regression coverage checks teammate isolation, request attribution, no personal charges for scheduled work, revocation, expiry, and client visibility.
 
 ## 1.22.0 — 2026-12-11
 
+- Settings → Connect Google, calendar picker, reconnect/disconnect and sync status. Daily server discovery of red/Basil meetings queues researched, saved TalkingPoints on Leads, including invite-only prospects. Pagination, daily leases, event uniqueness and retryable research prevent missed pages and duplicates. Setup: GOOGLE-CALENDAR.md; eight Calendar regression tests.
 - Owner-only OpenAI configuration with a live model test before encrypted storage; existing deployment secrets override saved settings. Researched and quick talking points use the saved connection, with existing AI fallbacks.
 - Client-scoped read-only API for external AI analysis: ready briefs and company/ICP context, with expiring, revocable access keys stored as hashes. Internal sections and disabled template sections are excluded.
 - Admin connection/key controls, public OpenAPI specification, setup guide, and credential/authorization/isolation/pagination tests. Deployment and owner configuration are still required to activate.

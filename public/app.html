@@ -39,6 +39,13 @@
   .filter-row input:focus { outline: none; border-color: var(--brand); }
 
   .form-card { max-width: 760px; }
+  .personal-ai form { display: grid; gap: 10px; align-items: end; margin-top: 12px; }
+  #aiForm { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; }
+  #aiTokenForm { grid-template-columns: minmax(0, 1fr) auto; }
+  .personal-ai input { min-width: 0; width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+  .personal-ai table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+  .personal-ai th, .personal-ai td { padding: 8px; text-align: left; border-bottom: 1px solid var(--border); }
+  @media (max-width: 700px) { #aiForm, #aiTokenForm { grid-template-columns: 1fr; } }
   .field { margin-bottom: 16px; }
   .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
   .field .hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
@@ -93,7 +100,7 @@
   .mtg-when { color: var(--text-muted); font-size: 13px; white-space: nowrap; }
   button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid rgba(254,27,4,0.3); outline-offset: 2px; }
 </style>
-<link rel="stylesheet" href="/unified-theme.css?v=1.22.2" />
+<link rel="stylesheet" href="/unified-theme.css?v=1.23.0" />
 </head>
 <body>
 <div class="app">
@@ -110,7 +117,7 @@
     <a class="nav-item" href="#settings" data-view="settings"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
     <div class="nav-spacer"></div>
     <div class="user-chip" id="userChip"></div>
-    <div class="sidebar-footer">© 2026 Gershon Consulting<span class="version" title="Talking Points by Gershon.AI version" data-app-version data-app-version-prefix="Talking Points by Gershon.AI · v">Talking Points by Gershon.AI · v1.22.2</span></div>
+    <div class="sidebar-footer">© 2026 Gershon Consulting<span class="version" title="Talking Points by Gershon.AI version" data-app-version data-app-version-prefix="Talking Points by Gershon.AI · v">Talking Points by Gershon.AI · v1.23.0</span></div>
   </aside>
   <main>
     <div class="topbar">
@@ -138,7 +145,7 @@
       <section id="view-quick" hidden>
         <div class="card quick-card">
           <h3 style="margin:0 0 6px">Create a talking point on the fly</h3>
-          <p class="muted" style="margin-bottom:12px">Paste a company website or a professional email. Cloudflare AI reads the public website and writes the talking point against your company and ICP, in about 20 seconds.</p>
+          <p class="muted" style="margin-bottom:12px">Paste a company website or a professional email. AI reads the public website and writes the talking point against your company and ICP, in about 20 seconds.</p>
           <form id="quickForm" class="quick-form">
             <input id="quickInput" type="text" autocomplete="off" placeholder="https://www.company.com  or  jane.doe@company.com" aria-label="Website or professional email" />
             <button class="btn primary" type="submit" id="quickGo">Create talking point</button>
@@ -218,10 +225,31 @@
           </form>
         </div>
 
-        <div class="card form-card set-card">
-          <div class="card-header"><h3>AI</h3><span class="tag ready">Included</span></div>
-          <p class="muted" style="margin:0">Talking points are written with Cloudflare Workers AI, included with your account. No AI key is needed.</p>
+      <div class="card form-card set-card personal-ai">
+        <div class="card-header"><h3>Your AI connection</h3><span class="tag" id="aiStatus">Checking…</span></div>
+        <p class="muted" style="font-size:13px">Connect your own OpenAI account for analysis you request. Your encrypted key is private to your account and is never shared with your team. Scheduled analysis uses the included AI. OpenAI usage is billed to you.</p>
+        <form id="aiForm">
+          <input name="key" type="password" autocomplete="off" placeholder="OpenAI API key (leave blank to keep current)" aria-label="OpenAI API key" />
+          <input name="model" placeholder="Model, e.g. gpt-5" aria-label="OpenAI model" required />
+          <button class="btn primary" type="submit">Test and save</button>
+        </form>
+        <p><button class="linkish" type="button" id="aiDisconnect" hidden>Disconnect saved OpenAI key</button></p>
+      </div>
+      <div class="card form-card set-card personal-ai">
+        <div class="card-header"><h3>External AI access</h3><small class="muted">Your keys · read-only</small></div>
+        <p class="muted" style="font-size:13px">Create your own access key for an AI tool you trust. It can read your current campaign's ready talking points and company/ICP context. Keys expire after 90 days and can be revoked below. <a href="/ai-openapi.json" target="_blank" rel="noopener">API specification</a></p>
+        <form id="aiTokenForm">
+          <input name="name" required maxlength="80" placeholder="Tool name, e.g. Research assistant" aria-label="AI tool name" />
+          <button class="btn primary" type="submit">Create access key</button>
+        </form>
+        <div id="aiTokenResult" hidden>
+          <p>Copy this key now. It will only be shown once.</p>
+          <input id="aiTokenValue" readonly aria-label="New AI access key" style="width:100%" />
+          <p class="muted">Use the key as a Bearer token with <code>GET /api/ai/briefs</code> and <code>GET /api/ai/context</code>.</p>
+          <button class="btn" id="aiTokenHide" type="button">Done — hide key</button>
         </div>
+        <table><thead><tr><th>Tool</th><th>Expires</th><th></th></tr></thead><tbody id="aiTokenRows"></tbody></table>
+      </div>
       </section>
 
 
@@ -230,7 +258,7 @@
 </div>
 <div id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
-<script src="/version.js?v=1.22.2"></script>
-<script src="/app.js?v=1.22.2"></script>
+<script src="/version.js?v=1.23.0"></script>
+<script src="/app.js?v=1.23.0"></script>
 </body>
 </html>
