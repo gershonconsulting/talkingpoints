@@ -1,0 +1,188 @@
+{
+ "client": "gershon-consulting-julien",
+ "box_key": "agxzfm1haWxmb29nYWVyOAsSDE9yZ2FuaXphdGlvbiIVZ2Vyc2hvbmNvbnN1bHRpbmcuY29tDAsSBENhc2UYgICVuqLyvgkM",
+ "company": "BAIBYS Fertility",
+ "lead_name": "Yaron Silberman",
+ "lead_role": "CEO",
+ "stage": "Call Scheduled",
+ "data": {
+  "header": {
+   "company": "BAIBYS Fertility (Tel Aviv; AI robotic sperm selection for IVF)",
+   "person": "Yaron Silberman",
+   "role": "CEO",
+   "location": "26 Habarzel St, Tel Aviv, Israel",
+   "chips": [
+    {
+     "label": "Call Scheduled"
+    },
+    {
+     "label": "FDA listed Nov 23, 2026",
+     "tone": "good"
+    },
+    {
+     "label": "Date and email to confirm",
+     "tone": "warn"
+    }
+   ],
+   "alert": {
+    "title": "Check the date and address:",
+    "text": "Juliana rescheduled the call and Yaron **accepted** \"US Expansion Meeting with Gershon Consulting\" on **Dec 16**, but the new date is **not in the latest box entries** (to be confirmed in the calendar). Yaron replies from **yaron.silberman@baibys.com**, not yaron@baibys.com, and the Dec 24 holiday email **bounced** on a forward to baibys@marquee-equity.com."
+   },
+   "source_line": "Box created Dec 10, 2026 by Olivier (Claude Campaign #12, FDA Registration). Intro sent Dec 10, reference client Milvue. Moved to \"3. Call Scheduled\" Dec 14. 11 emails, 7 threads, 7 files.",
+   "linkedin_url": ""
+  },
+  "snapshot": [
+   {
+    "label": "Company",
+    "value": "BAIBYS Console / M.PR01: **AI-based robotic sperm-selection system for IVF**; CE-marked Jan 2025"
+   },
+   {
+    "label": "US signal",
+    "value": "**FDA establishment registration and device listing, Nov 23, 2026** (class I, product code MTX); US agent ProMedic LLC (regulatory only)"
+   },
+   {
+    "label": "Proof point",
+    "value": "The Next Web: **first baby born** from sperm picked by an autonomous robot, BAIBYS says"
+   },
+   {
+    "label": "People",
+    "value": "Yaron Silberman (CEO), Gal Golov (Co-founder & Co-CEO); ~12 staff"
+   },
+   {
+    "label": "Gershon ICP",
+    "value": "**#3 Life-science, strong fit**: small team, founder buyers, just cleared the FDA listing step; Israel; revenue to be confirmed"
+   }
+  ],
+  "in_common": {
+   "best_match": {
+    "name": "Olivier Attia",
+    "reason": "Olivier sent the intro on Dec 10 using Milvue (another medical-AI client) as the reference."
+   },
+   "items": [
+    "Yaron wished Juliana a happy New Year when confirming the new slot (Dec 16)."
+   ]
+  },
+  "lead_with": [
+   {
+    "title": "FDA listing done, now buyers",
+    "text": "The Nov 23 listing lets them sell in the US; the next problem is meeting **US IVF clinics and lab directors**. That is the campaign."
+   },
+   {
+    "title": "First-baby story",
+    "text": "The world-first baby is the strongest opener for US embryologists: build the LinkedIn content around it."
+   },
+   {
+    "title": "Milvue as proof",
+    "text": "Use the Milvue reference from the intro: a European medical-AI company Gershon helps in the US."
+   }
+  ],
+  "person": {
+   "name": "Yaron Silberman",
+   "text": "Yaron is **CEO** of BAIBYS (Streak, Snov-verified yaron@baibys.com) and replies from **yaron.silberman@baibys.com**. He shares a company presentation on SlideShare under his name. His co-founder **Gal Golov** is Co-CEO (gal.golov@baibys.com). Prior roles **to be confirmed** (a MarketScreener insider record carries his name)."
+  },
+  "company": {
+   "text": "BAIBYS develops an **AI-based robotic system that selects sperm for IVF** (BAIBYS Console / M.PR01). It was **CE-marked in January 2025**, when it said Europe first, then the USA and Asia. On **Nov 23, 2026** it registered its establishment with the FDA and listed the device (class I, product code MTX, owner/operator no. 10096907), with ProMedic LLC as regulatory US agent only. The Next Web reports the **first baby born** from sperm selected by its autonomous robot. A clinical study evaluating the BAIBYS system is listed on ctv.veeva.com (details to be confirmed). No US team was found."
+  },
+  "history": {
+   "text": "Intro sent **Dec 10, 2026** (reply within minutes). Moved to \"3. Call Scheduled\" on **Dec 14** (comment added). Juliana sent \"Rescheduling your upcoming call with Olivier\"; Yaron **accepted** the forwarded invite on **Dec 16** and confirmed by email; Juliana thanked him **Dec 17**. Dec 24 holiday email partly bounced (marquee-equity.com forward)."
+  },
+  "talking_points": [
+   "Now that the FDA listing is done, what is your first US commercial goal?",
+   "Which US clinics or networks are you already talking to?",
+   "Who buys in a US IVF clinic: lab director, embryologist, practice owner?",
+   "Do you plan a US hire or a distributor in 2027?",
+   "How do you price the system: capital sale, per cycle, subscription?",
+   "Should Gal join the next step?"
+  ],
+  "hooks": [
+   "Lead with \"first baby\": US embryologists will want to see the data.",
+   "The FDA listing is only five weeks old: Gershon arrives at the right moment."
+  ],
+  "attention": [
+   {
+    "title": "Meeting date",
+    "text": "Confirm the rescheduled date and time in the calendar; it is not in the latest Streak entries."
+   },
+   {
+    "title": "Wrong / extra address",
+    "text": "Holiday email bounced via baibys@marquee-equity.com; Yaron uses yaron.silberman@baibys.com. Update the contact."
+   },
+   {
+    "title": "Class I listing",
+    "text": "Do not overstate: a listing is not an FDA clearance of clinical claims."
+   }
+  ],
+  "sources": [
+   {
+    "used": true,
+    "text": "Streak: box BAIBYS Fertility (notes incl. FDA openFDA record, contacts, Dec 16-17 threads, Dec 24 bounce)"
+   },
+   {
+    "used": true,
+    "text": "The Next Web: \"First baby born from sperm picked by an autonomous robot, BAIBYS says\""
+   },
+   {
+    "used": true,
+    "text": "Press release (ANP / OTS, Jan 14, 2025): CE-marked IVF system"
+   },
+   {
+    "used": false,
+    "text": "LinkedIn profiles (not checked)"
+   }
+  ],
+  "footer": "Gershon Consulting · Talking Points for Gershon Consulting (Julien) · prepared December 24, 2026",
+  "grade": {
+   "letter": "?",
+   "headline": "Social presence **not audited** in this run (to be confirmed).",
+   "detail": "LinkedIn and other channels were not checked for this talking point. Check the company page and the lead's profile before the call; do not quote follower counts.",
+   "context": "Not audited in this run."
+  },
+  "icp_grade": {
+   "letter": "A−",
+   "score": 79,
+   "basis": "criteria",
+   "provisional": false,
+   "headline": "Strong ICP match — 4 of 6 criteria met, 1 partly, 1 not verified.",
+   "detail": "Life-science device company that just registered with the FDA and has no US team: a strong signal.",
+   "criteria": [
+    {
+     "criterion": "Sector (Life-science / Deep-tech)",
+     "must": false,
+     "status": "met",
+     "evidence": "AI-based robotic sperm-selection system for IVF (FDA listing, CE mark)."
+    },
+    {
+     "criterion": "Size: <20 employees",
+     "must": false,
+     "status": "met",
+     "evidence": "About 12 people (Snov, per Streak notes)."
+    },
+    {
+     "criterion": "Decision-maker title (Founder / CEO)",
+     "must": false,
+     "status": "met",
+     "evidence": "Yaron Silberman, CEO; Gal Golov, Co-founder & Co-CEO."
+    },
+    {
+     "criterion": "Company entering the US market",
+     "must": true,
+     "status": "met",
+     "evidence": "FDA establishment registration and device listing on Nov 23, 2026; no US team found."
+    },
+    {
+     "criterion": "Sales >USD 1M",
+     "must": false,
+     "status": "unknown",
+     "evidence": "Revenue not in the material."
+    },
+    {
+     "criterion": "Country (UK / Germany preferred)",
+     "must": false,
+     "status": "partial",
+     "evidence": "Israel (Tel Aviv)."
+    }
+   ]
+  }
+ },
+ "send": false
+}

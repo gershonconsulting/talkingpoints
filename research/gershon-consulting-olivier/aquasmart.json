@@ -1,0 +1,178 @@
+{
+ "client": "gershon-consulting-olivier",
+ "box_key": "agxzfm1haWxmb29nYWVyMwsSDE9yZ2FuaXphdGlvbiIQb2F0dGlhQGdtYWlsLmNvbQwLEgRDYXNlGICAlYbq5t4KDA",
+ "company": "Aquasmart",
+ "lead_name": "Daniel Klajmic",
+ "lead_role": "CMO, Founder",
+ "stage": "Scheduled",
+ "data": {
+  "header": {
+   "company": "Aquasmart (aquasmart.ai)",
+   "person": "Daniel Klajmic",
+   "role": "CMO, Founder (per Streak)",
+   "location": "To be confirmed (French-speaking; French mobile number on the booking)",
+   "chips": [
+    {
+     "label": "Call Jan 5, 2027"
+    },
+    {
+     "label": "Founder",
+     "tone": "good"
+    },
+    {
+     "label": "Company details to confirm",
+     "tone": "warn"
+    }
+   ],
+   "alert": {
+    "title": "Little known:",
+    "text": "Daniel **booked the call himself** for **Tue Jan 5, 2027, 11:00-11:30 ET** (17:00 Paris, Google Meet). Streak has **no received email** from him and no product description. Open by asking what Aquasmart does today."
+   },
+   "source_line": "Box created Dec 15, 2026 by Juliana R in \"3. Scheduled\". Language French. Est. start date Jan 5, 2027. 2 emails (both sent by Olivier), 2 files.",
+   "linkedin_url": ""
+  },
+  "snapshot": [
+   {
+    "label": "Company",
+    "value": "Aquasmart (aquasmart.ai): product and market **to be confirmed**"
+   },
+   {
+    "label": "Lead",
+    "value": "Daniel Klajmic, CMO and Founder (daniel@aquasmart.ai)"
+   },
+   {
+    "label": "Meeting",
+    "value": "**Jan 5, 2027, 11:00 ET / 17:00 Paris**, accepted by both"
+   },
+   {
+    "label": "Language",
+    "value": "French (Olivier's Dec 24 email is in French)"
+   },
+   {
+    "label": "Gershon ICP",
+    "value": "**#1 Technology (likely)**: founder-level buyer with a US expansion intent; size, revenue and country to be confirmed"
+   }
+  ],
+  "in_common": {
+   "best_match": {
+    "name": "Olivier Attia",
+    "reason": "French-speaking founder planning the US: Olivier's core profile, and the call is in French."
+   },
+   "items": [
+    "Olivier wrote on Dec 24 that it was a pleasure to discover Aquasmart and its US plans."
+   ]
+  },
+  "lead_with": [
+   {
+    "title": "Start from his US plan",
+    "text": "He booked a US expansion meeting: ask what triggered it (a customer, a partner, a fundraise) before presenting anything."
+   },
+   {
+    "title": "A marketing founder",
+    "text": "As CMO he will judge Gershon on content and LinkedIn quality: show a real campaign example and its reply rates."
+   },
+   {
+    "title": "Small first step",
+    "text": "Offer a US ICP and target list first, then a 3-month campaign aimed at 10 qualified meetings a month."
+   }
+  ],
+  "person": {
+   "name": "Daniel Klajmic",
+   "text": "Streak lists Daniel as **CMO and Founder** of Aquasmart (daniel@aquasmart.ai). He booked the Jan 5 call on Olivier's booking page with a French mobile number. No public profile was confirmed in this run. Whether there is a CEO co-founder is **to be confirmed**."
+  },
+  "company": {
+   "text": "Public information is thin. A company named **Aquasmart** is listed on Startup Nation Central's finder (Israeli start-up directory), but it is **not confirmed** that it is the same company as aquasmart.ai. Product, customers, headcount, revenue and HQ are all **to be confirmed** on the call."
+  },
+  "history": {
+   "text": "Olivier emailed Daniel on **Dec 9, 2026**. Juliana created the box on **Dec 15** in \"3. Scheduled\" with an estimated start date of Jan 5, 2027. Daniel booked **Jan 5, 2027, 11:00-11:30 ET**. On **Dec 24** Olivier sent his French holiday email. No email received from Daniel is in the box."
+  },
+  "talking_points": [
+   "Pouvez-vous me présenter Aquasmart en deux minutes : produit, clients, équipe ?",
+   "Où en êtes-vous aujourd'hui : chiffre d'affaires, nombre de clients, pays ?",
+   "Pourquoi les États-Unis maintenant, et quel premier segment visez-vous ?",
+   "Avez-vous déjà des clients, partenaires ou une structure aux États-Unis ?",
+   "Qui d'autre décide du budget US à vos côtés ?",
+   "Que serait un bon résultat à 3 mois pour vous ?"
+  ],
+  "hooks": [
+   "He is a CMO: talk content, positioning and LinkedIn, not only lead volume.",
+   "Ask for the company deck before or during the call."
+  ],
+  "attention": [
+   {
+    "title": "Identity to confirm",
+    "text": "The only public match (Startup Nation Central \"Aquasmart\") may be a different company."
+   },
+   {
+    "title": "Streak gaps",
+    "text": "Country, Industry, Pitch and Origin are blank; no email from Daniel is in the box."
+   },
+   {
+    "title": "Language",
+    "text": "Run the call in French unless he switches."
+   }
+  ],
+  "sources": [
+   {
+    "used": true,
+    "text": "Streak: box Aquasmart (contact, Jan 5 event, Dec 24 email)"
+   },
+   {
+    "used": true,
+    "text": "Web search: Startup Nation Central / startupim \"Aquasmart\" company pages (match not confirmed)"
+   },
+   {
+    "used": false,
+    "text": "aquasmart.ai website and LinkedIn (not checked)"
+   }
+  ],
+  "footer": "Gershon Consulting · Talking Points for Gershon Consulting (Olivier) · prepared December 24, 2026",
+  "grade": {
+   "letter": "?",
+   "headline": "Social presence **not audited** in this run (to be confirmed).",
+   "detail": "LinkedIn and other channels were not checked for this talking point. Check the company page and the lead's profile before the call; do not quote follower counts.",
+   "context": "Not audited in this run."
+  },
+  "icp_grade": {
+   "letter": "B−",
+   "score": 60,
+   "basis": "criteria",
+   "provisional": false,
+   "headline": "Partial ICP match — 2 of 5 criteria met, 1 partly, 2 not verified.",
+   "detail": "A founder who booked a US expansion call; size and product still to be checked.",
+   "criteria": [
+    {
+     "criterion": "Sector (Technology / Deep-tech)",
+     "must": false,
+     "status": "partial",
+     "evidence": "aquasmart.ai domain suggests an AI / tech company; product to be confirmed."
+    },
+    {
+     "criterion": "Decision-maker title (Founder / CEO / COO)",
+     "must": false,
+     "status": "met",
+     "evidence": "Daniel is CMO and Founder (Streak)."
+    },
+    {
+     "criterion": "Company entering the US market",
+     "must": true,
+     "status": "met",
+     "evidence": "He booked a \"US Expansion Meeting\"; Olivier wrote about \"vos projets pour les États-Unis\"."
+    },
+    {
+     "criterion": "Size: >USD 1M sales and <20 employees",
+     "must": false,
+     "status": "unknown",
+     "evidence": "Not in the material."
+    },
+    {
+     "criterion": "Country (UK / Germany preferred)",
+     "must": false,
+     "status": "unknown",
+     "evidence": "Country not set in Streak; emails are in French."
+    }
+   ]
+  }
+ },
+ "send": false
+}

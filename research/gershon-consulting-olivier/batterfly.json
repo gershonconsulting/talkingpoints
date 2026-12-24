@@ -1,0 +1,184 @@
+{
+ "client": "gershon-consulting-olivier",
+ "box_key": "agxzfm1haWxmb29nYWVyMwsSDE9yZ2FuaXphdGlvbiIQb2F0dGlhQGdtYWlsLmNvbQwLEgRDYXNlGICAldbR39wLDA",
+ "company": "Batterfly",
+ "lead_name": "Eden Park",
+ "lead_role": "To be confirmed (booked the call; CEO is Sungwon Park)",
+ "stage": "Scheduled",
+ "data": {
+  "header": {
+   "company": "Batterfly (Seoul; AI diagnostics for EV batteries)",
+   "person": "Eden Park",
+   "role": "To be confirmed (psw@batterfly.co.kr)",
+   "location": "Gwangjin-gu, Seoul, South Korea",
+   "chips": [
+    {
+     "label": "Call Jan 4, 2027"
+    },
+    {
+     "label": "Deep-tech, 11 staff",
+     "tone": "good"
+    },
+    {
+     "label": "Who is \"Eden Park\"?",
+     "tone": "warn"
+    }
+   ],
+   "alert": {
+    "title": "Confirm the person:",
+    "text": "The call **Mon Jan 4, 2027, 12:30-13:00 ET** (Tue 02:30 Seoul) was booked by **\"Eden Park\"** from **psw@batterfly.co.kr**. The Streak notes say that mailbox was only *inferred* to be CEO **Sungwon Park** and its owner was never confirmed. Ask who will join, and whether Sungwon attends. Check the time works for Seoul."
+   },
+   "source_line": "Box created Nov 3, 2026 by Olivier (Claude Campaign #1, LinkedIn only). Moved from GC Recycled and to \"3. Scheduled\" by Juliana on Dec 17. First email from psw@ on Dec 15. 3 emails, 3 files.",
+   "linkedin_url": "https://www.linkedin.com/in/sungwon-park/"
+  },
+  "snapshot": [
+   {
+    "label": "Company",
+    "value": "AI diagnostics, certification and **residual-value scoring for EV batteries** from real-driving OBD-II data, plus a fleet-monitoring SaaS (Streak notes)"
+   },
+   {
+    "label": "Scale",
+    "value": "**11 employees** (THE VC, Sep 2026); seed round Nov 2024; B2G contracts; revenue not disclosed"
+   },
+   {
+    "label": "US signal",
+    "value": "One of nine Korean-government-vetted start-ups picked for **\"2026 Korea x US: Founders Pitch Day\"** in New York (Oct 14, 2026)"
+   },
+   {
+    "label": "People",
+    "value": "CEO / Founder Sungwon Park; booking by \"Eden Park\" (psw@batterfly.co.kr)"
+   },
+   {
+    "label": "Gershon ICP",
+    "value": "**#2 Deep-tech, good fit**: small team, US intent; revenue and attendee to be confirmed"
+   }
+  ],
+  "in_common": {
+   "best_match": {
+    "name": "Olivier Attia",
+    "reason": "Olivier found Batterfly through the New York Founders Pitch Day signal and owns the box."
+   },
+   "items": [
+    "Batterfly wrote first by email on Dec 15 and booked the call."
+   ]
+  },
+  "lead_with": [
+   {
+    "title": "After the New York pitch day",
+    "text": "Ask what came out of the October New York Founders Pitch Day and which US contacts need follow-up: Gershon turns those into a pipeline."
+   },
+   {
+    "title": "US buyers of battery data",
+    "text": "Name the US buyer types to test: used-EV dealers and auctions, fleet operators, lessors and insurers who price residual value (to be validated with them)."
+   },
+   {
+    "title": "Small first step",
+    "text": "A US ICP and target list for one buyer type, then a 3-month LinkedIn campaign aimed at 10 qualified meetings a month."
+   }
+  ],
+  "person": {
+   "name": "Eden Park",
+   "text": "\"Eden Park\" booked the call from **psw@batterfly.co.kr** with a Korean mobile number. The Streak notes record that this address was verified deliverable but its attribution to CEO **Sungwon Park** (confirmed as 대표이사 on the company site footer) is only an inference from the initials. Eden may be Sungwon's English name or another person: **to be confirmed**. No second person at Batterfly could be found."
+  },
+  "company": {
+   "text": "Batterfly (batterfly.co.kr) is headquartered in Gwangjin-gu, Seoul, with a branch in Naju, Jeollanam-do. It provides AI diagnostics, certification and residual-value scoring for EV batteries using real-driving OBD-II data, and a fleet-monitoring SaaS. 11 employees (THE VC, Sep 2026), seed round Nov 2024, B2G contracts. No US entity or US-based leader was found (Streak notes). The web search in this run found no further public coverage."
+  },
+  "history": {
+   "text": "Box created **Nov 3, 2026** (Claude Campaign #1); no intro was emailed then because no confirmed personal email existed. **Dec 15**: first email from psw@batterfly.co.kr; Olivier replied the same day and again on **Dec 17**. Juliana moved the box from GC Recycled to \"3. Scheduled\" on Dec 17. Call booked for **Jan 4, 2027, 12:30-13:00 ET**, accepted. Task due Jan 4."
+  },
+  "talking_points": [
+   "Who will join the call, and what is your role at Batterfly?",
+   "What came out of the New York Founders Pitch Day in October?",
+   "Which US customer type do you want first: fleets, dealers, insurers, lessors?",
+   "Do you have US pilots, partners or a US entity planned?",
+   "What revenue do you have today, and from which countries?",
+   "Who decides on a US budget, and when?"
+  ],
+  "hooks": [
+   "The call is 02:30 Seoul time on Jan 5: offer to move it if needed.",
+   "Their US signal is the New York pitch day: start there."
+  ],
+  "attention": [
+   {
+    "title": "Contact identity",
+    "text": "Streak has two contacts: \"Sungwon P\" (no email) and \"Eden P\" (psw@). Update after the call."
+   },
+   {
+    "title": "Time zone",
+    "text": "12:30 ET is 02:30 the next day in Seoul."
+   },
+   {
+    "title": "Revenue unknown",
+    "text": "The >USD 1M sales criterion is unverified."
+   }
+  ],
+  "sources": [
+   {
+    "used": true,
+    "text": "Streak: box Batterfly (detailed notes, contacts, Jan 4 event, stage change Dec 17)"
+   },
+   {
+    "used": true,
+    "text": "Streak notes citing lu.ma/g46tysev and thevc.kr/batterfly"
+   },
+   {
+    "used": false,
+    "text": "Web search \"Batterfly EV battery diagnostics Korea\" (no relevant result)"
+   }
+  ],
+  "footer": "Gershon Consulting · Talking Points for Gershon Consulting (Olivier) · prepared December 24, 2026",
+  "grade": {
+   "letter": "?",
+   "headline": "Social presence **not audited** in this run (to be confirmed).",
+   "detail": "LinkedIn and other channels were not checked for this talking point. Check the company page and the lead's profile before the call; do not quote follower counts.",
+   "context": "Not audited in this run."
+  },
+  "icp_grade": {
+   "letter": "B+",
+   "score": 71,
+   "basis": "criteria",
+   "provisional": false,
+   "headline": "Partial ICP match — 3 of 6 criteria met, 2 partly, 1 not verified.",
+   "detail": "Small deep-tech company with a clear US signal; who exactly is coming to the call must be confirmed.",
+   "criteria": [
+    {
+     "criterion": "Sector (Technology / Deep-tech)",
+     "must": false,
+     "status": "met",
+     "evidence": "AI diagnostics and residual-value scoring for EV batteries, plus fleet SaaS (Streak notes)."
+    },
+    {
+     "criterion": "Size: <20 employees",
+     "must": false,
+     "status": "met",
+     "evidence": "11 employees as of Sep 2026 (THE VC registry, Streak notes)."
+    },
+    {
+     "criterion": "Sales >USD 1M",
+     "must": false,
+     "status": "unknown",
+     "evidence": "Revenue not disclosed; seed round Nov 2024, B2G contracts."
+    },
+    {
+     "criterion": "Company entering the US market",
+     "must": true,
+     "status": "met",
+     "evidence": "Selected for \"2026 Korea x US: Founders Pitch Day\" in New York to pitch US partners and investors."
+    },
+    {
+     "criterion": "Decision-maker title (Founder / CEO)",
+     "must": false,
+     "status": "partial",
+     "evidence": "Booked by \"Eden Park\" (psw@ mailbox); CEO / founder is Sungwon Park. Same person to be confirmed."
+    },
+    {
+     "criterion": "Country (UK / Germany preferred)",
+     "must": false,
+     "status": "partial",
+     "evidence": "South Korea."
+    }
+   ]
+  }
+ },
+ "send": false
+}

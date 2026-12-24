@@ -1,0 +1,189 @@
+{
+ "client": "gershon-consulting-julien",
+ "box_key": "agxzfm1haWxmb29nYWVyOAsSDE9yZ2FuaXphdGlvbiIVZ2Vyc2hvbmNvbnN1bHRpbmcuY29tDAsSBENhc2UYgICV0vifxwgM",
+ "company": "Bio-Gram Diagnostics GmbH",
+ "lead_name": "Dr. Bayram Cucu",
+ "lead_role": "Managing Director Business Development",
+ "stage": "Call Scheduled",
+ "data": {
+  "header": {
+   "company": "Bio-Gram Diagnostics GmbH (Germany; automated staining and smear instruments)",
+   "person": "Dr. Bayram Cucu",
+   "role": "Managing Director Business Development",
+   "location": "Worms / Ludwigshafen am Rhein, Germany",
+   "chips": [
+    {
+     "label": "Call Jan 4, 2027"
+    },
+    {
+     "label": "First FDA listing Oct 2026",
+     "tone": "good"
+    },
+    {
+     "label": "Petrit not yet accepted",
+     "tone": "warn"
+    }
+   ],
+   "alert": {
+    "title": "Early call:",
+    "text": "The call is **Mon Jan 4, 2027, 08:00-08:30 ET (14:00 Germany)**, Google Meet. **Dr. Cucu accepted**; **Petrit Blakaj** (Managing Director) is invited but has not answered. Both received Olivier's holiday email on Dec 24."
+   },
+   "source_line": "Box created Nov 25, 2026 by Olivier (Claude Campaign #1, openFDA sweep). Intro sent Nov 25 with Enzymicals as reference. \"3. Call Scheduled\" since Dec 2. 11 emails, 8 threads, 6 files.",
+   "linkedin_url": ""
+  },
+  "snapshot": [
+   {
+    "label": "Company",
+    "value": "Automated microscope-slide **staining** and **blood-smear** instruments plus **alcohol-free** reagents: ColorJet Nano, Etzel I, Alberich I, JetDye-AF"
+   },
+   {
+    "label": "US signal",
+    "value": "**First-ever FDA establishment registration and device listing, Oct 11, 2026**, zero lifetime 510(k)s"
+   },
+   {
+    "label": "Scale",
+    "value": "11-50 band (Snov count 10); revenue band **USD 1.0-2.5M** (vendor estimate); 2023 balance-sheet total €6.2M; exports to 25+ countries"
+   },
+   {
+    "label": "People",
+    "value": "Three Geschäftsführer: Dr. Bayram Cucu (BD), Petrit Blakaj, Jörg Mayer"
+   },
+   {
+    "label": "Gershon ICP",
+    "value": "**#3 Life-science / German technology, strong fit**: Germany, small team, ~USD 1M+ revenue band, no US presence yet"
+   }
+  ],
+  "in_common": {
+   "best_match": {
+    "name": "Olivier Attia",
+    "reason": "Olivier sent the intro on Nov 25 using **Enzymicals** (a German life-science client) as reference."
+   },
+   "items": [
+    "Bio-Gram exhibits with the German Pavilion at MEDLAB Middle East and Medic East Africa; Gershon runs trade-show campaigns."
+   ]
+  },
+  "lead_with": [
+   {
+    "title": "From FDA listing to US labs",
+    "text": "They can now ship into the US; the buyer is the **hospital or reference lab haematology / histology manager**. Gershon finds and books those people."
+   },
+   {
+    "title": "Alcohol-free = safer bench",
+    "text": "Alcohol-free reagents remove a flammables and ventilation burden from the lab: the one-line message for US lab managers."
+   },
+   {
+    "title": "Start where they already sell",
+    "text": "They export to 25+ countries via trade fairs: propose the US equivalent of a trade-fair pipeline, before and after a US lab show (dates to be confirmed)."
+   }
+  ],
+  "person": {
+   "name": "Dr. Bayram Cucu",
+   "text": "Dr. Cucu is one of three **Geschäftsführer** and the only one with a functional title, **Managing Director Business Development** (b2match SME profile). He is the company's public voice: he gave the **2023 Pharmaforum Südwest** presentation. Nobody at Bio-Gram is publicly called CEO or founder, so who decides on a US budget is **to be confirmed**. He accepted the Jan 4 call."
+  },
+  "company": {
+   "text": "Bio-Gram Diagnostics GmbH (HRB 52101, Amtsgericht Mainz, registered Nov 2019) is based at Altrheinstraße 12, Worms, with development and manufacturing in Ludwigshafen am Rhein. It makes automated slide stainers and blood-smear makers and alcohol-free staining reagents, describes itself as a \"Reliable B2B and OEM Partner\", and exports to 25+ countries, mainly through Middle East and Africa trade fairs. Its first FDA establishment registration and device listing was created **Oct 11, 2026**; no US office, distributor or person was found. Web domain bio-gram.net; mail domain bio-gram.de."
+  },
+  "history": {
+   "text": "Intro sent **Nov 25, 2026** to Dr. Cucu (Cc Petrit Blakaj, sales@gershonconsulting.com). First reply **Dec 2**; box moved to \"3. Call Scheduled\" the same day; comment Dec 3; last email received **Dec 11**. The call is set for **Jan 4, 2027, 08:00 ET**. Holiday emails to both on **Dec 24**."
+  },
+  "talking_points": [
+   "Now that the FDA listing is done, what is the first US milestone you want?",
+   "Which product leads in the US: ColorJet Nano, Etzel I or JetDye-AF?",
+   "Who is your ideal US buyer: hospital labs, reference labs, distributors?",
+   "Do you plan to sell direct, through a distributor, or as an OEM partner?",
+   "Which of the three managing directors decides on a US budget?",
+   "Are you planning to exhibit at a US lab show in 2027?"
+  ],
+  "hooks": [
+   "Use \"alcohol-free\" as the US hook for lab safety.",
+   "Ask early about OEM vs own brand: it changes the US buyer.",
+   "Invite Petrit to the next step if he cannot join Jan 4."
+  ],
+  "attention": [
+   {
+    "title": "Decision-maker",
+    "text": "Three co-equal Geschäftsführer; no CEO title anywhere."
+   },
+   {
+    "title": "OEM risk",
+    "text": "If OEM work is most of the business, the US buyer is another manufacturer, not labs."
+   },
+   {
+    "title": "Vendor estimates",
+    "text": "Headcount and revenue are vendor bands, not filed figures."
+   }
+  ],
+  "sources": [
+   {
+    "used": true,
+    "text": "Streak: box Bio-Gram Diagnostics (detailed notes: openFDA, registry, Impressum, contacts; Jan 4 event)"
+   },
+   {
+    "used": true,
+    "text": "German Pavilion exhibitor pages: MEDLAB Middle East, Medic East Africa 2023"
+   },
+   {
+    "used": true,
+    "text": "Pharmaforum Südwest 2023: presentation by Dr. Bayram Cucu"
+   },
+   {
+    "used": false,
+    "text": "LinkedIn company page 30723650 (not checked)"
+   }
+  ],
+  "footer": "Gershon Consulting · Talking Points for Gershon Consulting (Julien) · prepared December 24, 2026",
+  "grade": {
+   "letter": "?",
+   "headline": "Social presence **not audited** in this run (to be confirmed).",
+   "detail": "LinkedIn and other channels were not checked for this talking point. Check the company page and the lead's profile before the call; do not quote follower counts.",
+   "context": "Not audited in this run."
+  },
+  "icp_grade": {
+   "letter": "A−",
+   "score": 83,
+   "basis": "criteria",
+   "provisional": false,
+   "headline": "Strong ICP match — 4 of 6 criteria met, 2 partly.",
+   "detail": "German life-science company at its first FDA step with no US presence: close to the recommended ICP.",
+   "criteria": [
+    {
+     "criterion": "Sector (Life-science)",
+     "must": false,
+     "status": "met",
+     "evidence": "Automated slide-staining and blood-smear instruments and alcohol-free reagents (in-vitro diagnostics)."
+    },
+    {
+     "criterion": "Country (Germany)",
+     "must": false,
+     "status": "met",
+     "evidence": "Worms / Ludwigshafen, Germany (HRB 52101 Mainz)."
+    },
+    {
+     "criterion": "Company entering the US market",
+     "must": true,
+     "status": "met",
+     "evidence": "First-ever FDA establishment registration and device listing, Oct 11, 2026; no US presence."
+    },
+    {
+     "criterion": "Sales >USD 1M",
+     "must": false,
+     "status": "partial",
+     "evidence": "Vendor band USD 1.0-2.5M (Snov), not a filed figure."
+    },
+    {
+     "criterion": "Size: <20 employees",
+     "must": false,
+     "status": "partial",
+     "evidence": "11-50 band; Snov people count 10."
+    },
+    {
+     "criterion": "Decision-maker title (Business Development)",
+     "must": false,
+     "status": "met",
+     "evidence": "Managing Director Business Development (one of three Geschäftsführer)."
+    }
+   ]
+  }
+ },
+ "send": false
+}

@@ -1,0 +1,173 @@
+{
+ "client": "gershon-consulting-olivier",
+ "box_key": "agxzfm1haWxmb29nYWVyMwsSDE9yZ2FuaXphdGlvbiIQb2F0dGlhQGdtYWlsLmNvbQwLEgRDYXNlGICAleam6bgJDA",
+ "company": "MFA Denmark",
+ "lead_name": "Preben Ganzhorn",
+ "lead_role": "To be confirmed (Ministry of Foreign Affairs of Denmark)",
+ "stage": "Scheduled",
+ "data": {
+  "header": {
+   "company": "Ministry of Foreign Affairs of Denmark (um.dk)",
+   "person": "Preben Ganzhorn",
+   "role": "Title to be confirmed",
+   "location": "Denmark / mission abroad (to be confirmed)",
+   "chips": [
+    {
+     "label": "Call Jan 6, 2027"
+    },
+    {
+     "label": "Trade-promotion partner",
+     "tone": "good"
+    },
+    {
+     "label": "Two invites for the same slot",
+     "tone": "warn"
+    }
+   ],
+   "alert": {
+    "title": "Which link?",
+    "text": "There are **two meetings at the same time, Wed Jan 6, 2027, 11:00-11:30 ET**: Preben's **Microsoft Teams** invite (\"US Expansion Meeting with Gershon Consulting and DK MEA Team\", with Benjamin Berendt Søndergaard and Rasmus Rømer Hansen) and Olivier's **Google Meet** booking. Olivier has **not yet accepted** the Teams invite. Confirm which link before Jan 4 (Preben is out until Jan 4)."
+   },
+   "source_line": "Box created Dec 15, 2026 by Juliana R in \"3. Scheduled\". First email from nikfre@um.dk on Dec 9. 9 emails, 6 threads, 5 files. Pitch: US expansion.",
+   "linkedin_url": ""
+  },
+  "snapshot": [
+   {
+    "label": "Organisation",
+    "value": "Ministry of Foreign Affairs of Denmark (Udenrigsministeriet); Danish trade promotion sits within the Foreign Service"
+   },
+   {
+    "label": "Lead",
+    "value": "Preben Ganzhorn (pregan@um.dk), organiser of the Jan 6 meeting; first contact came from nikfre@um.dk"
+   },
+   {
+    "label": "Others invited",
+    "value": "Benjamin Berendt Søndergaard (bebeso@um.dk), Rasmus Rømer Hansen (rarhan@um.dk)"
+   },
+   {
+    "label": "Meeting",
+    "value": "**Jan 6, 2027, 11:00 ET**, 30 min (\"DK MEA Team\"; meaning **to be confirmed**)"
+   },
+   {
+    "label": "Gershon ICP",
+    "value": "**Channel partner, not a client**: no single company to sell to; access to Danish companies preparing the US"
+   }
+  ],
+  "in_common": {
+   "best_match": {
+    "name": "Olivier Attia",
+    "reason": "Gershon already works with trade-promotion bodies (Flanders Investment & Trade, CzechInvest are in the GC Pipeline) and runs US campaigns for European tech and life-science companies."
+   },
+   "items": [
+    "The ministry reached out first (Dec 9) and set up a team meeting with three people."
+   ]
+  },
+  "lead_with": [
+   {
+    "title": "A programme, not a project",
+    "text": "Offer a cohort format: a group of Danish companies each gets a US ICP, a target list and a 3-month LinkedIn campaign, reported back to the ministry."
+   },
+   {
+    "title": "Show what similar agencies do with Gershon",
+    "text": "Mention the other European trade agencies Gershon is talking to (without details that are not public) and ask what the Danish team already offers companies going to the US (**to be confirmed**)."
+   },
+   {
+    "title": "Start with their US priorities",
+    "text": "Ask which Danish sectors and US regions are a priority in 2027, then match Gershon's life-science, deep-tech and SaaS experience to them."
+   }
+  ],
+  "person": {
+   "name": "Preben Ganzhorn",
+   "text": "Preben organised the Jan 6 Teams meeting from the ministry (pregan@um.dk) and booked Olivier's Google Meet slot himself; his auto-reply says he is **back in the office on January 4**. His title, team and posting (Copenhagen or a US mission) are **not in Streak and were not found** in this run (to be confirmed). The first email came from another ministry address (nikfre@um.dk), name not shown."
+  },
+  "company": {
+   "text": "The Ministry of Foreign Affairs of Denmark runs the Danish Foreign Service, which includes the trade, investment and export-promotion work for Danish companies abroad (um.dk). Which unit \"DK MEA Team\" refers to is **to be confirmed**: ask at the start of the call rather than guess."
+  },
+  "history": {
+   "text": "First email from **nikfre@um.dk on Dec 9, 2026**; Olivier replied the same day. Juliana created the box on **Dec 15** in \"3. Scheduled\". Preben booked **Jan 6, 2027, 11:00-11:30 ET** on Olivier's page (Google Meet) and also sent a Teams invite for the same slot with two colleagues. On **Dec 24** Olivier sent his holiday email; Preben's auto-reply: back on January 4. A task is due Jan 6."
+  },
+  "talking_points": [
+   "Can you introduce your team and what \"DK MEA\" covers?",
+   "Which Danish companies or sectors are you helping toward the US in 2027?",
+   "What do you already offer them: trade missions, US advisers, matchmaking?",
+   "Where do companies get stuck: finding buyers, positioning, first meetings?",
+   "Would a cohort format work for you (several companies, one programme)?",
+   "How do you select and fund external partners, and who decides?"
+  ],
+  "hooks": [
+   "Three ministry people on the call: ask each one what they need from it.",
+   "Confirm the meeting link (Teams vs Google Meet) by Jan 4.",
+   "Agencies buy programmes: bring a one-page cohort offer."
+  ],
+  "attention": [
+   {
+    "title": "Duplicate meeting",
+    "text": "Teams invite (Preben) and Google Meet (booking page) for the same slot. Accept the Teams one or tell Preben which link to use."
+   },
+   {
+    "title": "Public-sector buying",
+    "text": "Budgets and procurement rules may apply; ask how partners are contracted."
+   },
+   {
+    "title": "Unknown titles",
+    "text": "None of the three participants has a title in Streak."
+   }
+  ],
+  "sources": [
+   {
+    "used": true,
+    "text": "Streak: box MFA Denmark (fields, two Jan 6 calendar events, Dec 24 auto-reply)"
+   },
+   {
+    "used": true,
+    "text": "Web search: um.dk, The Danish Foreign Service (organisation pages)"
+   },
+   {
+    "used": false,
+    "text": "Profiles of Preben Ganzhorn and colleagues (not found / not checked)"
+   }
+  ],
+  "footer": "Gershon Consulting · Talking Points for Gershon Consulting (Olivier) · prepared December 24, 2026",
+  "grade": {
+   "letter": "?",
+   "headline": "Social presence **not audited** in this run (to be confirmed).",
+   "detail": "LinkedIn and other channels were not checked for this talking point. Check the company page and the lead's profile before the call; do not quote follower counts.",
+   "context": "Not audited in this run."
+  },
+  "icp_grade": {
+   "letter": "D",
+   "score": 25,
+   "basis": "criteria",
+   "provisional": false,
+   "headline": "Weak ICP match — 0 of 4 criteria met, 1 partly, 1 missed, 2 not verified.",
+   "detail": "A channel partner, like other trade-promotion agencies (Flanders Investment & Trade, CzechInvest): value is access to many Danish companies, not one contract.",
+   "criteria": [
+    {
+     "criterion": "Company entering the US market",
+     "must": true,
+     "status": "partial",
+     "evidence": "A government ministry, not a company; it supports Danish companies going to the US."
+    },
+    {
+     "criterion": "Sector (Technology / Deep-tech / Life-science / B2B SaaS)",
+     "must": false,
+     "status": "unknown",
+     "evidence": "Not in the material: which Danish sectors the team covers is to be confirmed."
+    },
+    {
+     "criterion": "Size: >USD 1M sales and <20 employees",
+     "must": false,
+     "status": "missed",
+     "evidence": "A national ministry, not a small company."
+    },
+    {
+     "criterion": "Decision-maker title",
+     "must": false,
+     "status": "unknown",
+     "evidence": "Preben's title is not in Streak."
+    }
+   ]
+  }
+ },
+ "send": false
+}

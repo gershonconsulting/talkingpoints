@@ -1,0 +1,183 @@
+{
+ "client": "gershon-consulting-olivier",
+ "box_key": "agxzfm1haWxmb29nYWVyMwsSDE9yZ2FuaXphdGlvbiIQb2F0dGlhQGdtYWlsLmNvbQwLEgRDYXNlGICAlcbontUIDA",
+ "company": "CMC",
+ "lead_name": "Giorgi Vakhtangishvili",
+ "lead_role": "CEO",
+ "stage": "Scheduled",
+ "data": {
+  "header": {
+   "company": "CMC (Georgia; construction project management, to be confirmed)",
+   "person": "Giorgi Vakhtangishvili",
+   "role": "CEO (per Streak)",
+   "location": "Georgia (Tbilisi to be confirmed)",
+   "chips": [
+    {
+     "label": "Call to re-book",
+     "tone": "warn"
+    },
+    {
+     "label": "CEO",
+     "tone": "good"
+    },
+    {
+     "label": "Outside priority sectors",
+     "tone": "warn"
+    }
+   ],
+   "alert": {
+    "title": "No date on the calendar:",
+    "text": "The call planned for **Mon Dec 21** was moved by Juliana on **Dec 17** (\"Rescheduling your upcoming call with Olivier\"). **No new date** appears in the box and the follow-up task is already marked done. Confirm a January slot."
+   },
+   "source_line": "Box created Dec 15, 2026 by Juliana R in \"3. Scheduled\". First email by Olivier on Nov 30. 7 emails (1 received, Dec 14), 4 threads, 2 files.",
+   "linkedin_url": ""
+  },
+  "snapshot": [
+   {
+    "label": "Company",
+    "value": "CMC (cmc.ge), Georgia: a June 2026 FinChannel article says CMC \"sets its sights on regional leadership in **construction project management**\" (**to be confirmed** it is the same CMC)"
+   },
+   {
+    "label": "Lead",
+    "value": "Giorgi Vakhtangishvili, CEO (g.vakhtangishvili@cmc.ge)"
+   },
+   {
+    "label": "Status",
+    "value": "Interested (replied Dec 14), call to re-book"
+   },
+   {
+    "label": "Language",
+    "value": "English"
+   },
+   {
+    "label": "Gershon ICP",
+    "value": "**Weak fit**: CEO buyer, but construction services, not a priority tech segment; size and US plan to be confirmed"
+   }
+  ],
+  "in_common": {
+   "best_match": {
+    "name": "Olivier Attia",
+    "reason": "Olivier ran the outreach (Nov 30) and Giorgi answered him directly."
+   },
+   "items": [
+    "Olivier wrote on Dec 24 that it was a pleasure to learn about CMC and its US plans."
+   ]
+  },
+  "lead_with": [
+   {
+    "title": "Re-book first",
+    "text": "Send two January slots in the holiday follow-up; the Dec 21 call was moved by Gershon, so offer the choice to him."
+   },
+   {
+    "title": "What does \"US\" mean for CMC?",
+    "text": "Project management for US developers, a US partner, or US-funded projects in the region? The answer decides whether Gershon's model fits (**to be confirmed**)."
+   },
+   {
+    "title": "Regional leadership story",
+    "text": "The June 2026 article positions CMC as aiming for regional leadership: ask which references (projects, clients) they would show a US buyer."
+   }
+  ],
+  "person": {
+   "name": "Giorgi Vakhtangishvili",
+   "text": "Streak lists Giorgi as **CEO** of CMC. A person with the same name is listed as an insider on MarketScreener (company not shown in the result); whether it is him is **to be confirmed**. He replied once, on **Dec 14, 2026**."
+  },
+  "company": {
+   "text": "FinChannel (June 2026, Golden Brand award ceremony) reports that **CMC** aims for regional leadership in **construction project management**. The link between that CMC and cmc.ge is likely but **to be confirmed**. Services, project types, headcount and revenue are **to be confirmed**."
+  },
+  "history": {
+   "text": "Olivier emailed first on **Nov 30, 2026**; Giorgi replied on **Dec 14**. Juliana created the box on **Dec 15** in \"3. Scheduled\" for a call on **Mon Dec 21**. On **Dec 17** Juliana wrote to reschedule it \"due to an\" unavailability. Olivier's holiday email went out on **Dec 24**. Emails were opened (last view Dec 17)."
+  },
+  "talking_points": [
+   "What would CMC do in the US: projects, partners, or clients?",
+   "Which clients and projects are you proudest of today?",
+   "How large is the team and where are your projects?",
+   "Who is the US buyer you imagine: developers, contractors, investors?",
+   "What timeline and budget do you have for the US?",
+   "Who else is involved in the decision?"
+  ],
+  "hooks": [
+   "Gershon moved the call: apologise briefly and let him choose the new slot.",
+   "Qualify early: if CMC wants US projects, Gershon's B2B outbound may not fit."
+  ],
+  "attention": [
+   {
+    "title": "Box in \"Scheduled\" without a meeting",
+    "text": "No future calendar event; the task is done. Either book a date or move the box back."
+   },
+   {
+    "title": "ICP fit",
+    "text": "Construction project management is outside Gershon's priority segments."
+   },
+   {
+    "title": "Identity",
+    "text": "Company and person matches from the web are likely, not confirmed."
+   }
+  ],
+  "sources": [
+   {
+    "used": true,
+    "text": "Streak: box CMC (contact, Dec 17 rescheduling email, Dec 24 email)"
+   },
+   {
+    "used": true,
+    "text": "FinChannel (June 2026): \"CMC sets its sights on regional leadership in construction project management\""
+   },
+   {
+    "used": true,
+    "text": "MarketScreener: insider record \"Giorgi Vakhtangishvili\" (match not confirmed)"
+   },
+   {
+    "used": false,
+    "text": "cmc.ge website and LinkedIn (not checked)"
+   }
+  ],
+  "footer": "Gershon Consulting · Talking Points for Gershon Consulting (Olivier) · prepared December 24, 2026",
+  "grade": {
+   "letter": "?",
+   "headline": "Social presence **not audited** in this run (to be confirmed).",
+   "detail": "LinkedIn and other channels were not checked for this talking point. Check the company page and the lead's profile before the call; do not quote follower counts.",
+   "context": "Not audited in this run."
+  },
+  "icp_grade": {
+   "letter": "C",
+   "score": 45,
+   "basis": "criteria",
+   "provisional": false,
+   "headline": "Weak ICP match — 1 of 5 criteria met, 2 partly, 1 missed, 1 not verified.",
+   "detail": "Senior buyer with some US intent, but a services company outside the priority tech segments.",
+   "criteria": [
+    {
+     "criterion": "Sector (Technology / Deep-tech / Life-science / B2B SaaS)",
+     "must": false,
+     "status": "missed",
+     "evidence": "Public article describes CMC as a construction project-management company."
+    },
+    {
+     "criterion": "Decision-maker title (CEO)",
+     "must": false,
+     "status": "met",
+     "evidence": "Giorgi is CEO (Streak)."
+    },
+    {
+     "criterion": "Company entering the US market",
+     "must": true,
+     "status": "partial",
+     "evidence": "Olivier's email mentions \"your plans for the United States\"; details to be confirmed."
+    },
+    {
+     "criterion": "Size: >USD 1M sales and <20 employees",
+     "must": false,
+     "status": "unknown",
+     "evidence": "Not in the material."
+    },
+    {
+     "criterion": "Country (UK / Germany preferred)",
+     "must": false,
+     "status": "partial",
+     "evidence": "Georgia (cmc.ge domain)."
+    }
+   ]
+  }
+ },
+ "send": false
+}

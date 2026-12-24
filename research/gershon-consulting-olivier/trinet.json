@@ -1,0 +1,174 @@
+{
+ "client": "gershon-consulting-olivier",
+ "box_key": "agxzfm1haWxmb29nYWVyMwsSDE9yZ2FuaXphdGlvbiIQb2F0dGlhQGdtYWlsLmNvbQwLEgRDYXNlGICAlaanpdcLDA",
+ "company": "TriNet",
+ "lead_name": "Julie Semple",
+ "lead_role": "Sales Consultant",
+ "stage": "Scheduled",
+ "data": {
+  "header": {
+   "company": "TriNet (US HR / PEO services)",
+   "person": "Julie Semple",
+   "role": "Sales Consultant (per Streak)",
+   "location": "United States (office to be confirmed)",
+   "chips": [
+    {
+     "label": "Call Jan 26, 2027"
+    },
+    {
+     "label": "Partner, not a client",
+     "tone": "warn"
+    },
+    {
+     "label": "She booked the call herself",
+     "tone": "good"
+    }
+   ],
+   "alert": {
+    "title": "Partner conversation:",
+    "text": "Julie **booked the call herself** (Gershon booking page) for **Tue Jan 26, 2027, 11:30-12:00 ET** (Google Meet). TriNet sells HR/PEO services: treat this as a **referral partnership** discussion, not a sale."
+   },
+   "source_line": "Box created Dec 15, 2026 by Juliana R, directly in \"3. Scheduled\". First email from Julie on Dec 9, 2026. 5 emails, 4 threads, 3 files. Last touch: Olivier's holiday email, Dec 24.",
+   "linkedin_url": ""
+  },
+  "snapshot": [
+   {
+    "label": "Company",
+    "value": "TriNet: US provider of HR, payroll and benefits services for small and mid-size companies (PEO)"
+   },
+   {
+    "label": "Lead",
+    "value": "Julie Semple, Sales Consultant (per Streak); julie.semple@trinet.com"
+   },
+   {
+    "label": "Meeting",
+    "value": "**Jan 26, 2027, 11:30 ET**, 30 min, accepted by both"
+   },
+   {
+    "label": "Why it matters",
+    "value": "Every Gershon client that hires its first US employee needs payroll, benefits and HR compliance"
+   },
+   {
+    "label": "Gershon ICP",
+    "value": "**Outside the ICP as a client** (large US company, sales role). Value is as a **referral partner** for Gershon clients entering the US"
+   }
+  ],
+  "in_common": {
+   "best_match": {
+    "name": "Olivier Attia",
+    "reason": "Olivier's clients (European tech and life-science companies entering the US) are exactly the companies that need a first US payroll and benefits set-up."
+   },
+   "items": [
+    "Julie reached out first (Dec 9) and booked the meeting herself.",
+    "Olivier thanked her on Dec 24 for \"the conversations we had this year\" about working together for companies entering the United States."
+   ]
+  },
+  "lead_with": [
+   {
+    "title": "A two-way referral",
+    "text": "Gershon brings companies at the moment they hire in the US; TriNet brings US-bound foreign companies that need pipeline. Ask how TriNet's partner or referral program works (**to be confirmed**)."
+   },
+   {
+    "title": "Concrete client cases",
+    "text": "Name the type of client that hires a first US salesperson after a Gershon campaign (life-science, deep-tech, SaaS) and ask what TriNet offers a company with **1-5 US employees** and no US entity yet (**to be confirmed**)."
+   },
+   {
+    "title": "Co-content",
+    "text": "Propose one joint piece for European founders: \"Your first US hire: pipeline first, payroll second\" — Gershon posts, TriNet supplies the HR facts."
+   }
+  ],
+  "person": {
+   "name": "Julie Semple",
+   "text": "Streak lists Julie as a **Sales Consultant** at TriNet (julie.semple@trinet.com). She sent the first email on **Dec 9, 2026** and booked the Jan 26 call through Olivier's booking page. No public profile was confirmed in this run (the search returned only TriNet job postings for the same title). Her territory and team are **to be confirmed** on the call."
+  },
+  "company": {
+   "text": "TriNet is a US professional employer organization (PEO): it runs payroll, benefits, HR compliance and risk services for small and mid-size companies, and is listed on the New York Stock Exchange (TNET). TriNet is hiring \"Sales Consultant\" roles in several US cities (Dublin CA, Boston, Austin per public job ads), so Julie is most likely a field seller. Whether TriNet serves foreign companies without a US entity is **to be confirmed**."
+  },
+  "history": {
+   "text": "Julie wrote first on **Dec 9, 2026**; Olivier replied the same day (19:42 UTC) and Julie answered (19:58 UTC). Juliana created the box on **Dec 15** directly in \"3. Scheduled\". The call is booked for **Jan 26, 2027, 11:30-12:00 ET** (Google Meet), both accepted. A follow-up task is due Jan 26. On **Dec 24** Olivier sent his holiday email (no reply yet)."
+  },
+  "talking_points": [
+   "Which companies does your team typically serve: size, sector, US-only or also foreign-owned?",
+   "Can TriNet employ US staff for a European company that has no US entity yet?",
+   "Do you have a formal partner or referral program, and how are referrals rewarded?",
+   "Which of your clients would benefit from a US sales pipeline (European tech, life-science)?",
+   "What is the typical moment a company calls TriNet: first hire, fifth hire, a funding round?",
+   "Who else at TriNet works with international companies or partners?"
+  ],
+  "hooks": [
+   "She booked the call herself: start with what prompted her Dec 9 email.",
+   "Frame Gershon as the step before TriNet: pipeline creates the first US hire.",
+   "Keep it a partner call; no Gershon pricing needed."
+  ],
+  "attention": [
+   {
+    "title": "Not a buyer",
+    "text": "TriNet sells to Gershon's clients. Avoid pitching Gershon services; aim for a referral agreement."
+   },
+   {
+    "title": "Earlier history unread",
+    "text": "Only the 3 latest timeline entries were read; the Dec 9 emails and 3 files were not opened. Check what Julie asked on Dec 9."
+   },
+   {
+    "title": "Streak fields empty",
+    "text": "Country, Industry, Origin and Pitch are blank on the box."
+   }
+  ],
+  "sources": [
+   {
+    "used": true,
+    "text": "Streak: box TriNet (contact, stage, Jan 26 calendar event, Dec 24 email)"
+   },
+   {
+    "used": true,
+    "text": "Web search: TriNet \"Sales Consultant\" job postings (theladders.com, builtin.com)"
+   },
+   {
+    "used": false,
+    "text": "LinkedIn profile of Julie Semple (not found / not checked)"
+   }
+  ],
+  "footer": "Gershon Consulting · Talking Points for Gershon Consulting (Olivier) · prepared December 24, 2026",
+  "grade": {
+   "letter": "?",
+   "headline": "Social presence **not audited** in this run (to be confirmed).",
+   "detail": "LinkedIn and other channels were not checked for this talking point. Check the company page and the lead's profile before the call; do not quote follower counts.",
+   "context": "Not audited in this run."
+  },
+  "icp_grade": {
+   "letter": "D",
+   "score": 13,
+   "basis": "criteria",
+   "provisional": false,
+   "headline": "Outside the ICP — 0 of 4 criteria met, 1 partly, 3 missed.",
+   "detail": "Must-have missed: **Company entering the US market**. This is a partner / vendor conversation (HR and payroll for companies hiring in the US), not a client lead.",
+   "criteria": [
+    {
+     "criterion": "Sector (Technology / Deep-tech / Life-science / B2B SaaS)",
+     "must": false,
+     "status": "partial",
+     "evidence": "TriNet is a US HR / PEO services provider: a service company, not one of the priority tech segments."
+    },
+    {
+     "criterion": "Company entering the US market",
+     "must": true,
+     "status": "missed",
+     "evidence": "TriNet is a US company already; it would sell to Gershon's clients rather than buy US market entry."
+    },
+    {
+     "criterion": "Size: >USD 1M sales and <20 employees",
+     "must": false,
+     "status": "missed",
+     "evidence": "TriNet is a large, publicly listed company (NYSE: TNET), far above the small-company profile."
+    },
+    {
+     "criterion": "Decision-maker title (Founder / CEO / COO / BD)",
+     "must": false,
+     "status": "missed",
+     "evidence": "Julie is a Sales Consultant (per Streak), not a buyer of Gershon services."
+    }
+   ]
+  }
+ },
+ "send": false
+}

@@ -1,0 +1,185 @@
+{
+ "client": "gershon-consulting-olivier",
+ "box_key": "agxzfm1haWxmb29nYWVyMwsSDE9yZ2FuaXphdGlvbiIQb2F0dGlhQGdtYWlsLmNvbQwLEgRDYXNlGICAleKTmJ4KDA",
+ "company": "Canalchat",
+ "lead_name": "Frank Fellous",
+ "lead_role": "Co-founder & CEO, Canalchat North America",
+ "stage": "Scheduled",
+ "data": {
+  "header": {
+   "company": "Canalchat / Canalchat North America (live streaming and event production)",
+   "person": "Frank Fellous",
+   "role": "Co-founder & CEO, Canalchat North America",
+   "location": "Brooklyn, NY (per Oct 28 brief)",
+   "chips": [
+    {
+     "label": "No call booked",
+     "tone": "warn"
+    },
+    {
+     "label": "Declined Dec 7 call",
+     "tone": "warn"
+    },
+    {
+     "label": "Referred by Elie",
+     "tone": "good"
+    }
+   ],
+   "alert": {
+    "title": "Stalled, not scheduled:",
+    "text": "Frank **declined** the **Dec 7** call \"Engagement et LinkedIn Audience Frank\" set up by **Elie Cohen** (The Wave Momentum). Olivier answered his points the same day (with a US events report PDF). **No future meeting** is in the box. The box sits in \"3. Scheduled\" since Nov 30."
+   },
+   "source_line": "Box created Nov 26, 2026 by Olivier. Origin set. Language French. 7 emails, 6 threads, 7 files. Earlier internal brief: Oct 28, 2026 (re-engagement).",
+   "linkedin_url": ""
+  },
+  "snapshot": [
+   {
+    "label": "Company",
+    "value": "Canalchat: **25 years** of live streaming and interactivity, built **bootstrapped** (FrenchWeb); US arm Canalchat North America"
+   },
+   {
+    "label": "US track record",
+    "value": "Per the Oct 28 brief: \"more than sixty events and productions\" in the US and Canada in 2025"
+   },
+   {
+    "label": "Lead",
+    "value": "Frank Fellous (ffellous@canalchat.fr), co-founder"
+   },
+   {
+    "label": "Champion",
+    "value": "Elie Cohen (elie@thewavemomentum.com), organiser of the Dec 7 call"
+   },
+   {
+    "label": "Gershon ICP",
+    "value": "**Partial fit**: founder buyer with US activity; tech-enabled services rather than pure tech; size to be confirmed"
+   }
+  ],
+  "in_common": {
+   "best_match": {
+    "name": "Elie Cohen",
+    "reason": "Elie set up the Dec 7 call, is a Canalchat client himself and the Gershon partner on this deal (Oct 28 brief)."
+   },
+   "items": [
+    "Olivier pitched Frank, Jean-Marc Solal and Elie on Dec 22, 2025 (Oct 28 brief).",
+    "Olivier sent Frank a US events report (canalchat-com-us-events-report-2026-12.pdf) on Dec 7."
+   ]
+  },
+  "lead_with": [
+   {
+    "title": "Go through Elie",
+    "text": "Ask Elie what Frank needs to see before a campaign; the Dec 7 reply says Gershon prefers to launch only when everything is in place."
+   },
+   {
+    "title": "The US events report",
+    "text": "Use the Dec 7 PDF as the reason to talk: which of those US events Canalchat could target in H1 2027."
+   },
+   {
+    "title": "His own US proof",
+    "text": "Sixty-plus US/Canada productions in 2025 (his words, per the Oct 28 brief) is the material for outreach; the gap is reach, not credibility."
+   }
+  ],
+  "person": {
+   "name": "Frank Fellous",
+   "text": "Frank co-founded Canalchat and runs **Canalchat North America** from Brooklyn (Oct 28 internal brief). He **declined** the Dec 7 call and sent questions that Olivier answered in writing the same day. Last email received from him in the box: **Dec 7, 2026**."
+  },
+  "company": {
+   "text": "FrenchWeb profiles Canalchat as a company with **25 years of streaming, interactivity and bootstrapped entrepreneurship**. It produces live and interactive events; the Oct 28 brief lists US clients such as Subaru USA, Chrysler, WeWork and L'Oréal from Frank's 2025 recap (to be re-checked before quoting). Headcount and revenue **to be confirmed**."
+  },
+  "history": {
+   "text": "Intro pitch on **Dec 22, 2025** (Oct 28 brief). Re-engaged through Elie in Sep-Oct 2026. Box created **Nov 26, 2026** and moved to \"3. Scheduled\" on **Nov 30**. Elie set a call for **Dec 7, 12:00 ET**; Frank **declined** and wrote; Olivier replied point by point at 16:48 UTC with the US events report. Holiday email in French on **Dec 24**. No new meeting booked."
+  },
+  "talking_points": [
+   "Qu'est-ce qui doit être en place de ton côté avant de lancer une campagne US ?",
+   "Le rapport sur les salons US t'a-t-il été utile, et lesquels t'intéressent pour 2027 ?",
+   "Quel est ton objectif US pour le premier semestre 2027 ?",
+   "Qui sont tes meilleurs clients US aujourd'hui, et comment les as-tu trouvés ?",
+   "Jean-Marc à Paris doit-il être dans la décision ?",
+   "Quel budget mensuel serait acceptable pour un test de 3 mois ?"
+  ],
+  "hooks": [
+   "Re-open via Elie before writing to Frank directly.",
+   "He declined a call, not the project: ask for a 15-minute slot in January.",
+   "Tutoiement in French, as in Olivier's Dec 7 reply (\"Bonjour Frank… ton dernier message\")."
+  ],
+  "attention": [
+   {
+    "title": "Stage looks wrong",
+    "text": "In \"3. Scheduled\" with no meeting booked and a declined last call."
+   },
+   {
+    "title": "Two email domains",
+    "text": "Streak contact is ffellous@canalchat.fr; the Oct 28 brief used ffellous@canalchat.com."
+   },
+   {
+    "title": "Old facts",
+    "text": "Client names and event counts come from the Oct 28 brief; re-check before quoting."
+   }
+  ],
+  "sources": [
+   {
+    "used": true,
+    "text": "Streak: box Canalchat (Dec 7 call declined, Dec 7 reply with PDF, Dec 24 email)"
+   },
+   {
+    "used": true,
+    "text": "FrenchWeb: \"Sur la route de Canalchat : 25 ans de streaming, d'interactivité et d'entrepreneuriat en mode bootstrap\""
+   },
+   {
+    "used": true,
+    "text": "Gershon internal brief Canalchat / Frank Fellous, Oct 28, 2026"
+   },
+   {
+    "used": false,
+    "text": "LinkedIn audiences (not re-checked in this run)"
+   }
+  ],
+  "footer": "Gershon Consulting · Talking Points for Gershon Consulting (Olivier) · prepared December 24, 2026",
+  "grade": {
+   "letter": "?",
+   "headline": "Social presence **not audited** in this run (to be confirmed).",
+   "detail": "LinkedIn and other channels were not checked for this talking point. Check the company page and the lead's profile before the call; do not quote follower counts.",
+   "context": "Oct 28 brief graded the social presence C−; not re-checked."
+  },
+  "icp_grade": {
+   "letter": "B",
+   "score": 65,
+   "basis": "criteria",
+   "provisional": false,
+   "headline": "Partial ICP match — 2 of 5 criteria met, 2 partly, 1 not verified.",
+   "detail": "Founder with real US activity and a stalled deal; referred by Elie (The Wave Momentum).",
+   "criteria": [
+    {
+     "criterion": "Sector (Technology / B2B SaaS)",
+     "must": false,
+     "status": "partial",
+     "evidence": "Live streaming and interactive event production (FrenchWeb): tech-enabled services."
+    },
+    {
+     "criterion": "Decision-maker title (Founder / CEO)",
+     "must": false,
+     "status": "met",
+     "evidence": "Frank is co-founder and CEO of Canalchat North America (Oct 28 internal brief)."
+    },
+    {
+     "criterion": "Company entering / growing in the US market",
+     "must": true,
+     "status": "met",
+     "evidence": "Canalchat North America already runs US events; needs US pipeline."
+    },
+    {
+     "criterion": "Size: >USD 1M sales and <20 employees",
+     "must": false,
+     "status": "unknown",
+     "evidence": "Not verified."
+    },
+    {
+     "criterion": "Country (UK / Germany preferred)",
+     "must": false,
+     "status": "partial",
+     "evidence": "France / US (Brooklyn)."
+    }
+   ]
+  }
+ },
+ "send": false
+}

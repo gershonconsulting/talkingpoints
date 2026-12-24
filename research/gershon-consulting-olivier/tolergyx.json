@@ -1,0 +1,190 @@
+{
+ "client": "gershon-consulting-olivier",
+ "box_key": "agxzfm1haWxmb29nYWVyMwsSDE9yZ2FuaXphdGlvbiIQb2F0dGlhQGdtYWlsLmNvbQwLEgRDYXNlGICAlcbI3YEIDA",
+ "company": "Tolergyx",
+ "lead_name": "Paul Carpentier",
+ "lead_role": "Co-Founder & CEO",
+ "stage": "Scheduled",
+ "data": {
+  "header": {
+   "company": "Tolergyx (biotech, peanut-allergy treatment)",
+   "person": "Paul Carpentier",
+   "role": "Co-Founder & CEO",
+   "location": "France (city to be confirmed)",
+   "chips": [
+    {
+     "label": "Call Jan 4, 2027"
+    },
+    {
+     "label": "JPM Healthcare Week goal",
+     "tone": "good"
+    },
+    {
+     "label": "Invite not yet accepted",
+     "tone": "warn"
+    }
+   ],
+   "alert": {
+    "title": "Time-critical:",
+    "text": "The call is **Mon Jan 4, 2027, 10:00-10:30 ET (16:00 Paris)**, shortly before **J.P. Morgan Healthcare Week in San Francisco** (2027 dates to be confirmed). Paul has **not accepted** the calendar invite yet (\"needs action\"), although Olivier confirmed the date by email on Dec 22. Confirm by email on Jan 2-3."
+   },
+   "source_line": "Box created Dec 15, 2026 by Juliana R in \"3. Scheduled\" (Priority set). Pitch: target US investors and pharmaceutical partners at J.P. Morgan Healthcare Week. 18 emails, 8 threads, 10 files.",
+   "linkedin_url": ""
+  },
+  "snapshot": [
+   {
+    "label": "Company",
+    "value": "Tolergyx: biotech developing an oral **capsule for peanut allergy**, heading to **Phase IIb** (Dealroom)"
+   },
+   {
+    "label": "Funding",
+    "value": "Raised about **€6M** (Le Journal des Entreprises); Dealroom headline says \"8m\" (likely another currency, **to be confirmed**)"
+   },
+   {
+    "label": "Lead",
+    "value": "Paul Carpentier, Co-Founder & CEO (paul.carpentier@tolergyx.com)"
+   },
+   {
+    "label": "Goal",
+    "value": "Meet **US investors and pharma partners** at JPM Healthcare Week, San Francisco"
+   },
+   {
+    "label": "Gershon ICP",
+    "value": "**#3 Life-science, strong fit on buyer and US intent**; France, pre-revenue"
+   }
+  ],
+  "in_common": {
+   "best_match": {
+    "name": "Olivier Attia",
+    "reason": "Olivier has been exchanging with Paul since Dec 1 about JPM week and the US, and confirmed the Jan 4 call himself."
+   },
+   "items": [
+    "Juliana is on the thread and handled the scheduling.",
+    "Gershon works with other life-science clients (Meteor Biotech, MAbSilico, Enzymicals)."
+   ]
+  },
+  "lead_with": [
+   {
+    "title": "JPM week is close",
+    "text": "Offer a focused pre-JPM sprint: a list of US investors and pharma BD people attending, and LinkedIn outreach to book meetings in San Francisco."
+   },
+   {
+    "title": "Phase IIb story",
+    "text": "The funding to take the capsule into **Phase IIb** is the hook for US partners: frame outreach around the data milestone, not the company."
+   },
+   {
+    "title": "After JPM",
+    "text": "Most JPM contacts need follow-up for months: propose a 3-month campaign that starts the week of JPM and continues after."
+   }
+  ],
+  "person": {
+   "name": "Paul Carpentier",
+   "text": "Paul is **Co-Founder & CEO** of Tolergyx (Streak). He has written 6 emails in the box since Dec 1 and told Olivier that **in San Francisco the priority** is investors and pharmaceutical partners (Dec 22 thread). He had earlier proposed a Dec 23 call; it is now fixed for Jan 4. His prior career is **to be confirmed** (not checked in this run)."
+  },
+  "company": {
+   "text": "Tolergyx is a French biotech developing an oral treatment for **peanut allergy** in capsule form. Le Journal des Entreprises reports it raised **€6 million** to develop the treatment; Dealroom reports a raise to take the **capsule to Phase IIb**. Exact amount, investors, team size and clinical timeline are **to be confirmed**."
+  },
+  "history": {
+   "text": "Olivier first emailed on **Dec 1, 2026**; Paul replied 3 minutes later. Juliana created the box on **Dec 15**. In the thread \"Tolergyx : préparer notre échange du 23 décembre\" (6 emails, latest **Dec 22**) Olivier confirmed **Mon Jan 4, 16:00-16:30 Paris (10:00-10:30 New York)**. A comment was added Dec 21. On **Dec 24** Olivier sent the French holiday email mentioning JPM. Task due Dec 28."
+  },
+  "talking_points": [
+   "Who exactly do you want to meet in San Francisco: VCs, pharma BD, strategic partners?",
+   "Which meetings do you already have booked for JPM week?",
+   "What is the next milestone you will present: Phase IIb start, data, funding round?",
+   "Are you raising now, and how much would come from the US?",
+   "Who else in the team will be in San Francisco?",
+   "What would make JPM week a success for you, in numbers?"
+  ],
+  "hooks": [
+   "JPM week is mid-January (2027 dates to be confirmed): anything Gershon offers must start right after the call.",
+   "Use his own words: investors and pharma partners are the priority in San Francisco.",
+   "Run the call in French."
+  ],
+  "attention": [
+   {
+    "title": "Invite not accepted",
+    "text": "Paul's calendar response is still \"needs action\" for Jan 4."
+   },
+   {
+    "title": "Funding figures differ",
+    "text": "€6M (Le Journal des Entreprises) vs \"8m\" (Dealroom headline). Do not quote a number without checking."
+   },
+   {
+    "title": "Pre-revenue",
+    "text": "The >USD 1M sales criterion does not apply; budget will come from the funding round."
+   }
+  ],
+  "sources": [
+   {
+    "used": true,
+    "text": "Streak: box Tolergyx (fields, Jan 4 event, Dec 22 thread, Dec 24 email)"
+   },
+   {
+    "used": true,
+    "text": "Dealroom: \"Tolergyx raises 8m to take peanut allergy capsule to Phase IIb\""
+   },
+   {
+    "used": true,
+    "text": "Le Journal des Entreprises: \"Tolergyx lève 6 millions d'euros… allergie à l'arachide\""
+   },
+   {
+    "used": false,
+    "text": "LinkedIn profiles, company website (not checked)"
+   }
+  ],
+  "footer": "Gershon Consulting · Talking Points for Gershon Consulting (Olivier) · prepared December 24, 2026",
+  "grade": {
+   "letter": "?",
+   "headline": "Social presence **not audited** in this run (to be confirmed).",
+   "detail": "LinkedIn and other channels were not checked for this talking point. Check the company page and the lead's profile before the call; do not quote follower counts.",
+   "context": "Not audited in this run."
+  },
+  "icp_grade": {
+   "letter": "B",
+   "score": 63,
+   "basis": "criteria",
+   "provisional": false,
+   "headline": "Partial ICP match — 3 of 6 criteria met, 1 partly, 1 missed, 1 not verified.",
+   "detail": "A clear life-science founder with a dated US goal (JPM week, January 2027); no product revenue.",
+   "criteria": [
+    {
+     "criterion": "Sector (Life-science)",
+     "must": false,
+     "status": "met",
+     "evidence": "Biotech developing a peanut-allergy treatment (Dealroom, Le Journal des Entreprises)."
+    },
+    {
+     "criterion": "Decision-maker title (Founder / CEO)",
+     "must": false,
+     "status": "met",
+     "evidence": "Paul is Co-Founder & CEO (Streak)."
+    },
+    {
+     "criterion": "Company entering the US market",
+     "must": true,
+     "status": "met",
+     "evidence": "Pitch in Streak: target US investors and pharma partners at J.P. Morgan Healthcare Week."
+    },
+    {
+     "criterion": "Size: <20 employees",
+     "must": false,
+     "status": "unknown",
+     "evidence": "Headcount not in the material."
+    },
+    {
+     "criterion": "Sales >USD 1M",
+     "must": false,
+     "status": "missed",
+     "evidence": "Clinical-stage biotech: funded by equity (raised ~€6M), revenue not expected."
+    },
+    {
+     "criterion": "Country (UK / Germany preferred)",
+     "must": false,
+     "status": "partial",
+     "evidence": "France (Streak country; French-language emails)."
+    }
+   ]
+  }
+ },
+ "send": false
+}
